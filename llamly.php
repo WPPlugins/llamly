@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Llamly MCP - AI Agent with ChatGPT & Claude
  * Description: Connect AI clients to WordPress through the Llamly MCP server.
- * Version: 1.0.3
+ * Version: 1.1.0
  * Requires at least: 6.2
  * Requires PHP: 8.0
  * Author: Llamly
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('LLAMLY_FREE_PLUGIN_FILE', __FILE__);
-define('LLAMLY_FREE_VERSION', '1.0.3');
+define('LLAMLY_FREE_VERSION', '1.1.0');
 // Writes are on by default: concurrent writes and the change journal were verified on WP 7.1 + MariaDB 10.11 and
 // WP 6.2 + PHP 8.0 + MySQL 8.0. A site can still pause all writes by defining this constant as false in wp-config.php.
 if (!defined('LLAMLY_FREE_MUTATIONS_VERIFIED')) {
@@ -41,6 +41,22 @@ require_once LLAMLY_FREE_ROOT . '/src/Free/Core/Autoloader.php';
 
 // Version of the add-on module contract (src/Free/Modules). Add-ons also receive it with the llamly_free_loaded action.
 define('LLAMLY_FREE_MODULE_API', \Llamly\Free\Modules\ModuleRegistry::API);
+
+// Freemius (LLP-455): usage statistics after an explicit opt-in, and the Llamly Pro add-on. Loaded here, in the main
+// file, so the SDK sees activation and deactivation. Without ready settings it is not loaded and nothing is defined.
+\Llamly\Free\Freemius\Sdk::boot();
+if (\Llamly\Free\Freemius\Sdk::instance() !== null && !function_exists('llamly_fs')) {
+	/**
+	 * The Freemius instance of Llamly, for Freemius add-ons of Llamly (they check function_exists('llamly_fs') or wait
+	 * for the llamly_fs_loaded action). Defined only when the SDK is loaded.
+	 *
+	 * @return \Freemius
+	 */
+	function llamly_fs() {
+		return \Llamly\Free\Freemius\Sdk::instance();
+	}
+	do_action('llamly_fs_loaded');
+}
 
 register_activation_hook(__FILE__, ['\\Llamly\\Free\\Core\\Plugin', 'activate']);
 register_deactivation_hook(__FILE__, ['\\Llamly\\Free\\Core\\Plugin', 'deactivate']);

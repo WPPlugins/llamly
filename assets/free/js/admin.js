@@ -1984,6 +1984,21 @@
 					esc(r[5]) + '</div>' : '') + '</dd>').join('') + '</dl></div></section>';
 	}
 
+	/** The one place in Llamly that points to Llamly Pro (LLP-455). Nothing in Llamly is locked; hidden while Llamly Pro is active. */
+	function proSection() {
+		const pro = config.pro || {};
+		if (pro.active) return '';
+		const url = typeof pro.url === 'string' && pro.url.indexOf('https://') === 0 ? pro.url : '';
+		return '<section id="llamly-pro" data-pro><div class="ll-section-head"><div><h2 class="ll-section-title">' +
+			esc(__('Llamly Pro', 'llamly')) + '</h2><p class="ll-section-desc">' +
+			esc(__('Everything on these screens is free and stays free.', 'llamly')) + '</p></div></div>' +
+			'<div class="ll-card about-pro"><p>' +
+			esc(__('Llamly Pro is a separate add-on with extra modules for your agent. The first one, Llamly Builder, builds pages in Elementor and in the block editor.',
+			'llamly')) + '</p>' + (url ? '<a class="ll-btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+			esc(__('Learn about Llamly Pro', 'llamly')) + icon('external-link') + '</a>' : '<p class="ll-faint">' +
+			esc(__('Coming soon.', 'llamly')) + '</p>') + '</div></section>';
+	}
+
 	tabs.about = {
 		label: __('About', 'llamly'),
 		render(root) {
@@ -2038,6 +2053,7 @@
 					esc(__('Elementor detected. In Free, Elementor pages are outside the agent\'s write reach.', 'llamly')) + '</p>' : '') +
 					'</section>' +
 				modulesSection() +
+				proSection() +
 				'<section><div class="ll-section-head"><div><h2 class="ll-section-title">' + esc(__('Help', 'llamly')) + '</h2></div></div><div class="ll-card">' +
 				(help.length ? '<div class="about-links">' + help.map((l) => '<a href="' + esc(l[0]) +
 					'" target="_blank" rel="noopener noreferrer">' + icon(l[1]) + esc(l[2]) + icon('external-link') + '</a>').join('') +

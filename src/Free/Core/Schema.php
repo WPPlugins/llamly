@@ -45,7 +45,7 @@ final class Schema
 
 	/**
 	 * Tables (suffixes after {prefix}llamly_free_) of the database restore points, which 1.0.0 created and this version no
-	 * longer has. install() drops them, their upgrade backups and the work tables a restore left behind; uninstall.php too.
+	 * longer has. install() drops them, their upgrade backups and the work tables a restore left behind; uninstall (Core\Uninstall) too.
 	 */
 	private const RETIRED_TABLES = ['checkpoints', 'checkpoint_chunks', 'checkpoint_restores', 'checkpoint_state'];
 

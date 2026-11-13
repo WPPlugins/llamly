@@ -4,7 +4,7 @@ Tags: mcp, ai-agent, chatgpt, claude, model-context-protocol
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,6 +14,8 @@ Manage your site with ChatGPT, Claude or any AI subscription you already have. F
 
 Llamly MCP connects your WordPress site to the AI you already use: ChatGPT, Claude, Codex, Cursor and other AI agents. Ask in plain language and your agent writes, edits and organizes the site for you, with your WordPress content permissions, a full change history and undo. It is a free WordPress MCP server (Model Context Protocol) that runs inside your own site: no relay, no Llamly server in between, no Llamly account and no API key from an AI provider.
 
+https://www.youtube.com/watch?v=mJwEgav2r40
+
 **Use the AI subscription you already have. Keep every change reversible.**
 
 * **Manage your site by chat**: create, edit and publish posts and pages, edit Gutenberg blocks, upload media, organize categories, tags and menus, moderate comments and look up users.
@@ -21,7 +23,7 @@ Llamly MCP connects your WordPress site to the AI you already use: ChatGPT, Clau
 * **You stay in charge**: safe mode makes the agent confirm before it deletes or undoes something. Turn on the approval queue and publishing waits for you in wp-admin, with a before and after of each change.
 * **Content, never administration**: the agent works with your content permissions only. Whatever your role, it never changes site settings, users, plugins, themes or code, and never writes unfiltered HTML.
 * **Bring your own AI**: works with ChatGPT, claude.ai, Claude Desktop, Claude Code, Codex, Cursor, OpenCode and Antigravity CLI. Llamly has no AI of its own and no usage meter: the agent you already pay for does the work.
-* **Your data stays on your site**: self-hosted, no account, no relay, no telemetry. Your AI app connects to your site, and Llamly never calls out.
+* **Your data stays on your site**: self-hosted, no account, no relay. Your AI app connects to your site, and Llamly sends nothing out unless you opt in to the optional usage statistics (see External services).
 * **Ready in a few minutes**: a step-by-step recipe for each app with your site address already filled in, an "Add to Claude" button, and a Doctor that checks your server and tells you what to ask your host.
 
 Ask things like "publish the three drafts about our new service", "find every image without alt text and fill it in", "add a FAQ section to the pricing page", "move Contact to the end of the main menu" or "undo the last change you made", and your agent does it on your site.
@@ -45,6 +47,10 @@ MCP (Model Context Protocol) is the open standard AI apps use to work with other
 ChatGPT signs in with OAuth, so no key is needed. On chatgpt.com, turn on Developer mode in Settings > Security and login, add a custom MCP server with your Llamly endpoint as the server URL and OAuth authentication, then approve access on your site. Needs a ChatGPT plan with developer mode (Plus, Pro, Business, Enterprise or Edu) and your site on a public HTTPS address.
 
 = Connect Claude to WordPress (claude.ai and Claude Desktop) =
+
+Watch the 2-minute tutorial:
+
+https://www.youtube.com/watch?v=0lrDl_NwaSw
 
 Click "Add to Claude" in the Llamly recipe, review the request on your site, choose read only or read and write, and click Approve access. The same connector shows up in Claude Desktop on the same account. Needs a public HTTPS address; for a site on your computer, Claude Desktop uses the local bridge shown in the recipe.
 
@@ -176,7 +182,7 @@ No. There is no Llamly server or relay. The AI app you connect (ChatGPT, Claude,
 
 = Does Llamly send my content anywhere? =
 
-No. Llamly makes no outbound calls to Llamly or to any third-party service at runtime. The AI app you connect sends requests to your site and receives the answers; what that app does with them is governed by its own terms. The connection diagnostics in Connections (Run checks) only call your own site (loopback) to check that the REST API, the MCP endpoint and the OAuth discovery URLs answer.
+No. Your posts, pages, media, connections, keys, logs and change journal are never sent anywhere. Llamly makes no outbound calls at runtime, except the optional usage statistics described in External services, which send nothing unless an administrator opts in. The AI app you connect sends requests to your site and receives the answers; what that app does with them is governed by its own terms. The connection diagnostics in Connections (Run checks) only call your own site (loopback) to check that the REST API, the MCP endpoint and the OAuth discovery URLs answer.
 
 = Can the agent publish or delete things without me? =
 
@@ -226,7 +232,18 @@ Llamly stores, in your WordPress database:
 
 There is no Llamly server: the AI app you connect sends its requests straight to your site, and each request acts with the content permissions of the user who created the key or approved the OAuth sign-in, never administrator ones.
 
-Expired rows are removed by a daily WordPress cron event. Llamly sets no cookies on the public site, adds no tracking, and makes no external requests at runtime. Links in the admin that open claude.ai or chatgpt.com only open those sites in your browser when you click them.
+Expired rows are removed by a daily WordPress cron event. Llamly sets no cookies on the public site and adds no tracking to it. Llamly itself makes no external requests at runtime; the only exception is the optional, opt-in usage statistics described in External services, which send nothing unless an administrator clicks "Allow & Continue". Links in the admin that open claude.ai or chatgpt.com only open those sites in your browser when you click them.
+
+== External services ==
+
+Llamly includes the Freemius SDK (https://freemius.com), which Llamly uses for optional usage statistics and, later, to offer the Llamly Pro add-on. It connects to `api.freemius.com` and `wp.freemius.com`.
+
+* **Before you choose, and if you skip:** the Llamly screen shows an opt-in screen once, with "Allow & Continue" and "Skip". Nothing is sent to Freemius before you click "Allow & Continue". If you click "Skip", nothing is sent and every feature of Llamly keeps working exactly the same; you can opt in later from the plugin's row on the Plugins screen.
+* **After you click "Allow & Continue":** your browser sends the opt-in to `wp.freemius.com`, and from then on the site reports to `api.freemius.com`: your first and last name and email address as an administrator, the site URL, title and language, the WordPress, PHP, Llamly and SDK versions, Llamly events (activation, deactivation, uninstall, version updates) and the names, slugs and versions of the installed plugins and themes. The opt-in screen lists these before you agree. Freemius may then email you security and feature updates, educational content and occasional offers, as the opt-in screen says. After opting in, Llamly > Account shows what is shared and lets you opt out.
+* **Deactivation feedback:** when you deactivate Llamly, an optional form asks why. If you send it, the reason you chose (and any text you wrote) is sent to Freemius, anonymously if you did not opt in. You can skip the form.
+* Nothing from your posts, pages, media, connections, keys, logs or the change journal is ever sent.
+
+Freemius terms of service: https://freemius.com/terms/ · Freemius privacy policy: https://freemius.com/privacy/
 
 == Source code ==
 
@@ -252,6 +269,12 @@ Every JavaScript and CSS file in this plugin is its own human-readable source, n
 5. About: what Llamly does, first steps and example requests to try with your agent.
 
 == Changelog ==
+
+= 1.1.0 =
+* Optional, opt-in usage and diagnostic statistics through Freemius. Nothing is sent without an administrator's consent ("Allow & Continue" on the Llamly screen). "Skip" keeps every feature working exactly the same. See External services.
+* About: a Llamly Pro card. Llamly Pro will be a separate add-on and is coming soon; nothing in Llamly is locked.
+* Uninstall keeps the same rules, tells the Freemius SDK about the uninstall (sent only if you opted in or sent deactivation feedback), and also removes what the Freemius SDK stored about Llamly.
+* Readme: tutorial videos.
 
 = 1.0.3 =
 * The MCP endpoint checks the request origin and the caller's credential (Llamly API key or OAuth access token) in its REST permission callback, before the request reaches the MCP handler. Responses to clients are unchanged.
@@ -283,6 +306,9 @@ First public release on WordPress.org. It summarizes the changes since the 0.1.0
 * Keys can have full access, read only access or chosen tool categories; OAuth grants are read only or read and write.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Optional, opt-in usage statistics through Freemius: nothing is sent without your consent, and Skip keeps everything working. Llamly Pro add-on coming soon.
 
 = 1.0.3 =
 The MCP endpoint authenticates in its REST permission callback. Translations now come from translate.wordpress.org.

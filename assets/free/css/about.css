@@ -25,6 +25,8 @@
 	background: var(--ll-surface); border: 1px solid var(--ll-border); border-radius: var(--ll-radius); min-height: 48px; }
 .about-cap__name { font-weight: 500; flex: 1; min-width: 0; }
 .about-cap__n { color: var(--ll-text-2); font-size: var(--ll-fs-sm); font-variant-numeric: tabular-nums; }
+.about-pro { padding: var(--ll-5) var(--ll-6); display: flex; flex-direction: column; align-items: flex-start; gap: var(--ll-3); }
+.about-pro p { margin: 0; }
 .about-links { display: flex; flex-wrap: wrap; gap: var(--ll-3) var(--ll-8); padding: var(--ll-5) var(--ll-6); border-bottom: 1px solid var(--ll-border); }
 .about-links a { display: inline-flex; align-items: center; gap: var(--ll-2); font-weight: 600; text-decoration: none; }
 .about-links a:hover { text-decoration: underline; }

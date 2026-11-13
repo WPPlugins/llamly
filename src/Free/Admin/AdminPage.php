@@ -27,6 +27,36 @@ final class AdminPage
 		add_action('admin_post_llamly_free_install_schema', [self::class, 'installSchema']);
 		add_action('admin_notices', [self::class, 'renderOnboardingNotice']);
 		add_action('admin_post_llamly_free_dismiss_onboarding', [self::class, 'dismissOnboardingNotice']);
+		if (defined('LLAMLY_FREE_PLUGIN_FILE')) {
+			add_filter('plugin_action_links_' . plugin_basename(LLAMLY_FREE_PLUGIN_FILE), [self::class, 'pluginActionLinks']);
+		}
+	}
+
+	/** Llamly Pro destination for the About card, or '' while Llamly Pro has no page yet. */
+	private static function proUrl(): string
+	{
+		return \Llamly\Free\Freemius\Sdk::config()->upgradeUrl();
+	}
+
+	private static function proActive(): bool
+	{
+		return defined('LLAMLY_PRO_VERSION');
+	}
+
+	/**
+	 * Plugins screen row: a "Llamly Pro" link to the Llamly Pro card of the About tab, only once Llamly Pro has a page
+	 * and while it is not active. The card is the one place that points outside (WordPress.org guideline 11).
+	 *
+	 * @param array<string,string> $links
+	 * @return array<string,string>
+	 */
+	public static function pluginActionLinks($links): array
+	{
+		$links = is_array($links) ? $links : [];
+		if (self::proUrl() !== '' && !self::proActive() && current_user_can('manage_options')) {
+			$links['llamly_pro'] = '<a href="' . esc_url(admin_url('admin.php?page=' . self::MENU_SLUG . '&tab=about#llamly-pro')) . '">' . esc_html__('Llamly Pro', 'llamly') . '</a>';
+		}
+		return $links;
 	}
 
 	public static function registerAdminSection(string $id, string $label, callable $renderer, string $capability = 'manage_options'): bool
@@ -118,7 +148,7 @@ final class AdminPage
 			return;
 		}
 
-		$assetVersion = defined('LLAMLY_FREE_VERSION') ? LLAMLY_FREE_VERSION : '1.0.3';
+		$assetVersion = defined('LLAMLY_FREE_VERSION') ? LLAMLY_FREE_VERSION : '1.1.0';
 		$base = LLAMLY_FREE_ASSET_URL;
 		foreach (['tokens', 'llamly', 'connections', 'activity', 'logs', 'settings', 'about', 'admin-app'] as $style) {
 			wp_enqueue_style('llamly-free-' . $style, $base . 'css/' . $style . '.css', [], $assetVersion);
@@ -140,6 +170,7 @@ final class AdminPage
 			'adminUrl' => esc_url_raw(admin_url()),
 			'exportLogsUrl' => wp_nonce_url(admin_url('admin-post.php?action=llamly_free_export_logs'), 'llamly_free_export_logs'),
 			'sections' => self::sectionsForCurrentUser(),
+			'pro' => ['url' => esc_url_raw(self::proUrl(), ['https']), 'active' => self::proActive()],
 			'site' => [
 				'name' => wp_strip_all_tags(get_bloginfo('name')),
 				'host' => (string) wp_parse_url(home_url('/'), PHP_URL_HOST),

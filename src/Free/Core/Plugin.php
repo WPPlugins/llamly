@@ -315,7 +315,7 @@ final class Plugin
 	/**
 	 * Runs only when the upgrade path has a destructive step (Schema::STEPS); additive upgrades skip it.
 	 * Copies each existing table to <table>_bak_v<old> (structure and rows) unless that backup already exists.
-	 * Older backups are pruned after a verified upgrade (Maintenance::pruneBackups); uninstall.php removes the rest.
+	 * Older backups are pruned after a verified upgrade (Maintenance::pruneBackups); uninstall (Core\Uninstall) removes the rest.
 	 */
 	private static function backupTables(int $old): bool
 	{

@@ -54,6 +54,12 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+## Freemius WordPress SDK 2.13.5 (GPL-3.0)
+
+`vendor/freemius/wordpress-sdk/` is the [Freemius WordPress SDK](https://github.com/Freemius/wordpress-sdk) 2.13.5 (tag `2.13.5`, commit `0875c4ee3c941572f44d60cb2a687c54295db3d7`), Copyright (c) 2015, Freemius, Inc., licensed under the GNU General Public License version 3. It is bundled unchanged, exactly as the upstream tag exports it, with its full license text in `vendor/freemius/wordpress-sdk/LICENSE.txt`; `tools/freemius-sdk.lock` in the source repository records the SHA256 of every file. Llamly uses it only for the optional, opt-in usage statistics and the Llamly Pro add-on (readme, External services). Because Llamly is GPL-2.0-or-later, the plugin as distributed with this SDK is covered by GPL-3.0.
+
+The SDK carries its own notices for the code it bundles: the Freemius PHP API client in `includes/sdk/` (GPL-2.0, `includes/sdk/LICENSE.txt`); `assets/js/pricing/freemius-pricing.js`, whose bundled libraries (React and others under the MIT License, Font Awesome Free 5.15.4: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT) are listed in `assets/js/pricing/freemius-pricing.js.LICENSE.txt`; `assets/js/nojquery.ba-postmessage.js` by Ben Alman (dual MIT and GPL). Those files are kept as shipped upstream; files without their own notice are covered by the SDK's GPL-3.0.
+
 ## Llamly marks
 
 `assets/free/assets/brand/llamly-mark.svg` is Llamly artwork supplied by the project owner and adapted for this interface. It is distributed with the plugin under the plugin's license. The Llamly name is used to identify this project.
