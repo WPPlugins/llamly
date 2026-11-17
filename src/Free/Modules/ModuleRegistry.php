@@ -20,7 +20,8 @@ use Llamly\Free\History\Adapter;
  */
 final class ModuleRegistry
 {
-	public const API = 1;
+	/** 2 (LLP-447): Modules\Restore (read and bump the restore generation). Additive: API 1 modules keep working. */
+	public const API = 2;
 	/** Oldest module API this Llamly still accepts. Raised only by a breaking change of the contract. */
 	public const MIN_API = 1;
 	public const HOOK_LOADED = 'llamly_free_loaded';
@@ -85,6 +86,7 @@ final class ModuleRegistry
 		}
 		self::$ready = true;
 		self::remember();
+		self::reportTrimmedGuides();
 	}
 
 	/** Whether at least one module was accepted (active and valid). */
@@ -364,6 +366,44 @@ final class ModuleRegistry
 	{
 		$known = get_option(self::OPTION_KNOWN, []);
 		return is_array($known) ? $known : [];
+	}
+
+	/** Option: module id => signature of the guide cut last logged (LLP-478), so each cut shows once in Logs. */
+	private const OPTION_GUIDES_TRIMMED = 'llamly_free_modules_guides_trimmed';
+
+	/** One Logs entry (module_guide_trimmed) per module guide cut to ModuleContext::AGENT_GUIDE_BYTES, when it changes. */
+	private static function reportTrimmedGuides(): void
+	{
+		$next = [];
+		foreach (self::$active as $id => $entry) {
+			$bytes = (int) ($entry['staged']['agents']['trimmed'] ?? 0);
+			if ($bytes > 0) {
+				$next[$id] = $bytes . ':' . md5((string) $entry['staged']['agents']['instructions']);
+			}
+		}
+		if ($next === []) {
+			return; // nothing cut: no option read on a normal request
+		}
+		$logged = get_option(self::OPTION_GUIDES_TRIMMED, []);
+		$logged = is_array($logged) ? $logged : [];
+		// Entries of modules not cut in this request stay, so turning a module off and on does not log it again.
+		$store = $logged;
+		foreach ($next as $id => $signature) {
+			if (($logged[$id] ?? '') === $signature) {
+				continue;
+			}
+			// Remembered only once the Logs row exists: a failed insert is tried again on a later request.
+			if (\Llamly\Free\Core\AuditLog::append('module_guide_trimmed', [
+				'module' => $id,
+				'bytes' => (int) strtok($signature, ':'),
+				'limit' => ModuleContext::AGENT_GUIDE_BYTES,
+			], null, null, null)) {
+				$store[$id] = $signature;
+			}
+		}
+		if ($store !== $logged) {
+			update_option(self::OPTION_GUIDES_TRIMMED, $store, true);
+		}
 	}
 
 	/** Remembers which object types each active module owns; written only when something changed. */

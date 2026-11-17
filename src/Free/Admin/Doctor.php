@@ -120,7 +120,9 @@ final class Doctor
 		$checks[] = self::result('public_hostname', __('Hostname suitable for cloud clients', 'llamly'), $local ? 'warn' : 'pass', $local ? __('This host appears local or private. Terminal clients may reach it, but cloud-hosted clients cannot be assumed to do so.', 'llamly') : __('The site hostname is not a recognized loopback or private IP literal. Public DNS reachability is not tested.', 'llamly'), ['host: ' . self::safeHost($host)], $local ? 'local_host' : null, $local ? __('Use terminal clients on a network that can reach this site, or provide a public HTTPS address for cloud clients.', 'llamly') : null);
 
 		$pretty = (string) get_option('permalink_structure');
-		$checks[] = self::result('permalinks', __('Pretty permalinks enabled', 'llamly'), $pretty !== '' ? 'pass' : 'warn', $pretty !== '' ? __('A pretty permalink structure is configured.', 'llamly') : __('Plain permalinks may prevent root discovery paths from resolving.', 'llamly'), [], $pretty !== '' ? null : 'plain_permalinks', $pretty !== '' ? null : __('Enable a pretty permalink structure, then rerun the Doctor.', 'llamly'));
+		// Since 1.1.1 the discovery paths are matched without rewrite rules, so plain permalinks alone are not a problem;
+		// the discovery probes say whether the web server hands /.well-known/ to WordPress.
+		$checks[] = self::result('permalinks', __('Permalinks', 'llamly'), 'pass', $pretty !== '' ? __('A pretty permalink structure is configured.', 'llamly') : __('Plain permalinks are in use. Llamly serves its OAuth discovery paths without rewrite rules.', 'llamly'), [$pretty !== '' ? 'permalinks: ' . $pretty : 'permalinks: plain'], null, null);
 
 		$checks[] = self::result('api_keys', __('Bearer key available', 'llamly'), 'pass', $activeKeys ? sprintf(/* translators: %d: number of active API keys. */ _n('%d active API key is stored; its secret is shown only at creation.', '%d active API keys are stored; their secrets are shown only at creation.', count($activeKeys), 'llamly'), count($activeKeys)) : __('No access key yet. That is normal until you connect a terminal app; create one in Connections when you are ready. OAuth grants are listed separately.', 'llamly'), [], null, null);
 
@@ -260,7 +262,12 @@ final class Doctor
 		$json = json_decode($body, true);
 		$ok = $status === 200 && is_array($json) && isset($json[$requiredField]);
 		[$fingerprint, $fix] = $ok ? [null, null] : self::classify($response, $body);
-		return self::result($id, __('OAuth discovery reachable from the server', 'llamly'), $ok ? 'pass' : 'fail', $ok ? __('The discovery document is JSON with its required field.', 'llamly') : sprintf(/* translators: %d: HTTP status code. */ __('The discovery document did not return valid JSON with the expected field (HTTP %d).', 'llamly'), $status), ['HTTP ' . $status, 'content-type: ' . self::contentType($response)], $fingerprint, $fix ?? __('Review root .well-known rewrites, cache rules, and the public HTTPS setup.', 'llamly'));
+		$evidence = ['HTTP ' . $status, 'content-type: ' . self::contentType($response)];
+		if (!$ok && (string) get_option('permalink_structure') === '' && ($status === 404 || in_array($fingerprint, ['html_intercept', 'unexpected_content_type', 'unexpected_response'], true))) {
+			$evidence[] = 'permalinks: plain';
+			$fix = __('Plain permalinks are in use and the web server did not pass this /.well-known/ address to WordPress (on Apache, plain permalinks write no rewrite rules). Choose any other structure in Settings > Permalinks, or have the server send /.well-known/oauth-* to index.php, then rerun the Doctor.', 'llamly');
+		}
+		return self::result($id, __('OAuth discovery reachable from the server', 'llamly'), $ok ? 'pass' : 'fail', $ok ? __('The discovery document is JSON with its required field.', 'llamly') : sprintf(/* translators: %d: HTTP status code. */ __('The discovery document did not return valid JSON with the expected field (HTTP %d).', 'llamly'), $status), $evidence, $fingerprint, $fix ?? __('Review root .well-known rewrites, cache rules, and the public HTTPS setup.', 'llamly'));
 	}
 
 	private static function getLocal(string $url): array|\WP_Error

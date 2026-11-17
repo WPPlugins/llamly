@@ -18,7 +18,7 @@ final class SiteTools
 {
 	public static function register(): void
 	{
-		Toolkit::read('wp_site_info', 'Read basic site information: name, URLs, WordPress and PHP versions, theme, locale, limits.', 'site', 'read', [], [], [self::class, 'siteInfo']);
+		Toolkit::read('wp_site_info', 'Read basic site information: name, URLs, WordPress and PHP versions, theme, locale, limits, and the wp-admin links to the site settings.', 'site', 'read', [], [], [self::class, 'siteInfo']);
 	}
 
 	/** @return list<\Llamly\Free\History\Adapter> */
@@ -68,6 +68,9 @@ final class SiteTools
 			'elementor_active' => defined('ELEMENTOR_VERSION'),
 			'abilities_available' => function_exists('wp_register_ability'),
 			'llamly_version' => defined('LLAMLY_FREE_VERSION') ? (string) LLAMLY_FREE_VERSION : null,
+			// LLP-469: where a person changes the site settings, and whether this agent can (only through an add-on module).
+			'settings_links' => SiteSettings::links(),
+			'settings_editable_by_agent' => SiteSettings::editableByAgent($auth),
 		];
 		return $info;
 	}

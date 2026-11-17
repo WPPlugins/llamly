@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Llamly\Free\Admin;
 
+use Llamly\Free\Auth\ConnectFunnel;
 use Llamly\Free\Auth\CredentialStore;
 use Llamly\Free\Auth\OAuthRedirectPolicy;
 use Llamly\Free\Core\Abilities;
@@ -86,6 +87,7 @@ final class AdminController
 
 	public static function state(): \WP_REST_Response
 	{
+		ConnectFunnel::settle(false);
 		$settings = self::publicSettings(Settings::get());
 		return new \WP_REST_Response([
 			'site' => [
@@ -111,6 +113,7 @@ final class AdminController
 			],
 			'settings' => $settings,
 			'connections' => self::connectionRows(),
+			'attempt' => ConnectFunnel::status(),
 			'tools' => self::toolOptions(),
 			'activity' => self::activityModel(['page' => 1, 'per_page' => 15]),
 			'logs' => AuditLog::list(1, 20),
@@ -135,6 +138,7 @@ final class AdminController
 		return new \WP_REST_Response([
 			'items' => self::connectionRows(),
 			'window' => self::windowStatus(),
+			'attempt' => ConnectFunnel::status(),
 			'write_enabled' => MutationRunner::writeEnabled(),
 			'endpoint' => esc_url_raw(rest_url('llamly/v1/endpoint')),
 			'tools' => self::toolOptions(),
@@ -188,6 +192,8 @@ final class AdminController
 			return self::error('invalid_settings', __('Choose whether to open or close the connection window.', 'llamly'), 400);
 		}
 		$revision = isset($body['revision']) ? (int) $body['revision'] : 0;
+		// An attempt whose window already ended is settled against that window, before a new one opens.
+		ConnectFunnel::settle(false);
 		global $wpdb;
 		if ($wpdb->query('START TRANSACTION') === false) {
 			return self::error('storage_unavailable', __('The OAuth registration window could not be updated.', 'llamly'), 503);
@@ -204,7 +210,15 @@ final class AdminController
 			return self::error('storage_unavailable', __('The OAuth window and its audit event could not be saved.', 'llamly'), 503);
 		}
 		Settings::flushCache();
-		return new \WP_REST_Response(['settings' => self::publicSettings($saved), 'window' => self::windowStatus()], 200);
+		// LLP-467: the "Add to <app>" button sends its client, so the page can follow how far the app gets.
+		$client = is_array($body) ? (string) ($body['client'] ?? '') : '';
+		if ($action === 'open' && $client !== '') {
+			ConnectFunnel::start($client, get_current_user_id());
+		} elseif ($action === 'close') {
+			ConnectFunnel::settle(true);
+		}
+		return new \WP_REST_Response(['settings' => self::publicSettings($saved), 'window' => self::windowStatus(),
+			'attempt' => ConnectFunnel::status()], 200);
 	}
 
 	public static function revokeGrant(\WP_REST_Request $request): \WP_REST_Response|\WP_Error
@@ -913,6 +927,7 @@ final class AdminController
 	{
 		$page = max(1, (int) $request->get_param('page'));
 		$perPage = max(10, min(100, (int) ($request->get_param('per_page') ?: 20)));
+		ConnectFunnel::settle(false); // an attempt whose window ended shows up here with the stage where it stopped
 		return new \WP_REST_Response(AuditLog::list($page, $perPage, self::logFilters($request->get_params())), 200);
 	}
 
@@ -954,6 +969,7 @@ final class AdminController
 			$wpdb->query('ROLLBACK');
 			return self::error('storage_unavailable', __('The audit log clear could not be committed.', 'llamly'), 503);
 		}
+		ConnectFunnel::forget(); // its steps were in the cleared log
 		return new \WP_REST_Response(['deleted_entries' => $count], 200);
 	}
 

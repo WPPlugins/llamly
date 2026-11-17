@@ -727,7 +727,10 @@ final class GutenbergTools
 			}
 		}
 		if (GlobalStylesObject::cssOf($given)) {
-			return Toolkit::error('css_not_supported', __('Custom CSS cannot be written through Llamly. Remove every css key from styles and use the WordPress Site Editor for custom CSS.', 'llamly'), 400);
+			$error = Toolkit::error('css_not_supported', __('Custom CSS cannot be written through Llamly. Remove every css key from styles and use the WordPress Site Editor for custom CSS.', 'llamly'), 400);
+			// LLP-476: the additional CSS is a Llamly Pro feature (Pro\ProFeatures); the code and the message stay the same.
+			$error->add_data(['status' => 400, 'custom_css' => true]);
+			return $error;
 		}
 		$data = GlobalStylesObject::decode($current['state']) ?? [];
 		$replace = ($args['mode'] ?? 'merge') === 'replace';

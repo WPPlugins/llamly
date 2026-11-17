@@ -21,4 +21,6 @@ return [
 	'slug' => 'llamly',
 	// Where "Llamly Pro" in the Llamly admin points (https only). Empty = the Llamly Pro card has no link yet.
 	'upgrade_url' => '',
+	// Freemius id of the Llamly Pro add-on (digits only). Llamly > Llamly Pro reads its plans and links to its checkout.
+	'pro_addon_id' => '44748',
 ];

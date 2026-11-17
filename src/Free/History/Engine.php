@@ -109,13 +109,32 @@ final class Engine
 	}
 
 	/**
-	 * Restore generation. A database restore made by Llamly 1.0.0 bumped it; every journal row records the generation it
-	 * was written in, and changes from an earlier generation can no longer be undone even if IDs and hashes match again.
+	 * Restore generation. A database restore (Llamly 1.0.0, or a module through Modules\Restore) bumps it; every journal
+	 * row records the generation it was written in, and changes from an earlier generation can no longer be undone even if
+	 * IDs and hashes match again.
 	 */
 	public static function currentGeneration(): int
 	{
 		$row = ObjectVersionStore::get('restore_generation', 0);
 		return $row ? (int) $row['version'] : 0;
+	}
+
+	/**
+	 * Raise the restore generation (Modules\Restore::bumpGeneration(), module API 2). Runs right after a module replaced
+	 * site data, before writes reopen; the row lives in Llamly's own table, which restores never overwrite.
+	 */
+	public static function bumpGeneration(): int|false
+	{
+		global $wpdb;
+		if (!ObjectVersionStore::ensure('restore_generation', 0)) {
+			return false;
+		}
+		$updated = $wpdb->query($wpdb->prepare(
+			"UPDATE %i SET version = version + 1, updated_at = %s WHERE object_type = 'restore_generation' AND object_id = 0",
+			Schema::tableNames()['object_versions'],
+			gmdate('Y-m-d H:i:s')
+		));
+		return $updated === 1 ? self::currentGeneration() : false;
 	}
 
 	public static function absentHash(Adapter $adapter): string

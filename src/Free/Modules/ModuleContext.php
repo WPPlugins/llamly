@@ -19,8 +19,14 @@ final class ModuleContext
 {
 	/** Longest adapter hash prefix: "<prefix>_" + 64 hex must fit the journal's char(68) hash columns. */
 	public const MAX_PREFIX = 3;
-	/** Longest guide a module adds to the MCP instructions, and the longest category description (characters). */
+	/** Longest guide a module may pass (characters; longer is refused). In the instructions it is cut to AGENT_GUIDE_BYTES. */
 	public const MAX_INSTRUCTIONS = 1200;
+	/**
+	 * Bytes of a module guide in the MCP instructions (LLP-478, decision of the Head, option A): with three modules on, the
+	 * whole text the agent reads stays under 3 KB for every identity of the budget suite (200 bytes did not fit). A longer guide is accepted and cut at a word boundary, with "…", and the cut shows once in Logs.
+	 * Details belong where the agent reads them on demand (the module's own guide tool, tool descriptions).
+	 */
+	public const AGENT_GUIDE_BYTES = 150;
 	public const MAX_CATEGORY_DESCRIPTION = 200;
 	/** Core categories a module may join, and its tools per category. */
 	public const MAX_RELATED_CATEGORIES = 4;
@@ -37,7 +43,7 @@ final class ModuleContext
 	/** @var array<string, array{label:string,renderer:callable,capability:string}> */
 	private array $sections = [];
 	/** @var array{instructions:string,category:string,related:array<string,list<string>>,elementor:bool} */
-	private array $agents = ['instructions' => '', 'category' => '', 'related' => [], 'elementor' => false];
+	private array $agents = ['instructions' => '', 'category' => '', 'related' => [], 'elementor' => false, 'trimmed' => 0];
 
 	/** @internal Created by ModuleRegistry only. */
 	public function __construct(private string $id, private string $namespace, private string $root)
@@ -187,7 +193,9 @@ final class ModuleContext
 	/**
 	 * What a connected agent reads about the module (all optional; a module that never calls it changes nothing).
 	 * $instructions joins the MCP instructions while the module is active and the connection can use at least one of its
-	 * tools: plain text, up to MAX_INSTRUCTIONS characters, line breaks allowed. $category describes the module's own
+	 * tools: plain text, up to MAX_INSTRUCTIONS characters, line breaks allowed. Keep it within AGENT_GUIDE_BYTES (150
+	 * bytes, one or two sentences: what the module does and where to start); a longer one is cut at a word boundary with
+	 * "…" (the module still loads) and the cut is logged once (event module_guide_trimmed). $category describes the module's own
 	 * category (named after the module id) in llamly_discover: plain text, one line, up to MAX_CATEGORY_DESCRIPTION.
 	 */
 	public function describeForAgents(string $instructions, string $category = ''): bool
@@ -203,7 +211,8 @@ final class ModuleContext
 		if (!self::plainText($category, self::MAX_CATEGORY_DESCRIPTION, false)) {
 			return $this->refuse('category_description_invalid', 'one line of plain text, up to ' . self::MAX_CATEGORY_DESCRIPTION . ' characters');
 		}
-		$this->agents['instructions'] = $instructions;
+		$this->agents['trimmed'] = strlen($instructions) > self::AGENT_GUIDE_BYTES ? strlen($instructions) : 0;
+		$this->agents['instructions'] = self::cutGuide($instructions, self::AGENT_GUIDE_BYTES);
 		$this->agents['category'] = $category;
 		return true;
 	}
@@ -291,6 +300,35 @@ final class ModuleContext
 			return false;
 		}
 		return $this->error === null;
+	}
+
+	/**
+	 * $text within $maxBytes: unchanged when it fits; otherwise cut at the last word boundary (never inside a character)
+	 * and ended with "…". Without a word boundary in the kept part, cut on a character boundary.
+	 */
+	public static function cutGuide(string $text, int $maxBytes, bool $useMbstring = true): string
+	{
+		if (strlen($text) <= $maxBytes) {
+			return $text;
+		}
+		$keep = $maxBytes - strlen('…');
+		if ($useMbstring && function_exists('mb_strcut')) {
+			$cut = mb_strcut($text, 0, $keep, 'UTF-8');
+		} else {
+			$cut = substr($text, 0, $keep);
+			while ($cut !== '' && !preg_match('//u', $cut)) {
+				$cut = substr($cut, 0, -1);
+			}
+		}
+		// The next character starts a new word only if it is whitespace; otherwise drop the partial word.
+		if (!preg_match('/\s/u', substr($text, strlen($cut), 1))) {
+			$space = max((int) strrpos($cut, ' '), (int) strrpos($cut, "\n"));
+			// A boundary in the first half would drop most of the guide: cut on the character boundary instead.
+			if ($space > intdiv(strlen($cut), 2)) {
+				$cut = substr($cut, 0, $space);
+			}
+		}
+		return rtrim($cut, " \n,;:") . '…';
 	}
 
 	private function refuse(string $code, string $detail): bool

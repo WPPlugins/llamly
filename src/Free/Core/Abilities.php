@@ -100,6 +100,8 @@ final class Abilities
 		}
 		$arguments = is_array($input) || is_object($input) ? $input : [];
 		$context = self::context();
-		return CapabilityCeiling::run($context, static fn(): mixed => Dispatcher::run(['tool' => $name, 'arguments' => $arguments], $context));
+		$result = CapabilityCeiling::run($context, static fn(): mixed => Dispatcher::run(['tool' => $name, 'arguments' => $arguments], $context));
+		// LLP-476: same Llamly Pro line as the MCP endpoint for a refusal Llamly Pro covers.
+		return is_wp_error($result) ? \Llamly\Free\Pro\ProFeatures::decorate($result, $name) : $result;
 	}
 }

@@ -161,6 +161,8 @@
 	const activeConns = () => connItems().filter((x) => !x.revoked_at && x.status !== 'revoked' && x.label !== DOCTOR_KEY_LABEL);
 	const writeEnabled = () => !!(S.conns && 'write_enabled' in S.conns ? S.conns.write_enabled : server().write_enabled);
 	const endpoint = () => site().endpoint || config.mcpEndpoint || '';
+	// LLP-467: the last "Add to <app>" click and how far the app got (server-side, from the audit log).
+	const attemptState = () => (S.conns && 'attempt' in S.conns ? S.conns.attempt : (S.data && S.data.attempt)) || null;
 	const windowState = () => (S.conns && S.conns.window) || settings().window || {open: false, seconds_left: 0};
 	// Stored label of the Doctor's temporary key (server value, compared as data, never translated).
 	const DOCTOR_KEY_LABEL = 'Temporary Llamly Doctor probe';
@@ -473,7 +475,7 @@
 	const domainId = () => String(site().host || __('my-site', 'llamly')).replace(/\./g, '-');
 
 	// UI state for this session (memory only). keys[client].secret is dropped on confirm or when switching apps.
-	const ui = {keys: {}, opened: {}, connected: {}, expired: {}, opencodeScope: 'global', doctorRunning: false, doctor: null, poll: null, lastClient: ''};
+	const ui = {keys: {}, opened: {}, connected: {}, expired: {}, altOpen: {}, altDismissed: {}, opencodeScope: 'global', doctorRunning: false, doctor: null, poll: null, lastClient: ''};
 
 	function clientIcon(clientId, cls) {
 		const c = CLIENTS[clientId];
@@ -650,6 +652,69 @@
 				esc(__('Logs', 'llamly')) + '</a>')), done ? 'is-done' : '');
 	}
 
+	/* ---------- LLP-467: how far the app got, and another way when it did not get there ---------- */
+	function attemptFor(id) {
+		const a = attemptState();
+		return a && a.client === id && windowState().open ? a : null;
+	}
+	function funnelBox(id, appName) {
+		const a = attemptFor(id);
+		if (!a) return '';
+		const order = ['waiting', 'registered', 'approved', 'connected'];
+		const at = order.indexOf(a.stage);
+		const rows = [[
+			/* translators: %s: app name (Claude or ChatGPT). Registration is anonymous: only the client's address is known. */
+			sprintf(__('A client with the %s address registered on your site', 'llamly'), appName),
+			/* translators: %s: app name (Claude or ChatGPT). */
+			sprintf(__('Waiting for %s to reach your site', 'llamly'), appName)],
+			[__('You approved access', 'llamly'), __('You approve access on your site', 'llamly')],
+			[__('Connected', 'llamly'), __('Connected', 'llamly')]];
+		const items = rows.map((r, i) => {
+			const done = at > i, current = at === i;
+			return '<li class="ll-funnel__step' + (done ? ' is-done' : current ? ' is-current' : '') + '">' +
+				(done ? icon('check', 'll-icon--sm') : current ? '<span class="ll-dot ll-dot--warning ll-dot--pulse"></span>' :
+					'<span class="ll-dot ll-dot--off"></span>') + '<span>' + esc(done ? r[0] : r[1]) + '</span></li>';
+		}).join('');
+		const quiet = a.quiet ? '<div class="ll-callout ll-callout--warning ll-funnel__quiet" role="status">' + icon('alert-triangle') +
+			'<div class="ll-callout__body"><span class="ll-callout__title">' +
+			/* translators: %s: app name (Claude or ChatGPT). */
+			esc(sprintf(__('%s hasn\'t reached your site yet', 'llamly'), appName)) + '</span><span>' +
+			esc(__('More than 3 minutes have passed since you clicked. The usual causes:', 'llamly')) + '</span><ul class="ll-funnel__causes">' +
+			(appName === 'Claude' ? '<li>' + esc(__('Your Claude account is in a Team or Enterprise organization, and the owner hasn\'t added the connector yet. See below.',
+				'llamly')) + '</li>' : '') +
+			/* translators: %s: the /.well-known/ path. */
+			'<li>' + sprintf(esc(__('The web server doesn\'t pass the site\'s %s addresses to WordPress. Run the connection diagnostics below.',
+				'llamly')), '<code>/.well-known/</code>') + '</li></ul></div></div>' : '';
+		return '<div class="ll-funnel" data-stage="' + esc(a.stage) + '"><span class="ll-funnel__title">' +
+			/* translators: %s: app name (Claude or ChatGPT). */
+			esc(sprintf(__('Connecting to %s', 'llamly'), appName)) + '</span><ol class="ll-funnel__steps">' + items + '</ol></div>' + quiet;
+	}
+	function altBlock(id) {
+		const a = attemptFor(id);
+		const auto = !!(a && a.quiet);
+		const open = (auto && !ui.altDismissed[id]) || !!ui.altOpen[id];
+		const org = site().claude_org_install_url;
+		const orgLink = org ? '<a href="' + esc(org) +
+			'" target="_blank" rel="noopener noreferrer" data-act="open-org"><strong>Organization settings › Connectors</strong></a>' :
+			'<strong>Organization settings › Connectors</strong>';
+		const name = site().host || '';
+		return '<details class="ll-alt' + (auto ? ' is-highlight' : '') + '" data-alt="' + id + '"' + (open ? ' open' : '') + '><summary>' +
+			icon('chevron-right') + esc(__('Didn\'t work? Try another way', 'llamly')) + '</summary><div class="ll-alt__body">' +
+			'<div class="ll-alt__part"><h5 class="ll-alt__title">' + esc(__('Claude Team or Enterprise account', 'llamly')) + '</h5>' +
+			'<ol class="ll-substeps"><li>' +
+			/* translators: %s: "Organization settings › Connectors" (Claude menu path, kept in English). */
+			sprintf(esc(__('The organization owner adds the connector in %s, with this name and address:', 'llamly')), orgLink) +
+			'<div class="ll-alt__fields">' + copyField(name, __('Copy name', 'llamly')) + copyField(endpoint(), __('Copy address', 'llamly')) +
+			'</div></li><li>' +
+			__('Then you find it in <strong>Customize › Connectors</strong> and click <strong>Connect</strong>.', 'llamly') +
+			'</li></ol></div>' +
+			'<div class="ll-alt__part"><h5 class="ll-alt__title">' + esc(__('Connect from the terminal instead', 'llamly')) + '</h5>' +
+			'<p>' + esc(__('Claude Code and Codex connect with an access key. They don\'t need the organization owner.', 'llamly')) + '</p>' +
+			'<div class="ll-row"><button type="button" class="ll-btn ll-btn--sm" data-act="goto-client" data-client="claude-code">' +
+			esc(__('Connect Claude Code', 'llamly')) + '</button><button type="button" class="ll-btn ll-btn--sm" data-act="goto-client" data-client="codex">' +
+			esc(__('Connect Codex', 'llamly')) + '</button></div></div></div></details>';
+	}
+
 	function oauthRecipe(id) {
 		const isGpt = id === 'chatgpt';
 		const isDesktop = id === 'claude-desktop';
@@ -676,6 +741,7 @@
 			? step(1, esc(_x('Open ChatGPT', 'step title', 'llamly')),
 				'<div class="ll-row"><button type="button" class="ll-btn ll-btn--primary" data-act="open-app" data-client="' + id +
 				'">' + esc(_x('Open ChatGPT', 'button', 'llamly')) + ' ' + icon('external-link') + '</button></div>' +
+				funnelBox(id, appName) +
 				'<p>' + esc(__('Copies your site address, opens new connections for 30 minutes and opens ChatGPT in another tab.', 'llamly')) + '</p>' +
 				'<details class="ll-disclosure"><summary>' + icon('chevron-right') +
 					esc(__('I\'d rather copy the address and do it by hand', 'llamly')) + '</summary><div class="ll-disclosure__body">' +
@@ -684,6 +750,7 @@
 			: step(1, esc(sprintf(__('Add to %s', 'llamly'), appName)),
 				'<div class="ll-row"><button type="button" class="ll-btn ll-btn--primary" data-act="open-app" data-client="' + id +
 				'">' + esc(__('Add to Claude', 'llamly')) + ' ' + icon('external-link') + '</button></div>' +
+				funnelBox(id, appName) + altBlock(id) +
 				/* translators: %s: MCP endpoint address. */
 				'<p>' +
 					sprintf(__('Opens claude.ai in another tab with this site already filled in and opens new connections for 30 minutes. Check that the address is %s and click <strong>Continue</strong> and <strong>Add</strong>.',
@@ -998,7 +1065,7 @@
 	const CHECK_LABEL = {
 		settings: __('Valid Llamly settings', 'llamly'), server_enabled: _x('MCP server on', 'diagnostic check', 'llamly'),
 			https: __('Site on HTTPS', 'llamly'), public_hostname: __('Address reachable by cloud apps', 'llamly'),
-		permalinks: __('Pretty permalinks', 'llamly'), api_keys: __('Access key available', 'llamly'),
+		permalinks: __('Permalinks', 'llamly'), api_keys: __('Access key available', 'llamly'),
 			oauth_prereqs: __('Browser sign-in requirements', 'llamly'), registration_window: __('New connections window',
 			'llamly'),
 		rest_blockers: __('Plugins that block the REST API', 'llamly'), abilities_bridge: 'WordPress Abilities API',
@@ -1150,7 +1217,10 @@
 		if (!target) { stopPoll(); return; }
 		if (ui.poll && ui.poll.client === id && ui.poll.target.type === target.type && ui.poll.target.rowId === target.rowId) { schedulePoll(); return; }
 		stopPoll();
-		if (target.type === 'oauth') target.baseline = new Set(connItems().filter((x) => x.kind === 'oauth').map((x) => x.id));
+		if (target.type === 'oauth') {
+			target.baseline = new Set(connItems().filter((x) => x.kind === 'oauth').map((x) => x.id));
+			target.forAttempt = !!attemptFor(id);
+		}
 		ui.poll = {client: id, target: target, started: Date.now(), timer: null, sig: connSignature()};
 		schedulePoll();
 	}
@@ -1165,11 +1235,24 @@
 		p.timer = setTimeout(pollTick, POLL_MS);
 	}
 	function connSignature() {
-		return JSON.stringify([connItems().map((x) => [x.id, x.last_used_at, x.revoked_at]), !!windowState().open]);
+		const at = attemptState();
+		return JSON.stringify([connItems().map((x) => [x.id, x.last_used_at, x.revoked_at]), !!windowState().open,
+			at ? [at.client, at.stage, !!at.quiet] : null]);
 	}
 	function pollHit(p) {
 		const items = connItems();
 		if (p.target.type === 'key') return items.find((x) => x.id === p.target.rowId && x.last_used_at && !x.revoked_at) || null;
+		// LLP-467: with an "Add to <app>" attempt, only the connection of the attempt's own grant counts (correlated on the
+		// server by client redirect, administrator and grant); any attempt for another app counts for nothing here.
+		const at = attemptState();
+		if (at && windowState().open) {
+			if (at.client === p.client) p.target.forAttempt = true; // an attempt seen while polling binds this poll to it
+			if (at.client !== p.client || !at.connection_id) return null;
+			return items.find((x) => x.id === at.connection_id && x.last_used_at && !x.revoked_at) || null;
+		}
+		// A poll started for an "Add to <app>" attempt ends with it: a closed window never falls back to "any new
+		// connection". The gate button starts a new poll for the manual path (below).
+		if (p.target.forAttempt) return null;
 		return items.find((x) => x.kind === 'oauth' && !p.target.baseline.has(x.id) && x.last_used_at && !x.revoked_at) || null;
 	}
 	function renderConexoesSafely() {
@@ -1212,6 +1295,19 @@
 		schedulePoll();
 	}
 	document.addEventListener('visibilitychange', () => { if (!document.hidden && ui.poll) schedulePoll(); });
+	// "Didn't work? Try another way" stays as the person left it when the page re-renders.
+	mount.addEventListener('toggle', (ev) => {
+		const d = ev.target;
+		if (!d || !d.matches || !d.matches('details[data-alt]')) return;
+		const id = d.dataset.alt;
+		// Opened on its own (Claude did not arrive): a close by the person sticks; the automatic open is not remembered.
+		// Opened again by hand after that close: remembered. (The automatic open never follows a close, so it stays unsaved.)
+		if (d.classList.contains('is-highlight')) {
+			if (!d.open) { ui.altDismissed[id] = true; ui.altOpen[id] = false; } else if (ui.altDismissed[id]) { ui.altDismissed[id] = false; ui.altOpen[id] = true; }
+			return;
+		}
+		ui.altOpen[id] = d.open;
+	}, true);
 
 	/* ---------- real actions ---------- */
 	async function withRevision(fn) {
@@ -1221,12 +1317,13 @@
 			return fn(Number(settings().revision || 0));
 		}
 	}
-	async function setWindow(action) {
+	async function setWindow(action, client) {
 		const result = await withRevision((revision) => api('connections/oauth-window', {method: 'POST',
-			body: {action: action, revision: revision},
+			body: Object.assign({action: action, revision: revision}, client ? {client: client} : {}),
 			errors: {stale_revision: __('The settings changed in another session. Try again.', 'llamly')}}));
 		if (result && result.settings && S.data) S.data.settings = result.settings;
 		if (S.conns && result && result.window) S.conns.window = result.window;
+		if (S.conns && result && 'attempt' in result) S.conns.attempt = result.attempt;
 		return result;
 	}
 
@@ -1340,6 +1437,9 @@
 				else if (act === 'gate-open' || act === 'gate-close') {
 					a.disabled = true;
 					await setWindow(act === 'gate-open' ? 'open' : 'close');
+					// Opening by hand (manual add): follow any new connection again, with a fresh baseline.
+					const shown = params().get('client');
+					if (act === 'gate-open' && shown && !attemptFor(shown)) { delete ui.expired[shown]; stopPoll(); }
 					refresh();
 					if (act === 'gate-open') toast(__('New connections open for 30 minutes', 'llamly'), {icon: 'unlock'});
 				} else if (act === 'open-app') {
@@ -1348,13 +1448,18 @@
 					if (id === 'chatgpt') copyText(endpoint());
 					// Opens on click (pop-up blockers), then opens the window on the server.
 					if (url) window.open(url, '_blank', 'noopener,noreferrer');
-					await setWindow('open');
+					await setWindow('open', id);
+					// A new click is a new attempt: follow it again even if an earlier one connected or timed out.
+					delete ui.connected[id]; delete ui.expired[id];
+					stopPoll(); // the next render takes a fresh baseline for the new attempt
+					delete ui.altDismissed[id];
 					ui.opened[id] = true;
 					refresh();
 					toast(id === 'chatgpt' ? __('Address copied. Paste it into ChatGPT as the MCP server URL.', 'llamly') :
 						__('We opened claude.ai in another tab', 'llamly'), {icon: 'external-link'});
 				} else if (act === 'oc-scope') { ui.opencodeScope = a.dataset.scope; refresh(); }
 				else if (act === 'hide-key') { const k = ui.keys[a.dataset.client]; if (k) k.secret = ''; refresh(); }
+				else if (act === 'goto-client') navigate({client: a.dataset.client});
 				else if (act === 'poll-again') { delete ui.expired[a.dataset.client]; refresh(); }
 				else if (act === 'run-doctor') {
 					ui.doctorRunning = true; refresh();
@@ -1443,7 +1548,9 @@
 		oauth_client_registered: __('App registered', 'llamly'), oauth_client_revoked: __('App registration revoked',
 			'llamly'), oauth_grant_created: __('Access approved', 'llamly'), oauth_grant_revoked: __('Access revoked', 'llamly'),
 		oauth_tokens_issued: __('Sign-in completed', 'llamly'), oauth_tokens_refreshed: __('Session renewed', 'llamly'),
-			oauth_window_open: __('New connections opened', 'llamly'), oauth_window_close: __('New connections closed', 'llamly'),
+			oauth_window_open: __('New connections opened', 'llamly'),
+			module_guide_trimmed: __('Add-on guide shortened', 'llamly'),
+			connect_started: __('Connection started', 'llamly'), connect_incomplete: __('Connection not completed', 'llamly'), oauth_window_close: __('New connections closed', 'llamly'),
 		oauth_code_reuse_detected: __('Sign-in code reused', 'llamly'),
 			oauth_refresh_reuse_detected: __('Session renewal reused', 'llamly'), permit_issued: __('Undo or redo approved',
 			'llamly'),
@@ -1472,13 +1579,25 @@
 	function credentialClient(cred) { return inferClient(connItems().find((x) => x.id === cred)); }
 	const isPersonCredential = (cred) => /^admin:/.test(String(cred || '')) || connItems().some((x) => x.id === cred && x.label === DOCTOR_KEY_LABEL);
 
+	// LLP-467: where an "Add to <app>" attempt stopped, from the connect_incomplete context.
+	function connectIncompleteDetail(ctx) {
+		const app = ctx.client === 'chatgpt' ? 'ChatGPT' : /^claude-/.test(String(ctx.client || '')) ? 'Claude' : __('The app', 'llamly');
+		return {
+			/* translators: %s: app name. */
+			waiting: sprintf(__('%s never reached the site. Check the connection diagnostics and, on Claude Team or Enterprise, that the owner added the connector.', 'llamly'), app),
+			/* translators: %s: app name. */
+			registered: sprintf(__('A client with the %s address registered on the site, but access was not approved on the sign-in page.', 'llamly'), app),
+			/* translators: %s: app name. */
+			approved: sprintf(__('Access was approved, but %s did not finish signing in.', 'llamly'), app),
+		}[ctx.stage] || __('The connection was not completed.', 'llamly');
+	}
 	function logRow(l) {
 		const r = RESULT[l.result] || RESULT.ok;
 		const isCall = l.event === 'tool_call' && l.tool;
 		const ctx = l.context && typeof l.context === 'object' ? l.context : {};
 		const code = ctx.code || ctx.error_code || ctx.error || '';
 		/* translators: %s: event label. */
-		const detail = l.result === 'ok' ? (isCall ? __('Request completed without problems.', 'llamly') : sprintf(__('%s.',
+		const detail = l.event === 'connect_incomplete' ? connectIncompleteDetail(ctx) : l.result === 'ok' ? (isCall ? __('Request completed without problems.', 'llamly') : sprintf(__('%s.',
 			'llamly'), eventLabel(l.event))) : (l.result === 'rate' ? __('Per-minute request limit reached.', 'llamly') :
 			l.result === 'denied' ? __('Request denied.', 'llamly') : __('The request ended with an error.', 'llamly'));
 		const name = credentialName(l.credential);
@@ -1497,7 +1616,7 @@
 				Number(l.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + esc(toggleLabel) + '">' +
 				icon('chevron-down') + '</button></td></tr>' +
 			'<tr class="lg-detail" id="lg-detail-' + Number(l.id) + '"' + (open ? '' : ' hidden') + '><td colspan="7"><dl class="lg-dl">' +
-			'<div><dt>' + esc(__('Detail', 'llamly')) + '</dt><dd>' + esc(detail) + '</dd></div>' +
+			'<div' + (l.event === 'connect_incomplete' ? ' class="lg-dl__wide"' : '') + '><dt>' + esc(__('Detail', 'llamly')) + '</dt><dd>' + esc(detail) + '</dd></div>' +
 			'<div><dt>' + esc(__('Event', 'llamly')) + '</dt><dd>' + esc(eventLabel(l.event)) + ' · <span class="ll-mono">' + esc(l.event) + '</span></dd></div>' +
 			(code ? '<div><dt>' + esc(__('Code', 'llamly')) + '</dt><dd class="ll-mono">' + esc(code) + '</dd></div>' : '') +
 			'<div><dt>IP</dt><dd class="ll-mono">' + esc(l.ip || '—') + '</dd></div>' +
@@ -1984,19 +2103,18 @@
 					esc(r[5]) + '</div>' : '') + '</dd>').join('') + '</dl></div></section>';
 	}
 
-	/** The one place in Llamly that points to Llamly Pro (LLP-455). Nothing in Llamly is locked; hidden while Llamly Pro is active. */
+	/** Points to Llamly > Llamly Pro (LLP-462), the Llamly page with the plans. Nothing in Llamly is locked; hidden while Llamly Pro is active. */
 	function proSection() {
 		const pro = config.pro || {};
 		if (pro.active) return '';
-		const url = typeof pro.url === 'string' && pro.url.indexOf('https://') === 0 ? pro.url : '';
+		const page = typeof pro.page === 'string' && pro.page.indexOf(config.adminUrl || '\u0000') === 0 ? pro.page : '';
 		return '<section id="llamly-pro" data-pro><div class="ll-section-head"><div><h2 class="ll-section-title">' +
 			esc(__('Llamly Pro', 'llamly')) + '</h2><p class="ll-section-desc">' +
 			esc(__('Everything on these screens is free and stays free.', 'llamly')) + '</p></div></div>' +
 			'<div class="ll-card about-pro"><p>' +
 			esc(__('Llamly Pro is a separate add-on with extra modules for your agent. The first one, Llamly Builder, builds pages in Elementor and in the block editor.',
-			'llamly')) + '</p>' + (url ? '<a class="ll-btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
-			esc(__('Learn about Llamly Pro', 'llamly')) + icon('external-link') + '</a>' : '<p class="ll-faint">' +
-			esc(__('Coming soon.', 'llamly')) + '</p>') + '</div></section>';
+			'llamly')) + '</p>' + (page ? '<a class="ll-btn" href="' + esc(page) + '">' +
+			esc(__('See Llamly Pro plans', 'llamly')) + '</a>' : '') + '</div></section>';
 	}
 
 	tabs.about = {

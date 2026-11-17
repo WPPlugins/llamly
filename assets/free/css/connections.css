@@ -184,3 +184,31 @@
 .llamly .ll-picker__other .ll-copyfield .ll-btn:hover { background: #3a444d; }
 .ll-picker :focus-visible { box-shadow: 0 0 0 2px var(--ll-dark), 0 0 0 4px var(--ll-emerald); }
 @media (max-width: 960px) { .ll-picker { border-bottom-color: var(--ll-dark-line); } }
+
+/* LLP-467: how far the app got after "Add to <app>" */
+.ll-funnel { display: grid; gap: var(--ll-2); padding: var(--ll-3) var(--ll-4); border-radius: var(--ll-radius);
+	background: var(--ll-subtle); border: 1px solid var(--ll-border); font-size: var(--ll-fs-sm); }
+.ll-funnel__title { font-weight: 600; color: var(--ll-text); }
+.ll-funnel__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ll-funnel__step { display: flex; align-items: center; gap: var(--ll-2); color: var(--ll-text-3); }
+.ll-funnel__step.is-current { color: var(--ll-text); font-weight: 600; }
+.ll-funnel__step.is-done { color: var(--ll-text-2); }
+.ll-funnel__step.is-done .ll-icon { color: var(--ll-success); }
+.ll-funnel__step .ll-dot, .ll-funnel__step .ll-icon { flex: none; }
+.ll-funnel__causes { margin: 0; padding-left: 18px; display: grid; gap: 4px; list-style: disc; }
+
+/* LLP-467: "Didn't work? Try another way", one discreet line under the button */
+.ll-alt summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+	font-size: var(--ll-fs-sm); color: var(--ll-text-2); }
+.ll-alt summary::-webkit-details-marker { display: none; }
+.ll-alt summary .ll-icon { width: 16px; height: 16px; transition: transform 150ms; }
+.ll-alt[open] summary .ll-icon { transform: rotate(90deg); }
+.ll-alt summary:hover { color: var(--ll-text); }
+.ll-alt__body { margin-top: var(--ll-3); padding: var(--ll-3) var(--ll-4); display: grid; gap: var(--ll-4);
+	border: 1px solid var(--ll-border); border-radius: var(--ll-radius); background: var(--ll-surface); }
+.ll-alt.is-highlight summary { color: var(--ll-text); font-weight: 600; }
+.ll-alt.is-highlight .ll-alt__body { border-color: var(--ll-warning-line); box-shadow: 0 0 0 3px var(--ll-warning-bg); }
+.ll-alt__part { display: grid; gap: var(--ll-2); min-width: 0; }
+.ll-alt__part > p { color: var(--ll-text-2); font-size: var(--ll-fs-sm); }
+.ll-alt__title { font-size: var(--ll-fs-md); font-weight: 600; margin: 0; }
+.ll-alt__fields { display: grid; gap: var(--ll-2); margin-top: var(--ll-2); }

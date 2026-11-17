@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Llamly 1.1.0\n"
+"Project-Id-Version: Llamly 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/llamly\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-11T09:37:34-03:00\n"
+"POT-Creation-Date: 2026-11-16T16:27:08-03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: llamly\n"
@@ -26,217 +26,217 @@ msgstr ""
 
 #. Author of the plugin
 #: llamly.php
-#: src/Free/Admin/AdminPage.php:129
-#: src/Free/Admin/AdminPage.php:130
-#: src/Free/Admin/AdminPage.php:234
+#: src/Free/Admin/AdminPage.php:124
+#: src/Free/Admin/AdminPage.php:125
+#: src/Free/Admin/AdminPage.php:229
 #: src/Free/Core/Abilities.php:40
 msgid "Llamly"
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:78
+#: src/Free/Admin/AdminController.php:79
 msgid "Only a signed-in site administrator can use Llamly settings."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:82
+#: src/Free/Admin/AdminController.php:83
 msgid "Reload the Llamly page to refresh its security token."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:148
+#: src/Free/Admin/AdminController.php:152
 msgid "Send a JSON key request."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:154
+#: src/Free/Admin/AdminController.php:158
 msgid "Provide a key label and a valid access level."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:157
+#: src/Free/Admin/AdminController.php:161
 msgid "This key name is reserved for the connection Doctor."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:176
+#: src/Free/Admin/AdminController.php:180
 msgid "Provide a valid access level and tool list."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:188
+#: src/Free/Admin/AdminController.php:192
 msgid "Choose whether to open or close the connection window."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:193
+#: src/Free/Admin/AdminController.php:199
 msgid "The OAuth registration window could not be updated."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:204
+#: src/Free/Admin/AdminController.php:210
 msgid "The OAuth window and its audit event could not be saved."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:216
+#: src/Free/Admin/AdminController.php:230
 msgid "The OAuth connection could not be revoked."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:221
+#: src/Free/Admin/AdminController.php:235
 msgid "The active OAuth connection was not found."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:229
+#: src/Free/Admin/AdminController.php:243
 msgid "The OAuth connection could not be revoked with its audit record."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:240
+#: src/Free/Admin/AdminController.php:254
 msgid "The OAuth client could not be revoked."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:245
+#: src/Free/Admin/AdminController.php:259
 msgid "The active OAuth client was not found."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:254
+#: src/Free/Admin/AdminController.php:268
 msgid "The OAuth client and its audit event could not be revoked."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:268
+#: src/Free/Admin/AdminController.php:282
 msgid "Settings and their current revision are required."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:273
+#: src/Free/Admin/AdminController.php:287
 msgid "The settings transaction could not start."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:284
+#: src/Free/Admin/AdminController.php:298
 msgid "The settings and audit event could not be committed."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:537
+#: src/Free/Admin/AdminController.php:551
 msgid "This change was interrupted and blocks the item until it is reviewed."
 msgstr ""
 
 #. translators: %s: add-on name.
-#: src/Free/Admin/AdminController.php:558
+#: src/Free/Admin/AdminController.php:572
 #, php-format
 msgid "Made by the add-on “%s”, which is not active. Activate it to undo or redo this change."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:594
+#: src/Free/Admin/AdminController.php:608
 msgid "The time to undo this change has ended."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:603
+#: src/Free/Admin/AdminController.php:617
 msgid "It was already undone and redone once. It cannot be undone again."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:610
+#: src/Free/Admin/AdminController.php:624
 msgid "The time to redo this change has ended."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:614
+#: src/Free/Admin/AdminController.php:628
 msgid "The item changed after this change was undone. Redo is unavailable."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:633
+#: src/Free/Admin/AdminController.php:647
 msgid "A newer change to this item was already undone and redone and cannot be undone again."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:634
+#: src/Free/Admin/AdminController.php:648
 msgid "A newer change to this item can no longer be undone because its time has ended."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:636
+#: src/Free/Admin/AdminController.php:650
 msgid "To go back to this point, use Undo anyway."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:637
+#: src/Free/Admin/AdminController.php:651
 msgid "Check the item in WordPress."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:640
+#: src/Free/Admin/AdminController.php:654
 msgid "Undo the newer changes to this item first."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:649
+#: src/Free/Admin/AdminController.php:663
 msgid "The item was deleted outside Llamly after this change."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:650
+#: src/Free/Admin/AdminController.php:664
 msgid "The item was changed outside Llamly after this change."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:808
+#: src/Free/Admin/AdminController.php:822
 msgid "Confirm undoing the batch in the dialog before continuing."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:826
+#: src/Free/Admin/AdminController.php:840
 msgid "No committed changes were found for this batch."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:936
+#: src/Free/Admin/AdminController.php:951
 msgid "Confirm clearing the audit log in the dialog before continuing."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:941
+#: src/Free/Admin/AdminController.php:956
 msgid "The audit log transaction could not start."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:946
+#: src/Free/Admin/AdminController.php:961
 msgid "The audit log could not be cleared."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:951
+#: src/Free/Admin/AdminController.php:966
 msgid "The audit log was cleared but the confirmation event could not be recorded."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:955
+#: src/Free/Admin/AdminController.php:970
 msgid "The audit log clear could not be committed."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:976
+#: src/Free/Admin/AdminController.php:992
 msgid "You do not have permission to export Llamly logs."
 msgstr ""
 
-#: src/Free/Admin/AdminController.php:1000
+#: src/Free/Admin/AdminController.php:1016
 msgid "The CSV export could not start."
 msgstr ""
 
-#: src/Free/Admin/AdminPage.php:57
-#: assets/free/js/admin.js:1993
-msgid "Llamly Pro"
+#: src/Free/Admin/AdminPage.php:52
+msgid "Get Llamly Pro"
 msgstr ""
 
-#: src/Free/Admin/AdminPage.php:200
+#: src/Free/Admin/AdminPage.php:195
 msgid "Llamly is ready."
 msgstr ""
 
-#: src/Free/Admin/AdminPage.php:201
+#: src/Free/Admin/AdminPage.php:196
 msgid "Connect Claude, ChatGPT or another AI app to this site. It takes about a minute."
 msgstr ""
 
-#: src/Free/Admin/AdminPage.php:202
+#: src/Free/Admin/AdminPage.php:197
 msgid "Connect an app"
 msgstr ""
 
-#: src/Free/Admin/AdminPage.php:203
+#: src/Free/Admin/AdminPage.php:198
 msgid "Dismiss"
 msgstr ""
 
-#: src/Free/Admin/AdminPage.php:209
+#: src/Free/Admin/AdminPage.php:204
 msgid "You do not have permission to dismiss this notice."
 msgstr ""
 
-#: src/Free/Admin/AdminPage.php:220
+#: src/Free/Admin/AdminPage.php:215
+#: src/Free/Admin/ProPage.php:232
 msgid "You do not have permission to access Llamly."
 msgstr ""
 
-#: src/Free/Admin/AdminPage.php:223
+#: src/Free/Admin/AdminPage.php:218
 msgid "Llamly setup"
 msgstr ""
 
-#: src/Free/Admin/AdminPage.php:224
+#: src/Free/Admin/AdminPage.php:219
 msgid "The required database tables are not ready. Retry the schema check before connecting clients."
 msgstr ""
 
-#: src/Free/Admin/AdminPage.php:228
+#: src/Free/Admin/AdminPage.php:223
 msgid "Verify database setup"
 msgstr ""
 
-#: src/Free/Admin/AdminPage.php:257
+#: src/Free/Admin/AdminPage.php:252
 msgid "You do not have permission to update Llamly."
 msgstr ""
 
@@ -328,28 +328,25 @@ msgstr ""
 msgid "Use terminal clients on a network that can reach this site, or provide a public HTTPS address for cloud clients."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:123
-msgid "Pretty permalinks enabled"
-msgstr ""
-
-#: src/Free/Admin/Doctor.php:123
-msgid "A pretty permalink structure is configured."
-msgstr ""
-
-#: src/Free/Admin/Doctor.php:123
-msgid "Plain permalinks may prevent root discovery paths from resolving."
-msgstr ""
-
-#: src/Free/Admin/Doctor.php:123
-msgid "Enable a pretty permalink structure, then rerun the Doctor."
+#: src/Free/Admin/Doctor.php:125
+#: assets/free/js/admin.js:1068
+msgid "Permalinks"
 msgstr ""
 
 #: src/Free/Admin/Doctor.php:125
+msgid "A pretty permalink structure is configured."
+msgstr ""
+
+#: src/Free/Admin/Doctor.php:125
+msgid "Plain permalinks are in use. Llamly serves its OAuth discovery paths without rewrite rules."
+msgstr ""
+
+#: src/Free/Admin/Doctor.php:127
 msgid "Bearer key available"
 msgstr ""
 
 #. translators: %d: number of active API keys.
-#: src/Free/Admin/Doctor.php:125
+#: src/Free/Admin/Doctor.php:127
 #, php-format
 msgid "%d active API key is stored; its secret is shown only at creation."
 msgid_plural "%d active API keys are stored; their secrets are shown only at creation."
@@ -357,332 +354,336 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of active API keys.
-#: src/Free/Admin/Doctor.php:125
+#: src/Free/Admin/Doctor.php:127
 msgid "No access key yet. That is normal until you connect a terminal app; create one in Connections when you are ready. OAuth grants are listed separately."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:128
+#: src/Free/Admin/Doctor.php:130
 msgid "Remote OAuth prerequisites"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:128
+#: src/Free/Admin/Doctor.php:130
 msgid "The site uses HTTPS and does not use a recognized local hostname. Client reachability still needs a real OAuth test."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:128
+#: src/Free/Admin/Doctor.php:130
 msgid "Remote OAuth needs a publicly reachable HTTPS site; local or plain HTTP URLs cannot establish that."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:128
+#: src/Free/Admin/Doctor.php:130
 msgid "Use the OAuth registration window only after the remote client can reach this public HTTPS site."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:130
+#: src/Free/Admin/Doctor.php:132
 msgid "New OAuth registration window"
 msgstr ""
 
 #. translators: %d: seconds until the registration window closes.
-#: src/Free/Admin/Doctor.php:130
+#: src/Free/Admin/Doctor.php:132
 #, php-format
 msgid "Open for about %d more seconds. Existing grants are unaffected when it closes."
 msgstr ""
 
 #. translators: %d: seconds until the registration window closes.
-#: src/Free/Admin/Doctor.php:130
+#: src/Free/Admin/Doctor.php:132
 msgid "Closed. This is the safe default: new clients cannot register and existing OAuth grants keep working. Open the 30-minute window in Connections only when you are ready to connect a client."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:132
+#: src/Free/Admin/Doctor.php:134
 msgid "Known REST-blocking plugins"
 msgstr ""
 
 #. translators: %s: comma-separated plugin names.
-#: src/Free/Admin/Doctor.php:132
+#: src/Free/Admin/Doctor.php:134
 #, php-format
 msgid "Security or cache plugins that sometimes restrict or cache REST requests are active: %s. This is only a heads-up; they do not necessarily block Llamly."
 msgstr ""
 
 #. translators: %s: comma-separated plugin names.
-#: src/Free/Admin/Doctor.php:132
+#: src/Free/Admin/Doctor.php:134
 msgid "No known REST-blocking plugin from the Llamly check list is active."
 msgstr ""
 
 #. translators: %s: comma-separated plugin names.
-#: src/Free/Admin/Doctor.php:132
+#: src/Free/Admin/Doctor.php:134
 msgid "If connections fail, allow the llamly/v1 REST namespace and the /.well-known/ paths in these plugins and exclude them from caching."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:136
+#: src/Free/Admin/Doctor.php:138
 msgid "WordPress Abilities API"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:138
+#: src/Free/Admin/Doctor.php:140
 msgid "The Abilities API is present and Llamly exposes its tools as abilities. Every call still goes through the journal and the same safe mode and approval rules."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:139
+#: src/Free/Admin/Doctor.php:141
 msgid "The Abilities API is present. Exposing Llamly tools as abilities is off; turn it on in Settings if another integration needs it."
 msgstr ""
 
 #. translators: %s: WordPress version.
-#: src/Free/Admin/Doctor.php:140
+#: src/Free/Admin/Doctor.php:142
 #, php-format
 msgid "This site runs WordPress %s, which has no Abilities API. MCP connections work normally."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:145
+#: src/Free/Admin/Doctor.php:147
 msgid "Llamly database schema"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:145
+#: src/Free/Admin/Doctor.php:147
 msgid "All current Llamly tables are installed at the expected version."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:145
+#: src/Free/Admin/Doctor.php:147
 msgid "The installed Llamly schema does not match this plugin version."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:145
+#: src/Free/Admin/Doctor.php:147
 msgid "Use the schema verification action on the Llamly page before connecting."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:148
+#: src/Free/Admin/Doctor.php:150
 msgid "Journal storage preflight"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:149
+#: src/Free/Admin/Doctor.php:151
 msgid "The current database connection and required InnoDB tables pass the mutation preflight. Writing is enabled and every change is journaled."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:150
+#: src/Free/Admin/Doctor.php:152
 msgid "The database passes the mutation preflight, but writing is turned off on this site (LLAMLY_FREE_MUTATIONS_VERIFIED is false)."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:150
+#: src/Free/Admin/Doctor.php:152
 msgid "Fix the requirement marked as failed below (or send this message to your host), then rerun the Doctor. Do not enable mutations manually."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:159
+#: src/Free/Admin/Doctor.php:161
 msgid "Loopback requests"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:159
+#: src/Free/Admin/Doctor.php:161
 msgid "Whether this server can call its own REST endpoint is tested by the connection checks, which need an administrator to run them."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:159
+#: src/Free/Admin/Doctor.php:161
 msgid "Run the connection checks above. If they fail, ask your host to allow the site to request its own URL."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:168
-#: src/Free/Admin/Doctor.php:175
+#: src/Free/Admin/Doctor.php:170
+#: src/Free/Admin/Doctor.php:177
 msgid "REST API reachable from the server"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:168
+#: src/Free/Admin/Doctor.php:170
 msgid "The server could not request its own REST index."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:168
-#: src/Free/Admin/Doctor.php:182
+#: src/Free/Admin/Doctor.php:170
+#: src/Free/Admin/Doctor.php:184
 msgid "Check DNS and loopback requests from the web server to this WordPress site."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:175
+#: src/Free/Admin/Doctor.php:177
 msgid "The REST index returns JSON and lists llamly/v1."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: src/Free/Admin/Doctor.php:175
+#: src/Free/Admin/Doctor.php:177
 #, php-format
 msgid "The REST index did not expose the expected namespace (HTTP %d)."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: src/Free/Admin/Doctor.php:175
+#: src/Free/Admin/Doctor.php:177
 msgid "Review rewrite rules, proxy rules, and REST access controls."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: src/Free/Admin/Doctor.php:182
-#: src/Free/Admin/Doctor.php:192
+#: src/Free/Admin/Doctor.php:184
+#: src/Free/Admin/Doctor.php:194
 msgid "Unauthenticated MCP challenge from the server"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:182
+#: src/Free/Admin/Doctor.php:184
 msgid "The server could not POST to its own MCP endpoint."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:189
+#: src/Free/Admin/Doctor.php:191
 msgid "A proxy may be stripping the WWW-Authenticate header."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:191
+#: src/Free/Admin/Doctor.php:193
 msgid "The endpoint returns a JSON 401 with its Bearer discovery challenge."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:191
+#: src/Free/Admin/Doctor.php:193
 msgid "The endpoint returns a JSON 401, but the WWW-Authenticate header is missing."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: src/Free/Admin/Doctor.php:191
+#: src/Free/Admin/Doctor.php:193
 #, php-format
 msgid "Expected an unauthenticated JSON 401 response (HTTP %d received)."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: src/Free/Admin/Doctor.php:192
+#: src/Free/Admin/Doctor.php:194
 msgid "Check whether a security plugin, WAF, or proxy intercepts the MCP route."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:199
-#: src/Free/Admin/Doctor.php:203
-#: src/Free/Admin/Doctor.php:207
-#: src/Free/Admin/Doctor.php:211
-#: src/Free/Admin/Doctor.php:217
-#: src/Free/Admin/Doctor.php:221
+#: src/Free/Admin/Doctor.php:201
+#: src/Free/Admin/Doctor.php:205
+#: src/Free/Admin/Doctor.php:209
+#: src/Free/Admin/Doctor.php:213
+#: src/Free/Admin/Doctor.php:219
+#: src/Free/Admin/Doctor.php:223
 msgid "Authenticated MCP handshake from the server"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:199
+#: src/Free/Admin/Doctor.php:201
 msgid "A temporary read-only key could not be created for the handshake check."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:199
+#: src/Free/Admin/Doctor.php:201
 msgid "Check that the current administrator and credential table are valid."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:203
+#: src/Free/Admin/Doctor.php:205
 msgid "The authenticated initialize handshake did not complete."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:203
+#: src/Free/Admin/Doctor.php:205
 msgid "Check the endpoint authentication path and the matching Logs event."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:207
+#: src/Free/Admin/Doctor.php:209
 msgid "The temporary read-only key was incomplete."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:207
+#: src/Free/Admin/Doctor.php:209
 msgid "Check the credential store before retrying."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:211
+#: src/Free/Admin/Doctor.php:213
 msgid "The server could not complete an authenticated request to its own MCP endpoint."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:211
+#: src/Free/Admin/Doctor.php:213
 msgid "Check the web server loopback route and the matching Logs event."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:217
+#: src/Free/Admin/Doctor.php:219
 msgid "A temporary read-only key completed initialize; the key is revoked after this check."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: src/Free/Admin/Doctor.php:217
+#: src/Free/Admin/Doctor.php:219
 #, php-format
 msgid "The authenticated initialize handshake did not complete (HTTP %d)."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: src/Free/Admin/Doctor.php:217
+#: src/Free/Admin/Doctor.php:219
 msgid "Review the endpoint authentication path and the matching Logs event."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:221
+#: src/Free/Admin/Doctor.php:223
 msgid "The authenticated handshake probe stopped unexpectedly. No response content or credential was recorded."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:221
+#: src/Free/Admin/Doctor.php:223
 msgid "Review the server error log and retry the Doctor."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:247
+#: src/Free/Admin/Doctor.php:249
 msgid "Temporary Doctor key cleanup"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:247
+#: src/Free/Admin/Doctor.php:249
 msgid "The temporary read-only key could not be confirmed revoked. Revoke temporary Doctor credentials before using this site."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:247
+#: src/Free/Admin/Doctor.php:249
 msgid "Review Connections and revoke the temporary Doctor key, then rerun the Doctor."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:256
-#: src/Free/Admin/Doctor.php:263
+#: src/Free/Admin/Doctor.php:258
+#: src/Free/Admin/Doctor.php:270
 msgid "OAuth discovery reachable from the server"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:256
+#: src/Free/Admin/Doctor.php:258
 msgid "The server could not request the site discovery document."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:256
+#: src/Free/Admin/Doctor.php:258
 msgid "Check root rewrite rules and loopback requests from the web server."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:263
+#: src/Free/Admin/Doctor.php:268
+msgid "Plain permalinks are in use and the web server did not pass this /.well-known/ address to WordPress (on Apache, plain permalinks write no rewrite rules). Choose any other structure in Settings > Permalinks, or have the server send /.well-known/oauth-* to index.php, then rerun the Doctor."
+msgstr ""
+
+#: src/Free/Admin/Doctor.php:270
 msgid "The discovery document is JSON with its required field."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: src/Free/Admin/Doctor.php:263
+#: src/Free/Admin/Doctor.php:270
 #, php-format
 msgid "The discovery document did not return valid JSON with the expected field (HTTP %d)."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: src/Free/Admin/Doctor.php:263
+#: src/Free/Admin/Doctor.php:270
 msgid "Review root .well-known rewrites, cache rules, and the public HTTPS setup."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:399
+#: src/Free/Admin/Doctor.php:406
 msgid "The response advertises HTTP Basic authentication before reaching the Llamly endpoint."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:402
+#: src/Free/Admin/Doctor.php:409
 msgid "Cloudflare challenged the diagnostic request before it reached WordPress."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:405
+#: src/Free/Admin/Doctor.php:412
 msgid "A ModSecurity rule rejected the JSON request before it reached the MCP endpoint."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:408
+#: src/Free/Admin/Doctor.php:415
 msgid "The site returned HTML where the Doctor expected JSON; a login page, WAF, or proxy may have intercepted the request."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:411
+#: src/Free/Admin/Doctor.php:418
 msgid "The JSON response has a byte-order mark or leading whitespace before its first object/array byte."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:415
+#: src/Free/Admin/Doctor.php:422
 msgid "A WAF, cache, or reverse proxy may have intercepted the request."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:418
+#: src/Free/Admin/Doctor.php:425
 msgid "The response content type is not JSON."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:421
+#: src/Free/Admin/Doctor.php:428
 msgid "The response body is not valid JSON."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:424
+#: src/Free/Admin/Doctor.php:431
 msgid "A cache header is present on a dynamic API response; verify this path is excluded from caching."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:444
-#: src/Free/Admin/Doctor.php:446
+#: src/Free/Admin/Doctor.php:451
+#: src/Free/Admin/Doctor.php:453
 msgid "Add-on modules"
 msgstr ""
 
 #. translators: %d: number of refused add-on modules.
-#: src/Free/Admin/Doctor.php:444
+#: src/Free/Admin/Doctor.php:451
 #, php-format
 msgid "%d add-on module was refused and is not loaded. Llamly and the other add-ons keep working."
 msgid_plural "%d add-on modules were refused and are not loaded. Llamly and the other add-ons keep working."
@@ -690,12 +691,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of refused add-on modules.
-#: src/Free/Admin/Doctor.php:444
+#: src/Free/Admin/Doctor.php:451
 msgid "Update the add-on and Llamly to compatible versions, or contact the add-on author with the reason shown here."
 msgstr ""
 
 #. translators: %d: number of active add-on modules.
-#: src/Free/Admin/Doctor.php:447
+#: src/Free/Admin/Doctor.php:454
 #, php-format
 msgid "%d add-on module is active. Its changes use the same journal, safe mode and undo as Llamly."
 msgid_plural "%d add-on modules are active. Their changes use the same journal, safe mode and undo as Llamly."
@@ -703,28 +704,28 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of active add-on modules.
-#: src/Free/Admin/Doctor.php:448
+#: src/Free/Admin/Doctor.php:455
 msgid "No add-on module is active."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:460
+#: src/Free/Admin/Doctor.php:467
 msgid "Named database locks"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:460
+#: src/Free/Admin/Doctor.php:467
 msgid "GET_LOCK works, so Llamly can serialize writes per object."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:460
+#: src/Free/Admin/Doctor.php:467
 msgid "GET_LOCK did not grant a lock, so Llamly cannot serialize writes per object."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:460
+#: src/Free/Admin/Doctor.php:467
 msgid "Ask your host to allow GET_LOCK() for the WordPress database user (it is blocked by some proxies and managed databases)."
 msgstr ""
 
 #. translators: %s: current value of the MySQL variable, or "unreadable".
-#: src/Free/Admin/Doctor.php:470
+#: src/Free/Admin/Doctor.php:477
 #: src/Free/History/MutationRunner.php:272
 #: src/Free/History/MutationRunner.php:342
 #: src/Free/History/MutationRunner.php:372
@@ -735,24 +736,116 @@ msgstr ""
 msgid "unreadable"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:471
+#: src/Free/Admin/Doctor.php:478
 msgid "Database version"
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:472
+#: src/Free/Admin/Doctor.php:479
 msgid "The database version is supported (MySQL 5.7.8+ or MariaDB 10.3+)."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:473
+#: src/Free/Admin/Doctor.php:480
 msgid "Llamly needs MySQL 5.7.8 or newer, or MariaDB 10.3 or newer."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:473
+#: src/Free/Admin/Doctor.php:480
 msgid "Ask your host to upgrade the database to MySQL 5.7.8+ or MariaDB 10.3+."
 msgstr ""
 
-#: src/Free/Admin/Doctor.php:481
+#: src/Free/Admin/Doctor.php:488
 msgid "The database does not pass the current journal and transaction preflight."
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:57
+#: src/Free/Admin/ProPage.php:58
+#: src/Free/Admin/ProPage.php:240
+#: src/Free/Admin/ProPage.php:245
+#: assets/free/js/admin.js:2112
+msgid "Llamly Pro"
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:246
+msgid "Llamly Pro is an optional add-on with extra modules for your agent. The first one, Llamly Builder, builds pages in Elementor and in the block editor."
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:247
+msgid "Everything in Llamly is free and stays free. Llamly Pro only adds modules."
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:251
+msgid "Llamly Pro is installed but not active."
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:252
+msgid "Activate it on the Plugins screen"
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:256
+msgid "Plans"
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:257
+msgid "A yearly license for a number of sites. Freemius sells Llamly Pro and handles payment and licenses."
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:265
+msgid "Plans and prices come from Freemius. Llamly contacts Freemius only when you click the button."
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:266
+msgid "Show plans and prices"
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:269
+msgid "Llamly could not load the plans from Freemius. Check the connection of this site and try again."
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:270
+#: assets/free/js/admin.js:451
+#: assets/free/js/admin.js:1647
+#: assets/free/js/admin.js:2429
+msgid "Try again"
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:273
+msgid "Llamly Pro is coming soon."
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:274
+msgid "The plans are not on sale yet."
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:276
+#: assets/free/js/admin.js:1196
+msgid "Check again"
+msgstr ""
+
+#. translators: %d: number of sites the license covers.
+#: src/Free/Admin/ProPage.php:290
+#, php-format
+msgid "%d site"
+msgid_plural "%d sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: yearly price, for example $59.
+#: src/Free/Admin/ProPage.php:295
+#, php-format
+msgid "%s <span>per year</span>"
+msgstr ""
+
+#. translators: %s: number of sites, for example "5 sites".
+#: src/Free/Admin/ProPage.php:298
+#, php-format
+msgid "Buy Llamly Pro for %s (opens Freemius checkout in a new tab)"
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:299
+msgid "Buy"
+msgstr ""
+
+#: src/Free/Admin/ProPage.php:304
+msgid "The checkout opens on freemius.com in a new tab. After the purchase, Freemius sends you the Llamly Pro download and license key by email."
 msgstr ""
 
 #: src/Free/Auth/Authenticator.php:20
@@ -891,7 +984,7 @@ msgid "Write tools are unavailable until the required post write and recovery ch
 msgstr ""
 
 #: src/Free/Auth/OAuthRedirectPolicy.php:79
-#: assets/free/js/admin.js:2222
+#: assets/free/js/admin.js:2340
 msgid "A desktop or terminal app"
 msgstr ""
 
@@ -1013,7 +1106,7 @@ msgid "Your WordPress user cannot grant write access."
 msgstr ""
 
 #: src/Free/Auth/OAuthServer.php:402
-#: assets/free/js/admin.js:2769
+#: assets/free/js/admin.js:2887
 msgid "Try again in a moment."
 msgstr ""
 
@@ -1197,21 +1290,21 @@ msgstr ""
 msgid "Llamly activation failed"
 msgstr ""
 
-#: src/Free/Core/Plugin.php:246
+#: src/Free/Core/Plugin.php:242
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: src/Free/Core/Plugin.php:364
+#: src/Free/Core/Plugin.php:360
 msgid "Llamly database setup is incomplete. MCP requests and the admin interface are paused until the schema is verified."
 msgstr ""
 
 #. translators: %s: internal error code.
-#: src/Free/Core/Plugin.php:365
+#: src/Free/Core/Plugin.php:361
 #, php-format
 msgid "Last error: %s"
 msgstr ""
 
-#: src/Free/Core/Plugin.php:370
+#: src/Free/Core/Plugin.php:366
 msgid "Continue without a backup"
 msgstr ""
 
@@ -1367,7 +1460,7 @@ msgstr ""
 
 #: src/Free/History/Adapters/CommentObject.php:514
 #: src/Free/History/Adapters/CommentObject.php:519
-#: src/Free/History/Engine.php:1642
+#: src/Free/History/Engine.php:1661
 msgid "(comment)"
 msgstr ""
 
@@ -1401,8 +1494,8 @@ msgid "Custom CSS cannot be changed through Llamly. Use the WordPress Site Edito
 msgstr ""
 
 #: src/Free/History/Adapters/GlobalStylesObject.php:285
-#: src/Free/History/Engine.php:1644
-#: assets/free/js/admin.js:2098
+#: src/Free/History/Engine.php:1663
+#: assets/free/js/admin.js:2216
 msgid "Global styles"
 msgstr ""
 
@@ -1529,7 +1622,7 @@ msgstr ""
 
 #: src/Free/History/Adapters/MediaObject.php:609
 #: src/Free/History/Adapters/PostObject.php:587
-#: src/Free/History/Engine.php:1652
+#: src/Free/History/Engine.php:1671
 msgid "(untitled)"
 msgstr ""
 
@@ -1762,7 +1855,7 @@ msgid "The menu location \"%s\" is now used by another menu."
 msgstr ""
 
 #: src/Free/History/Adapters/MenuObject.php:999
-#: src/Free/History/Engine.php:1646
+#: src/Free/History/Engine.php:1665
 msgid "(menu)"
 msgstr ""
 
@@ -1791,8 +1884,8 @@ msgid "The option row could not be restored."
 msgstr ""
 
 #: src/Free/History/Adapters/OptionObject.php:174
-#: src/Free/History/Engine.php:1648
-#: assets/free/js/admin.js:2221
+#: src/Free/History/Engine.php:1667
+#: assets/free/js/admin.js:2339
 msgid "Site option"
 msgstr ""
 
@@ -1806,7 +1899,7 @@ msgid "WordPress did not create the pattern."
 msgstr ""
 
 #: src/Free/History/Adapters/PatternObject.php:79
-#: src/Free/Tools/GutenbergTools.php:1019
+#: src/Free/Tools/GutenbergTools.php:1022
 msgid "The connected user cannot change this pattern."
 msgstr ""
 
@@ -1836,7 +1929,7 @@ msgid "WordPress did not store the pattern sync status."
 msgstr ""
 
 #: src/Free/History/Adapters/PatternObject.php:214
-#: src/Free/History/Engine.php:1650
+#: src/Free/History/Engine.php:1669
 msgid "(untitled pattern)"
 msgstr ""
 
@@ -1973,7 +2066,7 @@ msgid "WordPress did not update the template."
 msgstr ""
 
 #: src/Free/History/Adapters/TemplateObject.php:237
-#: src/Free/History/Engine.php:1654
+#: src/Free/History/Engine.php:1673
 msgid "(template)"
 msgstr ""
 
@@ -2091,8 +2184,8 @@ msgid "The default term assignment could not be undone."
 msgstr ""
 
 #: src/Free/History/Adapters/TermObject.php:570
-#: src/Free/History/Engine.php:1656
-#: assets/free/js/admin.js:2221
+#: src/Free/History/Engine.php:1675
+#: assets/free/js/admin.js:2339
 msgid "(unnamed term)"
 msgstr ""
 
@@ -2132,359 +2225,359 @@ msgstr ""
 msgid "This post changed while the editor was open. Copy your unsaved text, then reload before saving."
 msgstr ""
 
-#: src/Free/History/Engine.php:274
-#: src/Free/History/Engine.php:367
+#: src/Free/History/Engine.php:293
+#: src/Free/History/Engine.php:386
 msgid "This completed activity item is no longer available to undo."
 msgstr ""
 
-#: src/Free/History/Engine.php:277
-#: src/Free/History/Engine.php:313
+#: src/Free/History/Engine.php:296
+#: src/Free/History/Engine.php:332
 msgid "Undo this activity item before redoing it."
 msgstr ""
 
-#: src/Free/History/Engine.php:281
+#: src/Free/History/Engine.php:300
 msgid "This activity item cannot be undone through Llamly."
 msgstr ""
 
-#: src/Free/History/Engine.php:284
+#: src/Free/History/Engine.php:303
 msgid "The activity snapshots have expired and this change can no longer be undone."
 msgstr ""
 
-#: src/Free/History/Engine.php:287
+#: src/Free/History/Engine.php:306
 msgid "The site database was restored after this change, so it can no longer be undone or redone."
 msgstr ""
 
-#: src/Free/History/Engine.php:292
+#: src/Free/History/Engine.php:311
 msgid "The stored activity snapshot is incomplete."
 msgstr ""
 
-#: src/Free/History/Engine.php:304
-#: src/Free/History/Engine.php:373
+#: src/Free/History/Engine.php:323
+#: src/Free/History/Engine.php:392
 msgid "This activity item has already been undone."
 msgstr ""
 
-#: src/Free/History/Engine.php:306
+#: src/Free/History/Engine.php:325
 msgid "This activity item has already been redone and cannot start another undo cycle."
 msgstr ""
 
-#: src/Free/History/Engine.php:316
+#: src/Free/History/Engine.php:335
 msgid "The activity snapshots have expired and this change can no longer be redone."
 msgstr ""
 
-#: src/Free/History/Engine.php:319
+#: src/Free/History/Engine.php:338
 msgid "This activity item has already been redone."
 msgstr ""
 
-#: src/Free/History/Engine.php:327
+#: src/Free/History/Engine.php:346
 msgid "The stored activity fingerprint is invalid."
 msgstr ""
 
-#: src/Free/History/Engine.php:339
+#: src/Free/History/Engine.php:358
 msgid "Your WordPress user cannot undo this change."
 msgstr ""
 
-#: src/Free/History/Engine.php:350
+#: src/Free/History/Engine.php:369
 msgid "This connection cannot undo that change."
 msgstr ""
 
-#: src/Free/History/Engine.php:370
+#: src/Free/History/Engine.php:389
 msgid "Block batches cannot be forced back; undo the newer changes first."
 msgstr ""
 
-#: src/Free/History/Engine.php:405
+#: src/Free/History/Engine.php:424
 msgid "Confirm the forced undo in Activity first."
 msgstr ""
 
-#: src/Free/History/Engine.php:459
-#: src/Free/History/Engine.php:488
+#: src/Free/History/Engine.php:478
+#: src/Free/History/Engine.php:507
 msgid "This request is not waiting for approval."
 msgstr ""
 
-#: src/Free/History/Engine.php:468
-#: src/Free/History/Engine.php:471
+#: src/Free/History/Engine.php:487
+#: src/Free/History/Engine.php:490
 msgid "Only an administrator who can change this item can approve the request."
 msgstr ""
 
-#: src/Free/History/Engine.php:484
+#: src/Free/History/Engine.php:503
 msgid "Only an administrator can reject this request."
 msgstr ""
 
-#: src/Free/History/Engine.php:703
+#: src/Free/History/Engine.php:722
 msgid "Safe mode is on and this change needs explicit confirmation. Nothing was changed. Ask the user whether to go ahead; only if they agree, repeat the same call with the same idempotency_key and confirm: true."
 msgstr ""
 
-#: src/Free/History/Engine.php:715
+#: src/Free/History/Engine.php:734
 msgid "A site administrator must approve this change in Llamly › Activity. After approval, repeat the same call with the same idempotency_key."
 msgstr ""
 
-#: src/Free/History/Engine.php:747
+#: src/Free/History/Engine.php:766
 msgid "This request waited too long for approval and expired. Send it again with a new idempotency_key."
 msgstr ""
 
-#: src/Free/History/Engine.php:752
+#: src/Free/History/Engine.php:771
 msgid "The approval policy changed; send the request again with a new idempotency_key."
 msgstr ""
 
-#: src/Free/History/Engine.php:800
-#: src/Free/History/Engine.php:874
+#: src/Free/History/Engine.php:819
+#: src/Free/History/Engine.php:893
 msgid "This operation changed while it was being retried."
 msgstr ""
 
-#: src/Free/History/Engine.php:829
+#: src/Free/History/Engine.php:848
 msgid "Another Llamly or editor save is in progress. Retry with the same idempotency key."
 msgstr ""
 
-#: src/Free/History/Engine.php:835
+#: src/Free/History/Engine.php:854
 msgid "The durable operation row could not be read."
 msgstr ""
 
-#: src/Free/History/Engine.php:841
+#: src/Free/History/Engine.php:860
 msgid "An administrator must review the pending recovery before another Llamly change."
 msgstr ""
 
-#: src/Free/History/Engine.php:854
+#: src/Free/History/Engine.php:873
 msgid "This operation is still being recovered. Retry with the same idempotency key."
 msgstr ""
 
-#: src/Free/History/Engine.php:865
+#: src/Free/History/Engine.php:884
 msgid "The same request was already rejected and will not be repeated."
 msgstr ""
 
-#: src/Free/History/Engine.php:896
+#: src/Free/History/Engine.php:915
 msgid "The current state could not be read from the database."
 msgstr ""
 
-#: src/Free/History/Engine.php:900
+#: src/Free/History/Engine.php:919
 msgid "The requested item was not found."
 msgstr ""
 
-#: src/Free/History/Engine.php:905
+#: src/Free/History/Engine.php:924
 msgid "The item changed after this activity entry. Undo the more recent changes first."
 msgstr ""
 
-#: src/Free/History/Engine.php:906
+#: src/Free/History/Engine.php:925
 msgid "The item changed after the caller read it. Read it again before updating."
 msgstr ""
 
-#: src/Free/History/Engine.php:945
+#: src/Free/History/Engine.php:964
 msgid "The activity item being reversed was not found."
 msgstr ""
 
-#: src/Free/History/Engine.php:954
+#: src/Free/History/Engine.php:973
 #: src/Free/Mcp/Dispatcher.php:156
 msgid "The requested tool is not registered."
 msgstr ""
 
-#: src/Free/History/Engine.php:965
+#: src/Free/History/Engine.php:984
 msgid "The object generation row could not be created."
 msgstr ""
 
-#: src/Free/History/Engine.php:978
-#: src/Free/History/Engine.php:989
+#: src/Free/History/Engine.php:997
+#: src/Free/History/Engine.php:1008
 msgid "An incomplete operation blocks this item until an administrator reviews it."
 msgstr ""
 
-#: src/Free/History/Engine.php:1024
+#: src/Free/History/Engine.php:1043
 msgid "The snapshot could not be serialized to the journal."
 msgstr ""
 
-#: src/Free/History/Engine.php:1028
+#: src/Free/History/Engine.php:1047
 msgid "This change is too large to keep a reversible snapshot, so it was not applied."
 msgstr ""
 
-#: src/Free/History/Engine.php:1035
+#: src/Free/History/Engine.php:1054
 msgid "The durable operation transaction could not start."
 msgstr ""
 
-#: src/Free/History/Engine.php:1042
+#: src/Free/History/Engine.php:1061
 msgid "Another operation is pending for this item."
 msgstr ""
 
-#: src/Free/History/Engine.php:1048
+#: src/Free/History/Engine.php:1067
 msgid "The item changed while the operation was being prepared."
 msgstr ""
 
-#: src/Free/History/Engine.php:1070
+#: src/Free/History/Engine.php:1089
 msgid "The applying marker or object generation could not be committed."
 msgstr ""
 
-#: src/Free/History/Engine.php:1076
+#: src/Free/History/Engine.php:1095
 msgid "The applying marker was not durably committed."
 msgstr ""
 
-#: src/Free/History/Engine.php:1091
+#: src/Free/History/Engine.php:1110
 msgid "The operation transaction marker could not be written."
 msgstr ""
 
-#: src/Free/History/Engine.php:1104
+#: src/Free/History/Engine.php:1123
 msgid "The item changed before the Llamly update began. No Llamly changes were applied."
 msgstr ""
 
-#: src/Free/History/Engine.php:1115
+#: src/Free/History/Engine.php:1134
 msgid "This change needs a fresh administrator approval. Confirm it again in Activity."
 msgstr ""
 
-#: src/Free/History/Engine.php:1134
+#: src/Free/History/Engine.php:1153
 msgid "WordPress did not return the changed item."
 msgstr ""
 
-#: src/Free/History/Engine.php:1143
+#: src/Free/History/Engine.php:1162
 msgid "The changed item could not be read back from the database."
 msgstr ""
 
-#: src/Free/History/Engine.php:1148
-#: src/Free/History/Engine.php:1159
+#: src/Free/History/Engine.php:1167
+#: src/Free/History/Engine.php:1178
 msgid "WordPress changed the restored item while saving it, so the undo or redo was cancelled."
 msgstr ""
 
-#: src/Free/History/Engine.php:1171
-#: src/Free/History/Engine.php:1176
+#: src/Free/History/Engine.php:1190
+#: src/Free/History/Engine.php:1195
 msgid "WordPress saved the item differently from the request, so the change was cancelled."
 msgstr ""
 
-#: src/Free/History/Engine.php:1181
+#: src/Free/History/Engine.php:1200
 msgid "The object version row could not be stored."
 msgstr ""
 
-#: src/Free/History/Engine.php:1187
+#: src/Free/History/Engine.php:1206
 msgid "The object generation marker changed during the write."
 msgstr ""
 
-#: src/Free/History/Engine.php:1216
+#: src/Free/History/Engine.php:1235
 msgid "The operation result or object generation could not be committed."
 msgstr ""
 
-#: src/Free/History/Engine.php:1229
+#: src/Free/History/Engine.php:1248
 msgid "The required audit event could not be committed."
 msgstr ""
 
-#: src/Free/History/Engine.php:1232
+#: src/Free/History/Engine.php:1251
 msgid "The database connection or object lock changed before commit."
 msgstr ""
 
-#: src/Free/History/Engine.php:1236
+#: src/Free/History/Engine.php:1255
 msgid "The database did not confirm the change and journal commit."
 msgstr ""
 
-#: src/Free/History/Engine.php:1255
+#: src/Free/History/Engine.php:1274
 msgid "The change and journal transaction failed."
 msgstr ""
 
-#: src/Free/History/Engine.php:1274
+#: src/Free/History/Engine.php:1293
 msgid "The item changed outside the journal transaction. An administrator must review its saved state."
 msgstr ""
 
-#: src/Free/History/Engine.php:1324
+#: src/Free/History/Engine.php:1343
 msgid "A plugin changed too much extra metadata while saving, so the change was cancelled and restored."
 msgstr ""
 
-#: src/Free/History/Engine.php:1332
+#: src/Free/History/Engine.php:1351
 msgid "The database rolled back the change transaction (deadlock or lock timeout). Nothing was committed; retry with the same idempotency key."
 msgstr ""
 
-#: src/Free/History/Engine.php:1355
+#: src/Free/History/Engine.php:1374
 msgid "The pending operation has no recoverable item identifier."
 msgstr ""
 
-#: src/Free/History/Engine.php:1364
+#: src/Free/History/Engine.php:1383
 msgid "The pending operation could not be verified."
 msgstr ""
 
-#: src/Free/History/Engine.php:1394
+#: src/Free/History/Engine.php:1413
 msgid "The item does not match either the saved state or the recorded change. An administrator must review it."
 msgstr ""
 
-#: src/Free/History/Engine.php:1401
+#: src/Free/History/Engine.php:1420
 msgid "The creation journal row could not be loaded."
 msgstr ""
 
-#: src/Free/History/Engine.php:1421
+#: src/Free/History/Engine.php:1440
 msgid "An item created by the interrupted operation no longer matches its recorded intent."
 msgstr ""
 
-#: src/Free/History/Engine.php:1425
+#: src/Free/History/Engine.php:1444
 msgid "More than one item carries the interrupted creation marker."
 msgstr ""
 
-#: src/Free/History/Engine.php:1488
+#: src/Free/History/Engine.php:1507
 msgid "This activity item is not waiting for recovery."
 msgstr ""
 
-#: src/Free/History/Engine.php:1494
+#: src/Free/History/Engine.php:1513
 msgid "Your WordPress user cannot resolve this recovery."
 msgstr ""
 
-#: src/Free/History/Engine.php:1501
-#: src/Free/History/Engine.php:1522
-#: src/Free/History/Engine.php:1526
+#: src/Free/History/Engine.php:1520
+#: src/Free/History/Engine.php:1541
+#: src/Free/History/Engine.php:1545
 msgid "The recovery could not be recorded."
 msgstr ""
 
-#: src/Free/History/Engine.php:1623
-#: src/Free/History/Engine.php:1860
+#: src/Free/History/Engine.php:1642
+#: src/Free/History/Engine.php:1879
 msgid "The site database was restored after this change."
 msgstr ""
 
-#: src/Free/History/Engine.php:1626
-#: src/Free/History/Engine.php:1863
+#: src/Free/History/Engine.php:1645
+#: src/Free/History/Engine.php:1882
 msgid "The snapshot retention period could not be confirmed."
 msgstr ""
 
-#: src/Free/History/Engine.php:1627
-#: src/Free/History/Engine.php:1864
+#: src/Free/History/Engine.php:1646
+#: src/Free/History/Engine.php:1883
 msgid "The snapshot retention period has ended."
 msgstr ""
 
-#: src/Free/History/Engine.php:1658
+#: src/Free/History/Engine.php:1677
 msgid "(user)"
 msgstr ""
 
 #. translators: 1: object type, 2: maximum hash length.
-#: src/Free/History/Engine.php:1981
+#: src/Free/History/Engine.php:2000
 #, php-format
 msgid "The revision hash of %1$s items is longer than the journal stores (%2$d characters): the hash prefix of its adapter is too long. No change was made."
 msgstr ""
 
-#: src/Free/History/Engine.php:2016
+#: src/Free/History/Engine.php:2035
 msgid "The initial journal row could not be saved. No change was made."
 msgstr ""
 
-#: src/Free/History/Engine.php:2039
-#: src/Free/Tools/GutenbergTools.php:1092
+#: src/Free/History/Engine.php:2058
+#: src/Free/Tools/GutenbergTools.php:1095
 #: src/Free/Tools/PostTools.php:582
 msgid "This idempotency key was already used for a different change."
 msgstr ""
 
-#: src/Free/History/Engine.php:2049
+#: src/Free/History/Engine.php:2068
 msgid "This operation needs administrator recovery before it can be retried."
 msgstr ""
 
-#: src/Free/History/Engine.php:2059
+#: src/Free/History/Engine.php:2078
 msgid "This idempotent request was already rejected."
 msgstr ""
 
-#: src/Free/History/Engine.php:2102
+#: src/Free/History/Engine.php:2121
 #: src/Free/History/MutationRunner.php:147
 msgid "Llamly or its required journal is paused."
 msgstr ""
 
-#: src/Free/History/Engine.php:2105
+#: src/Free/History/Engine.php:2124
 msgid "The approval policy changed while this request was being prepared. Repeat the same call with the same idempotency_key."
 msgstr ""
 
-#: src/Free/History/Engine.php:2120
+#: src/Free/History/Engine.php:2139
 msgid "The change and journal transaction could not start."
 msgstr ""
 
-#: src/Free/History/Engine.php:2210
+#: src/Free/History/Engine.php:2229
 msgid "The stored operation result is invalid."
 msgstr ""
 
-#: src/Free/History/Engine.php:2231
+#: src/Free/History/Engine.php:2250
 msgid "Use an idempotency key of 16 to 128 letters, numbers, dots, underscores, colons, or dashes."
 msgstr ""
 
-#: src/Free/History/Engine.php:2324
+#: src/Free/History/Engine.php:2343
 #: src/Free/History/MutationRunner.php:471
 msgid "Writing is paused until concurrency and journal proof is complete."
 msgstr ""
@@ -2594,7 +2687,7 @@ msgid "The database cluster mode and durability settings could not be verified."
 msgstr ""
 
 #: src/Free/History/MutationRunner.php:332
-#: assets/free/js/admin.js:1041
+#: assets/free/js/admin.js:1108
 msgid "missing"
 msgstr ""
 
@@ -2789,27 +2882,27 @@ msgstr ""
 msgid "The requested MCP protocol version is not supported."
 msgstr ""
 
-#: src/Free/Mcp/Protocol.php:347
+#: src/Free/Mcp/Protocol.php:391
 msgid "Connect with an OAuth connector or a scoped Bearer key. Keys are shown only once. Verify client calls in Activity and revoke a key to deny the next request."
 msgstr ""
 
-#: src/Free/Mcp/Protocol.php:348
+#: src/Free/Mcp/Protocol.php:392
 msgid "Use read-only access unless writing is needed. Every write must have a durable journal entry, pass the WordPress user capability check, and include the current post revision hash. If storage or concurrency checks fail, Llamly stops before reporting success."
 msgstr ""
 
-#: src/Free/Mcp/Protocol.php:364
+#: src/Free/Mcp/Protocol.php:408
 msgid "Review available draft posts without changing them."
 msgstr ""
 
-#: src/Free/Mcp/Protocol.php:374
+#: src/Free/Mcp/Protocol.php:418
 msgid "Review posts that are accessible to this connection."
 msgstr ""
 
-#: src/Free/Mcp/Protocol.php:383
+#: src/Free/Mcp/Protocol.php:427
 msgid "Connection and access"
 msgstr ""
 
-#: src/Free/Mcp/Protocol.php:384
+#: src/Free/Mcp/Protocol.php:428
 msgid "Writing safety"
 msgstr ""
 
@@ -2820,7 +2913,7 @@ msgid "Argument %1$s %2$s."
 msgstr ""
 
 #. translators: %s: add-on name.
-#: src/Free/Modules/ModuleRegistry.php:251
+#: src/Free/Modules/ModuleRegistry.php:253
 #, php-format
 msgid "This change was made by the add-on “%s”, which is not active. Activate it to undo or redo this change."
 msgstr ""
@@ -2835,8 +2928,8 @@ msgstr ""
 
 #: src/Free/Tools/CommentTools.php:137
 #: src/Free/Tools/ElementorTools.php:168
-#: src/Free/Tools/GutenbergTools.php:801
-#: src/Free/Tools/GutenbergTools.php:816
+#: src/Free/Tools/GutenbergTools.php:804
+#: src/Free/Tools/GutenbergTools.php:819
 msgid "The post was not found."
 msgstr ""
 
@@ -2879,7 +2972,7 @@ msgid "The connected user cannot edit this template."
 msgstr ""
 
 #: src/Free/Tools/ElementorTools.php:177
-#: src/Free/Tools/GutenbergTools.php:820
+#: src/Free/Tools/GutenbergTools.php:823
 #: src/Free/Tools/PostTools.php:185
 msgid "The connected user cannot read this post."
 msgstr ""
@@ -2933,7 +3026,7 @@ msgid "No registered pattern has this name."
 msgstr ""
 
 #: src/Free/Tools/GutenbergTools.php:322
-#: src/Free/Tools/GutenbergTools.php:1016
+#: src/Free/Tools/GutenbergTools.php:1019
 msgid "No user pattern has this id."
 msgstr ""
 
@@ -2942,7 +3035,7 @@ msgid "The connected user cannot read this pattern."
 msgstr ""
 
 #: src/Free/Tools/GutenbergTools.php:368
-#: src/Free/Tools/GutenbergTools.php:844
+#: src/Free/Tools/GutenbergTools.php:847
 msgid "Template not found. List the available ids with wp_list_templates."
 msgstr ""
 
@@ -3025,96 +3118,96 @@ msgid "Custom CSS cannot be written through Llamly. Remove every css key from st
 msgstr ""
 
 #. translators: 1: style section, 2: comma-separated invalid values.
-#: src/Free/Tools/GutenbergTools.php:747
+#: src/Free/Tools/GutenbergTools.php:750
 #, php-format
 msgid "Global styles contain values WordPress would remove as unsafe or invalid (%1$s): %2$s. Nothing was changed."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:752
+#: src/Free/Tools/GutenbergTools.php:755
 msgid "This change would remove the custom CSS saved in the Site Editor. Use mode merge to keep it."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:760
+#: src/Free/Tools/GutenbergTools.php:763
 msgid "The global styles could not be encoded as JSON."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:767
+#: src/Free/Tools/GutenbergTools.php:770
 msgid "Another save of the global styles is in progress. Retry with the same idempotency key."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:795
+#: src/Free/Tools/GutenbergTools.php:798
 msgid "Send exactly one of post_id or template."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:804
+#: src/Free/Tools/GutenbergTools.php:807
 msgid "Address templates with template \"theme//slug\" instead of post_id."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:811
+#: src/Free/Tools/GutenbergTools.php:814
 msgid "Blocks of this post type cannot be read or edited here."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:820
+#: src/Free/Tools/GutenbergTools.php:823
 #: src/Free/Tools/PostTools.php:276
 #: src/Free/Tools/RevisionTools.php:204
 msgid "The connected user cannot edit this post."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:837
+#: src/Free/Tools/GutenbergTools.php:840
 msgid "The connected user cannot read or edit templates."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:847
+#: src/Free/Tools/GutenbergTools.php:850
 msgid "Only templates of the active theme can be edited."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:868
+#: src/Free/Tools/GutenbergTools.php:871
 msgid "Template ids look like \"theme//slug\"."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:882
+#: src/Free/Tools/GutenbergTools.php:885
 msgid "The template override could not be read."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:928
+#: src/Free/Tools/GutenbergTools.php:931
 msgid "Another save of this template is in progress. Retry with the same idempotency key."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:949
+#: src/Free/Tools/GutenbergTools.php:952
 msgid "This WordPress version has no block templates."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:952
+#: src/Free/Tools/GutenbergTools.php:955
 msgid "The active theme is a classic theme: templates, template parts, global styles and navigation menus of the site editor are not available."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:1008
+#: src/Free/Tools/GutenbergTools.php:1011
 msgid "Registered patterns (core, theme or plugin) are read-only. Create a user pattern with wp_create_pattern instead."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:1009
+#: src/Free/Tools/GutenbergTools.php:1012
 msgid "No registered pattern has this name; user patterns are addressed by id."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:1012
+#: src/Free/Tools/GutenbergTools.php:1015
 msgid "Send the id of the user pattern."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:1034
+#: src/Free/Tools/GutenbergTools.php:1037
 #: src/Free/Tools/PostTools.php:358
 msgid "The title cannot be empty."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:1046
+#: src/Free/Tools/GutenbergTools.php:1049
 msgid "This WordPress version has no unsynced patterns."
 msgstr ""
 
-#: src/Free/Tools/GutenbergTools.php:1052
+#: src/Free/Tools/GutenbergTools.php:1055
 msgid "This WordPress version has no pattern categories."
 msgstr ""
 
 #. translators: %s: pattern category slug.
-#: src/Free/Tools/GutenbergTools.php:1058
+#: src/Free/Tools/GutenbergTools.php:1061
 #, php-format
 msgid "Pattern category %s does not exist."
 msgstr ""
@@ -3621,13 +3714,13 @@ msgid "Access level"
 msgstr ""
 
 #: templates/free/consent.php:91
-#: assets/free/js/admin.js:468
-#: assets/free/js/admin.js:469
+#: assets/free/js/admin.js:470
+#: assets/free/js/admin.js:471
 msgid "Full access"
 msgstr ""
 
 #: templates/free/consent.php:91
-#: assets/free/js/admin.js:549
+#: assets/free/js/admin.js:551
 msgid "Read and edit the site"
 msgstr ""
 
@@ -3636,8 +3729,8 @@ msgid "Unavailable: this app did not ask for write access, or writing is paused"
 msgstr ""
 
 #: templates/free/consent.php:95
-#: assets/free/js/admin.js:468
-#: assets/free/js/admin.js:469
+#: assets/free/js/admin.js:470
+#: assets/free/js/admin.js:471
 msgid "Read only"
 msgstr ""
 
@@ -3756,7 +3849,7 @@ msgid "%1$s, %2$s"
 msgstr ""
 
 #: assets/free/js/admin.js:63
-#: assets/free/js/admin.js:1117
+#: assets/free/js/admin.js:1184
 msgid "just now"
 msgstr ""
 
@@ -3933,952 +4026,1028 @@ msgstr ""
 msgid "The request wasn't completed."
 msgstr ""
 
-#: assets/free/js/admin.js:196
+#: assets/free/js/admin.js:198
 msgid "The action wasn't completed."
 msgstr ""
 
-#: assets/free/js/admin.js:209
+#: assets/free/js/admin.js:211
 msgid "The browser didn't allow copying. Select the text and copy it manually."
 msgstr ""
 
-#: assets/free/js/admin.js:214
+#: assets/free/js/admin.js:216
 #: assets/free/js/editor-guard.js:33
 msgid "Copied"
 msgstr ""
 
-#: assets/free/js/admin.js:236
-#: assets/free/js/admin.js:242
+#: assets/free/js/admin.js:238
+#: assets/free/js/admin.js:244
 msgid "Copy"
 msgstr ""
 
-#: assets/free/js/admin.js:262
-#: assets/free/js/admin.js:939
+#: assets/free/js/admin.js:264
+#: assets/free/js/admin.js:1006
 msgid "Close"
 msgstr ""
 
-#: assets/free/js/admin.js:283
-#: assets/free/js/admin.js:300
+#: assets/free/js/admin.js:285
+#: assets/free/js/admin.js:302
 msgid "Cancel"
 msgstr ""
 
-#: assets/free/js/admin.js:367
+#: assets/free/js/admin.js:369
 msgctxt "header status"
 msgid "MCP server on"
 msgstr ""
 
-#: assets/free/js/admin.js:367
+#: assets/free/js/admin.js:369
 msgid "MCP server off"
 msgstr ""
 
-#: assets/free/js/admin.js:377
+#: assets/free/js/admin.js:379
 msgid "Llamly, home"
 msgstr ""
 
-#: assets/free/js/admin.js:381
+#: assets/free/js/admin.js:383
 msgid "Llamly sections"
 msgstr ""
 
-#: assets/free/js/admin.js:392
+#: assets/free/js/admin.js:394
 msgid "Safe mode is off"
 msgstr ""
 
-#: assets/free/js/admin.js:393
+#: assets/free/js/admin.js:395
 msgid "Agents can move to trash and delete, undo changes and make changes that can't be undone (like granting administrator access) without asking you first."
 msgstr ""
 
-#: assets/free/js/admin.js:396
+#: assets/free/js/admin.js:398
 msgid "Turn on safe mode"
 msgstr ""
 
-#: assets/free/js/admin.js:404
+#: assets/free/js/admin.js:406
 msgid "Safe mode on"
 msgstr ""
 
 #. translators: browser tab title. 1: Llamly tab name, 2: site name.
-#: assets/free/js/admin.js:438
+#: assets/free/js/admin.js:440
 #, js-format
 msgid "%1$s ‹ Llamly ‹ %2$s — WordPress"
 msgstr ""
 
-#: assets/free/js/admin.js:446
+#: assets/free/js/admin.js:448
 msgid "Llamly couldn't be loaded"
 msgstr ""
 
-#: assets/free/js/admin.js:449
-#: assets/free/js/admin.js:1528
-#: assets/free/js/admin.js:2311
-msgid "Try again"
-msgstr ""
-
-#: assets/free/js/admin.js:467
+#: assets/free/js/admin.js:469
 msgid "Browser sign-in"
 msgstr ""
 
-#: assets/free/js/admin.js:467
+#: assets/free/js/admin.js:469
 msgid "Access key"
 msgstr ""
 
-#: assets/free/js/admin.js:468
+#: assets/free/js/admin.js:470
 msgid "Chosen tools"
 msgstr ""
 
-#: assets/free/js/admin.js:469
+#: assets/free/js/admin.js:471
 msgid "Choose tools"
 msgstr ""
 
-#: assets/free/js/admin.js:470
+#: assets/free/js/admin.js:472
 msgid "List the drafts on my site that haven't been published yet."
 msgstr ""
 
-#: assets/free/js/admin.js:473
+#: assets/free/js/admin.js:475
 msgid "my-site"
 msgstr ""
 
-#: assets/free/js/admin.js:516
+#: assets/free/js/admin.js:518
 msgid "Content"
 msgstr ""
 
-#: assets/free/js/admin.js:516
-#: assets/free/js/admin.js:1772
+#: assets/free/js/admin.js:518
+#: assets/free/js/admin.js:1891
 msgid "General"
 msgstr ""
 
-#: assets/free/js/admin.js:517
+#: assets/free/js/admin.js:519
 msgid "Revisions"
 msgstr ""
 
-#: assets/free/js/admin.js:517
-#: assets/free/js/admin.js:518
+#: assets/free/js/admin.js:519
+#: assets/free/js/admin.js:520
 msgid "Taxonomies"
 msgstr ""
 
-#: assets/free/js/admin.js:517
-#: assets/free/js/admin.js:2096
+#: assets/free/js/admin.js:519
+#: assets/free/js/admin.js:2214
 msgid "Media"
 msgstr ""
 
-#: assets/free/js/admin.js:518
+#: assets/free/js/admin.js:520
 msgid "Menus"
 msgstr ""
 
-#: assets/free/js/admin.js:519
+#: assets/free/js/admin.js:521
 msgid "Comments"
 msgstr ""
 
-#: assets/free/js/admin.js:519
+#: assets/free/js/admin.js:521
 msgid "Users"
 msgstr ""
 
-#: assets/free/js/admin.js:519
+#: assets/free/js/admin.js:521
 msgid "Site"
 msgstr ""
 
-#: assets/free/js/admin.js:520
+#: assets/free/js/admin.js:522
 msgid "Gutenberg · blocks"
 msgstr ""
 
-#: assets/free/js/admin.js:520
+#: assets/free/js/admin.js:522
 msgid "History"
 msgstr ""
 
 #. translators: tool group in the access picker. 1: category name, 2: "write" or "read".
-#: assets/free/js/admin.js:529
+#: assets/free/js/admin.js:531
 #, js-format
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: assets/free/js/admin.js:530
+#: assets/free/js/admin.js:532
 msgctxt "tool access"
 msgid "write"
 msgstr ""
 
-#: assets/free/js/admin.js:530
+#: assets/free/js/admin.js:532
 msgctxt "tool access"
 msgid "read"
 msgstr ""
 
-#: assets/free/js/admin.js:549
+#: assets/free/js/admin.js:551
 msgid "Unavailable: writing is paused on this site"
 msgstr ""
 
-#: assets/free/js/admin.js:550
+#: assets/free/js/admin.js:552
 msgid "Look up without changing"
 msgstr ""
 
-#: assets/free/js/admin.js:551
+#: assets/free/js/admin.js:553
 msgid "By category"
 msgstr ""
 
-#: assets/free/js/admin.js:568
+#: assets/free/js/admin.js:570
+#: assets/free/js/admin.js:671
 msgid "Connected"
 msgstr ""
 
-#: assets/free/js/admin.js:575
+#: assets/free/js/admin.js:577
 msgid "Choose the app"
 msgstr ""
 
-#: assets/free/js/admin.js:576
+#: assets/free/js/admin.js:578
 msgid "No terminal"
 msgstr ""
 
-#: assets/free/js/admin.js:576
+#: assets/free/js/admin.js:578
 msgid "Connects through the browser"
 msgstr ""
 
-#: assets/free/js/admin.js:576
+#: assets/free/js/admin.js:578
 msgid "Terminal and editor"
 msgstr ""
 
-#: assets/free/js/admin.js:577
+#: assets/free/js/admin.js:579
 msgid "Connects with a key"
 msgstr ""
 
-#: assets/free/js/admin.js:578
+#: assets/free/js/admin.js:580
 msgid "Another MCP-compatible app? Use this address:"
 msgstr ""
 
-#: assets/free/js/admin.js:582
+#: assets/free/js/admin.js:584
 msgid "Which app do you want to connect?"
 msgstr ""
 
-#: assets/free/js/admin.js:583
+#: assets/free/js/admin.js:585
 msgid "Choose from the list. You get the right step-by-step for it, and it takes about a minute."
 msgstr ""
 
-#: assets/free/js/admin.js:586
+#: assets/free/js/admin.js:588
 msgid "<strong>No terminal</strong>: claude.ai, Claude Desktop and ChatGPT. You approve access on your own site."
 msgstr ""
 
-#: assets/free/js/admin.js:589
+#: assets/free/js/admin.js:591
 msgid "<strong>Terminal and editor</strong>: Claude Code, Codex, Cursor and others. You create a key and paste a command."
 msgstr ""
 
-#: assets/free/js/admin.js:600
+#: assets/free/js/admin.js:602
 #, js-format
 msgid "New connections: open for %d minute"
 msgid_plural "New connections: open for %d minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:601
+#: assets/free/js/admin.js:603
 msgid "They close on their own afterwards. Existing connections aren't affected."
 msgstr ""
 
-#: assets/free/js/admin.js:603
+#: assets/free/js/admin.js:605
 msgid "Close now"
 msgstr ""
 
-#: assets/free/js/admin.js:607
+#: assets/free/js/admin.js:609
 msgid "New connections: closed"
 msgstr ""
 
-#: assets/free/js/admin.js:608
+#: assets/free/js/admin.js:610
 #, js-format
 msgid "The “Add to %s” button opens them for 30 minutes. Adding it by hand? Open them first."
 msgstr ""
 
-#: assets/free/js/admin.js:610
-#: assets/free/js/admin.js:830
+#: assets/free/js/admin.js:612
+#: assets/free/js/admin.js:897
 msgid "Open for 30 min"
 msgstr ""
 
-#: assets/free/js/admin.js:626
+#: assets/free/js/admin.js:628
 msgid "Connected."
 msgstr ""
 
-#: assets/free/js/admin.js:626
+#: assets/free/js/admin.js:628
 #, js-format
 msgid "First request received at %s."
 msgstr ""
 
-#: assets/free/js/admin.js:630
+#: assets/free/js/admin.js:632
 #, js-format
 msgid "No request arrived in 30 minutes. Check the steps above and %s."
 msgstr ""
 
-#: assets/free/js/admin.js:631
+#: assets/free/js/admin.js:633
 msgid "check again"
 msgstr ""
 
-#: assets/free/js/admin.js:640
-#: assets/free/js/admin.js:641
+#: assets/free/js/admin.js:642
+#: assets/free/js/admin.js:643
 msgid "In a chat, click <strong>+</strong>, open <strong>Connectors</strong> and check that your site is turned on."
 msgstr ""
 
-#: assets/free/js/admin.js:642
+#: assets/free/js/admin.js:644
 msgid "In a chat, open the <strong>+</strong> menu, choose <strong>Developer mode</strong> and select your site."
 msgstr ""
 
-#: assets/free/js/admin.js:643
+#: assets/free/js/admin.js:645
 msgid "Open a new conversation with the agent."
 msgstr ""
 
 #. translators: 1: instruction where to find the site in the app, 2: link to the Logs tab.
-#: assets/free/js/admin.js:645
-#: assets/free/js/admin.js:1960
+#: assets/free/js/admin.js:647
+#: assets/free/js/admin.js:2079
 msgid "Ask for something in the conversation"
 msgstr ""
 
-#: assets/free/js/admin.js:646
+#: assets/free/js/admin.js:648
 #, js-format
 msgid "%s Then ask, for example:"
 msgstr ""
 
 #. translators: %s: app name.
-#: assets/free/js/admin.js:648
+#: assets/free/js/admin.js:650
 #, js-format
 msgid "Waiting for the first request from %s…"
 msgstr ""
 
-#: assets/free/js/admin.js:649
+#: assets/free/js/admin.js:651
 #, js-format
 msgid "It already shows up in %s."
 msgstr ""
 
-#: assets/free/js/admin.js:650
-#: assets/free/js/admin.js:1624
+#: assets/free/js/admin.js:652
+#: assets/free/js/admin.js:1743
 msgid "Logs"
 msgstr ""
 
-#: assets/free/js/admin.js:661
-msgid "Go to <code>chatgpt.com</code> in the browser (MCP apps only work on the web)."
+#. translators: %s: app name (Claude or ChatGPT). Registration is anonymous: only the client's address is known.
+#: assets/free/js/admin.js:667
+#, js-format
+msgid "A client with the %s address registered on your site"
 msgstr ""
 
-#: assets/free/js/admin.js:662
-msgid "In <strong>Settings › Security and login</strong>, turn on <strong>Developer mode</strong> (only once)."
-msgstr ""
-
-#: assets/free/js/admin.js:664
-msgid "In <strong>Plugins</strong>, click <strong>+</strong> and choose <strong>Add custom MCP server</strong>."
-msgstr ""
-
-#: assets/free/js/admin.js:666
-msgid "Give it a name, paste the address above into <strong>MCP server URL</strong>, choose <strong>OAuth</strong> authentication and create it."
-msgstr ""
-
+#. translators: %s: app name (Claude or ChatGPT).
 #: assets/free/js/admin.js:669
-msgid "Open the <strong>Claude</strong> app and sign in to your account."
+#, js-format
+msgid "Waiting for %s to reach your site"
 msgstr ""
 
 #: assets/free/js/admin.js:670
+msgid "You approved access"
+msgstr ""
+
+#: assets/free/js/admin.js:670
+msgid "You approve access on your site"
+msgstr ""
+
+#. translators: %s: app name (Claude or ChatGPT).
+#: assets/free/js/admin.js:681
+#, js-format
+msgid "%s hasn't reached your site yet"
+msgstr ""
+
+#: assets/free/js/admin.js:682
+msgid "More than 3 minutes have passed since you clicked. The usual causes:"
+msgstr ""
+
+#: assets/free/js/admin.js:683
+msgid "Your Claude account is in a Team or Enterprise organization, and the owner hasn't added the connector yet. See below."
+msgstr ""
+
+#. translators: %s: the /.well-known/ path.
+#: assets/free/js/admin.js:686
+#, js-format
+msgid "The web server doesn't pass the site's %s addresses to WordPress. Run the connection diagnostics below."
+msgstr ""
+
+#. translators: %s: app name (Claude or ChatGPT).
+#: assets/free/js/admin.js:690
+#, js-format
+msgid "Connecting to %s"
+msgstr ""
+
+#: assets/free/js/admin.js:702
+msgid "Didn't work? Try another way"
+msgstr ""
+
+#: assets/free/js/admin.js:703
+msgid "Claude Team or Enterprise account"
+msgstr ""
+
+#. translators: %s: "Organization settings › Connectors" (Claude menu path, kept in English).
+#: assets/free/js/admin.js:706
+#, js-format
+msgid "The organization owner adds the connector in %s, with this name and address:"
+msgstr ""
+
+#: assets/free/js/admin.js:707
+msgid "Copy name"
+msgstr ""
+
+#: assets/free/js/admin.js:707
+#: assets/free/js/admin.js:748
+#: assets/free/js/admin.js:763
+msgid "Copy address"
+msgstr ""
+
+#: assets/free/js/admin.js:709
+msgid "Then you find it in <strong>Customize › Connectors</strong> and click <strong>Connect</strong>."
+msgstr ""
+
+#: assets/free/js/admin.js:711
+msgid "Connect from the terminal instead"
+msgstr ""
+
+#: assets/free/js/admin.js:712
+msgid "Claude Code and Codex connect with an access key. They don't need the organization owner."
+msgstr ""
+
+#: assets/free/js/admin.js:714
+msgid "Connect Claude Code"
+msgstr ""
+
+#: assets/free/js/admin.js:715
+msgid "Connect Codex"
+msgstr ""
+
+#: assets/free/js/admin.js:726
+msgid "Go to <code>chatgpt.com</code> in the browser (MCP apps only work on the web)."
+msgstr ""
+
+#: assets/free/js/admin.js:727
+msgid "In <strong>Settings › Security and login</strong>, turn on <strong>Developer mode</strong> (only once)."
+msgstr ""
+
+#: assets/free/js/admin.js:729
+msgid "In <strong>Plugins</strong>, click <strong>+</strong> and choose <strong>Add custom MCP server</strong>."
+msgstr ""
+
+#: assets/free/js/admin.js:731
+msgid "Give it a name, paste the address above into <strong>MCP server URL</strong>, choose <strong>OAuth</strong> authentication and create it."
+msgstr ""
+
+#: assets/free/js/admin.js:734
+msgid "Open the <strong>Claude</strong> app and sign in to your account."
+msgstr ""
+
+#: assets/free/js/admin.js:735
 msgid "Go to <code>claude.ai</code> in the browser."
 msgstr ""
 
-#: assets/free/js/admin.js:671
+#: assets/free/js/admin.js:736
 msgid "Go to <strong>Customize › Connectors</strong>."
 msgstr ""
 
-#: assets/free/js/admin.js:672
+#: assets/free/js/admin.js:737
 msgid "Click <strong>+ Add</strong> and then <strong>Add custom connector</strong>."
 msgstr ""
 
-#: assets/free/js/admin.js:673
+#: assets/free/js/admin.js:738
 msgid "Give it a name, paste the address above and click <strong>Continue</strong> and <strong>Add</strong>. If it asks which OAuth client to use, choose <strong>Register automatically</strong>."
 msgstr ""
 
-#: assets/free/js/admin.js:676
+#: assets/free/js/admin.js:741
 msgctxt "step title"
 msgid "Open ChatGPT"
 msgstr ""
 
-#: assets/free/js/admin.js:678
+#: assets/free/js/admin.js:743
 msgctxt "button"
 msgid "Open ChatGPT"
 msgstr ""
 
-#: assets/free/js/admin.js:679
+#: assets/free/js/admin.js:745
 msgid "Copies your site address, opens new connections for 30 minutes and opens ChatGPT in another tab."
 msgstr ""
 
-#: assets/free/js/admin.js:681
+#: assets/free/js/admin.js:747
 msgid "I'd rather copy the address and do it by hand"
 msgstr ""
 
-#: assets/free/js/admin.js:682
-#: assets/free/js/admin.js:696
-msgid "Copy address"
-msgstr ""
-
-#: assets/free/js/admin.js:684
+#: assets/free/js/admin.js:750
 #, js-format
 msgid "Add to %s"
 msgstr ""
 
-#: assets/free/js/admin.js:686
+#: assets/free/js/admin.js:752
 msgid "Add to Claude"
 msgstr ""
 
-#: assets/free/js/admin.js:689
+#: assets/free/js/admin.js:756
 #, js-format
 msgid "Opens claude.ai in another tab with this site already filled in and opens new connections for 30 minutes. Check that the address is %s and click <strong>Continue</strong> and <strong>Add</strong>."
 msgstr ""
 
-#: assets/free/js/admin.js:691
+#: assets/free/js/admin.js:758
 msgid "The connector also shows up in the Claude Desktop app, on the same account."
 msgstr ""
 
-#: assets/free/js/admin.js:693
+#: assets/free/js/admin.js:760
 msgid "Already added it? Claude says the connector exists. Find it in <strong>Customize › Connectors</strong> and click <strong>Connect</strong>."
 msgstr ""
 
-#: assets/free/js/admin.js:695
+#: assets/free/js/admin.js:762
 msgid "Add manually"
 msgstr ""
 
 #. translators: %s: app name (Claude or ChatGPT).
-#: assets/free/js/admin.js:703
+#: assets/free/js/admin.js:770
 msgid "Approve access on your site"
 msgstr ""
 
-#: assets/free/js/admin.js:704
+#: assets/free/js/admin.js:771
 #, js-format
 msgid "%s opens a sign-in page <strong>on your site</strong>. Check what it asks for, choose the access level and click <strong>Approve access</strong>."
 msgstr ""
 
-#: assets/free/js/admin.js:707
+#: assets/free/js/admin.js:774
 msgid "Requires ChatGPT Plus, Pro, Business, Enterprise or Edu, on the web. On Business and Enterprise, an admin has to allow Developer mode first."
 msgstr ""
 
-#: assets/free/js/admin.js:710
+#: assets/free/js/admin.js:777
 #, js-format
 msgid "Custom connectors work on every Claude plan (on Free, one at a time). On Team and Enterprise, the organization owner adds it first in %s."
 msgstr ""
 
-#: assets/free/js/admin.js:717
+#: assets/free/js/admin.js:784
 msgid "opencode.json (in the project root)"
 msgstr ""
 
-#: assets/free/js/admin.js:721
+#: assets/free/js/admin.js:788
 msgid "YOUR_KEY"
 msgstr ""
 
-#: assets/free/js/admin.js:750
-#: assets/free/js/admin.js:1439
+#: assets/free/js/admin.js:817
+#: assets/free/js/admin.js:1544
 msgid "Key created"
 msgstr ""
 
-#: assets/free/js/admin.js:751
+#: assets/free/js/admin.js:818
 msgid "It's already in the command below."
 msgstr ""
 
-#: assets/free/js/admin.js:755
+#: assets/free/js/admin.js:822
 msgid "Copy it now"
 msgstr ""
 
-#: assets/free/js/admin.js:756
+#: assets/free/js/admin.js:823
 msgid "For security, the key isn't shown again. If you lose it, just create another one and revoke this one."
 msgstr ""
 
-#: assets/free/js/admin.js:759
+#: assets/free/js/admin.js:826
 msgid "I copied it, hide"
 msgstr ""
 
-#: assets/free/js/admin.js:761
+#: assets/free/js/admin.js:828
 msgid "The key was hidden from this page. Lost it? Create another one and revoke this one in Connected apps."
 msgstr ""
 
 #. translators: %s: app name. Default name of a new access key.
-#: assets/free/js/admin.js:766
+#: assets/free/js/admin.js:833
 #, js-format
 msgid "%s · my computer"
 msgstr ""
 
 #. translators: %s: name of the WordPress user.
-#: assets/free/js/admin.js:768
+#: assets/free/js/admin.js:835
 #, js-format
 msgid "Acting as %s, with your content permissions."
 msgstr ""
 
-#: assets/free/js/admin.js:769
+#: assets/free/js/admin.js:836
 msgid "Create an access key"
 msgstr ""
 
-#: assets/free/js/admin.js:770
+#: assets/free/js/admin.js:837
 msgid "Give it a name to recognize it later and choose what the agent can do."
 msgstr ""
 
-#: assets/free/js/admin.js:772
+#: assets/free/js/admin.js:839
 msgid "Name"
 msgstr ""
 
-#: assets/free/js/admin.js:775
-#: assets/free/js/admin.js:991
+#: assets/free/js/admin.js:842
+#: assets/free/js/admin.js:1058
 msgid "Access"
 msgstr ""
 
-#: assets/free/js/admin.js:779
+#: assets/free/js/admin.js:846
 msgid "What this key allows"
 msgstr ""
 
-#: assets/free/js/admin.js:780
+#: assets/free/js/admin.js:847
 msgid "The agent works on this site with your content permissions, never administrator ones: no site settings, users, plugins, themes, code files or unfiltered HTML, whatever your role. It connects straight to this site, with no Llamly server in between. Revoke the key at any time in Connections."
 msgstr ""
 
-#: assets/free/js/admin.js:784
+#: assets/free/js/admin.js:851
 msgid "Create key"
 msgstr ""
 
-#: assets/free/js/admin.js:795
+#: assets/free/js/admin.js:862
 msgid "Where to configure"
 msgstr ""
 
-#: assets/free/js/admin.js:797
+#: assets/free/js/admin.js:864
 msgid "For all projects"
 msgstr ""
 
-#: assets/free/js/admin.js:799
+#: assets/free/js/admin.js:866
 msgid "Only in this project"
 msgstr ""
 
 #. translators: %s: configuration file path.
-#: assets/free/js/admin.js:801
+#: assets/free/js/admin.js:868
 #, js-format
 msgid "Add it to the %s file and restart OpenCode."
 msgstr ""
 
 #. translators: %s: configuration file path.
-#: assets/free/js/admin.js:805
+#: assets/free/js/admin.js:872
 #, js-format
 msgid "Add it to the %s file (create it if it doesn't exist) and restart Cursor."
 msgstr ""
 
-#: assets/free/js/admin.js:809
+#: assets/free/js/admin.js:876
 msgid "Run it in the terminal. Codex reads the key every time it starts, so also add the <code>export</code> line to your <code>~/.zshrc</code>."
 msgstr ""
 
-#: assets/free/js/admin.js:811
-#: assets/free/js/admin.js:814
+#: assets/free/js/admin.js:878
+#: assets/free/js/admin.js:881
 msgid "Terminal"
 msgstr ""
 
-#: assets/free/js/admin.js:813
+#: assets/free/js/admin.js:880
 msgid "Run it in the terminal:"
 msgstr ""
 
-#: assets/free/js/admin.js:818
+#: assets/free/js/admin.js:885
 msgid "In interactive use, Codex asks before each tool call. To run without prompts (<code>codex exec</code>), approve the tools with <code>default_tools_approval_mode = \"approve\"</code> in this server's section of <code>~/.codex/config.toml</code>."
 msgstr ""
 
-#: assets/free/js/admin.js:823
+#: assets/free/js/admin.js:890
 msgid "Prefer signing in through the browser, without a key?"
 msgstr ""
 
-#: assets/free/js/admin.js:825
+#: assets/free/js/admin.js:892
 msgid "Cursor also accepts OAuth sign-in. Use only the address and approve access on your site when it asks. Open new connections for 30 minutes first."
 msgstr ""
 
-#: assets/free/js/admin.js:831
+#: assets/free/js/admin.js:898
 msgid "Add it to the configuration file"
 msgstr ""
 
-#: assets/free/js/admin.js:831
+#: assets/free/js/admin.js:898
 msgid "Run this command"
 msgstr ""
 
-#: assets/free/js/admin.js:833
+#: assets/free/js/admin.js:900
 msgid "Create the key in step 1 and it goes into the command automatically."
 msgstr ""
 
-#: assets/free/js/admin.js:841
+#: assets/free/js/admin.js:908
 #, js-format
 msgid "Open a new Claude Code session and run <code>/mcp</code>. %s should show up as connected."
 msgstr ""
 
 #. translators: %s: server name as shown by the app.
-#: assets/free/js/admin.js:843
+#: assets/free/js/admin.js:910
 #, js-format
 msgid "Start Codex and run <code>/mcp</code>. %s should show up with its tools."
 msgstr ""
 
 #. translators: %s: server name as shown by the app.
-#: assets/free/js/admin.js:845
+#: assets/free/js/admin.js:912
 #, js-format
 msgid "Run <code>opencode mcp list</code>. %s should show up as connected."
 msgstr ""
 
 #. translators: %s: server name as shown by the app.
-#: assets/free/js/admin.js:847
+#: assets/free/js/admin.js:914
 #, js-format
 msgid "Open <strong>Customize</strong> in the Cursor sidebar. %s should show up turned on. Errors are in <strong>Output › MCP Logs</strong>."
 msgstr ""
 
 #. translators: %s: server name as shown by the app.
-#: assets/free/js/admin.js:850
+#: assets/free/js/admin.js:917
 #, js-format
 msgid "Start Antigravity CLI and ask it to do something on your site. %s should show up with its tools."
 msgstr ""
 
 #. translators: %s: server name as shown by the app.
-#: assets/free/js/admin.js:852
+#: assets/free/js/admin.js:919
 #, js-format
 msgid "Open a new chat in Claude Desktop and click the tools icon. %s should show up. The first time can take a while as the bridge is downloaded."
 msgstr ""
 
-#: assets/free/js/admin.js:856
+#: assets/free/js/admin.js:923
 msgid "Waiting for the first request…"
 msgstr ""
 
-#: assets/free/js/admin.js:857
+#: assets/free/js/admin.js:924
 msgid "Now just ask for something in the conversation."
 msgstr ""
 
-#: assets/free/js/admin.js:858
+#: assets/free/js/admin.js:925
 msgid "Check that it works"
 msgstr ""
 
-#: assets/free/js/admin.js:868
+#: assets/free/js/admin.js:935
 msgid "This site runs on your computer"
 msgstr ""
 
-#: assets/free/js/admin.js:870
+#: assets/free/js/admin.js:937
 msgid "Claude's cloud connector can't reach local sites. Use a <strong>local bridge</strong>: a small program that runs here and links Claude Desktop to the site. Nothing is exposed to the internet."
 msgstr ""
 
 #. translators: %s: configuration file name.
-#: assets/free/js/admin.js:874
+#: assets/free/js/admin.js:941
 msgid "Add the bridge to Claude Desktop"
 msgstr ""
 
-#: assets/free/js/admin.js:875
+#: assets/free/js/admin.js:942
 #, js-format
 msgid "Add it to the %s file (create it if it doesn't exist). Then quit Claude completely and open it again."
 msgstr ""
 
-#: assets/free/js/admin.js:880
+#: assets/free/js/admin.js:947
 msgid "Needs Node.js on this computer. The bridge is the open-source <code>mcp-remote</code> package, started on demand by <code>npx</code>. The key is saved as plain text in that file; prefer <strong>read only</strong> if you don't need to edit."
 msgstr ""
 
-#: assets/free/js/admin.js:884
+#: assets/free/js/admin.js:951
 msgid "Is the site actually at a public HTTPS address? Use the cloud connector"
 msgstr ""
 
 #. translators: %s: site host name.
-#: assets/free/js/admin.js:891
+#: assets/free/js/admin.js:958
 #, js-format
 msgid "%s is on your computer."
 msgstr ""
 
-#: assets/free/js/admin.js:893
+#: assets/free/js/admin.js:960
 msgid "ChatGPT can't reach this site"
 msgstr ""
 
-#: assets/free/js/admin.js:894
+#: assets/free/js/admin.js:961
 msgid "claude.ai can't reach this site"
 msgstr ""
 
-#: assets/free/js/admin.js:895
+#: assets/free/js/admin.js:962
 msgid "It connects through the OpenAI cloud and only reaches sites at a public HTTPS address."
 msgstr ""
 
-#: assets/free/js/admin.js:896
+#: assets/free/js/admin.js:963
 msgid "It connects through the Anthropic cloud and only reaches sites at a public HTTPS address."
 msgstr ""
 
-#: assets/free/js/admin.js:898
+#: assets/free/js/admin.js:965
 msgid "What works on a local site"
 msgstr ""
 
-#: assets/free/js/admin.js:900
+#: assets/free/js/admin.js:967
 msgid "Terminal and editor apps"
 msgstr ""
 
-#: assets/free/js/admin.js:901
+#: assets/free/js/admin.js:968
 msgid "Claude Code, Codex, Cursor, Antigravity CLI and OpenCode connect now, without a public address."
 msgstr ""
 
-#: assets/free/js/admin.js:904
+#: assets/free/js/admin.js:971
 msgid "Connects through a local bridge that runs on this computer."
 msgstr ""
 
-#: assets/free/js/admin.js:906
+#: assets/free/js/admin.js:973
 msgid "Temporary tunnel"
 msgstr ""
 
-#: assets/free/js/admin.js:908
+#: assets/free/js/admin.js:975
 msgid "ngrok or Cloudflare Tunnel work, but they expose the whole site while running, and the Site Address in WordPress has to be the tunnel's."
 msgstr ""
 
-#: assets/free/js/admin.js:928
+#: assets/free/js/admin.js:995
 #, js-format
 msgid "Connect %s"
 msgstr ""
 
-#: assets/free/js/admin.js:929
+#: assets/free/js/admin.js:996
 msgid "About 1 minute"
 msgstr ""
 
-#: assets/free/js/admin.js:930
+#: assets/free/js/admin.js:997
 msgid "About 2 minutes"
 msgstr ""
 
-#: assets/free/js/admin.js:936
-#: assets/free/js/admin.js:989
+#: assets/free/js/admin.js:1003
+#: assets/free/js/admin.js:1056
 msgid "Connect another app"
 msgstr ""
 
-#: assets/free/js/admin.js:936
+#: assets/free/js/admin.js:1003
 msgid "Connect your first app"
 msgstr ""
 
-#: assets/free/js/admin.js:937
+#: assets/free/js/admin.js:1004
 msgid "Choose the AI app or coding tool you use."
 msgstr ""
 
 #. translators: %d: number of tools.
-#: assets/free/js/admin.js:947
-#: assets/free/js/admin.js:2021
+#: assets/free/js/admin.js:1014
+#: assets/free/js/admin.js:2139
 #, js-format
 msgid "%d tool"
 msgid_plural "%d tools"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:951
+#: assets/free/js/admin.js:1018
 msgid "Waiting for approval"
 msgstr ""
 
-#: assets/free/js/admin.js:956
-#: assets/free/js/admin.js:978
+#: assets/free/js/admin.js:1023
+#: assets/free/js/admin.js:1045
 msgid "App"
 msgstr ""
 
-#: assets/free/js/admin.js:959
+#: assets/free/js/admin.js:1026
 msgid "Not approved"
 msgstr ""
 
-#: assets/free/js/admin.js:963
+#: assets/free/js/admin.js:1030
 msgid "Waiting for first use"
 msgstr ""
 
-#: assets/free/js/admin.js:967
+#: assets/free/js/admin.js:1034
 #, js-format
 msgid "as %s"
 msgstr ""
 
-#: assets/free/js/admin.js:969
-#: assets/free/js/admin.js:1243
+#: assets/free/js/admin.js:1036
+#: assets/free/js/admin.js:1340
 msgid "Edit access"
 msgstr ""
 
-#: assets/free/js/admin.js:971
+#: assets/free/js/admin.js:1038
 msgid "See activity"
 msgstr ""
 
-#: assets/free/js/admin.js:973
-#: assets/free/js/admin.js:1278
+#: assets/free/js/admin.js:1040
+#: assets/free/js/admin.js:1375
 msgid "Revoke access"
 msgstr ""
 
 #. translators: %s: connection name.
-#: assets/free/js/admin.js:975
+#: assets/free/js/admin.js:1042
 #, js-format
 msgid "Actions for %s"
 msgstr ""
 
-#: assets/free/js/admin.js:975
+#: assets/free/js/admin.js:1042
 msgid "connection"
 msgstr ""
 
-#: assets/free/js/admin.js:986
+#: assets/free/js/admin.js:1053
 msgid "Connected apps"
 msgstr ""
 
-#: assets/free/js/admin.js:987
+#: assets/free/js/admin.js:1054
 msgid "Each connection has its own access level and can be revoked at any time."
 msgstr ""
 
-#: assets/free/js/admin.js:990
-#: assets/free/js/admin.js:1289
-#: assets/free/js/admin.js:1540
+#: assets/free/js/admin.js:1057
+#: assets/free/js/admin.js:1386
+#: assets/free/js/admin.js:1659
 msgid "Connection"
 msgstr ""
 
-#: assets/free/js/admin.js:991
+#: assets/free/js/admin.js:1058
 msgid "Type"
 msgstr ""
 
-#: assets/free/js/admin.js:992
+#: assets/free/js/admin.js:1059
 msgid "Created"
 msgstr ""
 
-#: assets/free/js/admin.js:992
+#: assets/free/js/admin.js:1059
 msgid "Last used"
 msgstr ""
 
-#: assets/free/js/admin.js:993
+#: assets/free/js/admin.js:1060
 msgid "Actions"
 msgstr ""
 
-#: assets/free/js/admin.js:999
+#: assets/free/js/admin.js:1066
 msgid "Valid Llamly settings"
 msgstr ""
 
-#: assets/free/js/admin.js:999
-#: assets/free/js/admin.js:1379
+#: assets/free/js/admin.js:1066
+#: assets/free/js/admin.js:1484
 msgctxt "diagnostic check"
 msgid "MCP server on"
 msgstr ""
 
-#: assets/free/js/admin.js:1000
+#: assets/free/js/admin.js:1067
 msgid "Site on HTTPS"
 msgstr ""
 
-#: assets/free/js/admin.js:1000
+#: assets/free/js/admin.js:1067
 msgid "Address reachable by cloud apps"
 msgstr ""
 
-#: assets/free/js/admin.js:1001
-msgid "Pretty permalinks"
-msgstr ""
-
-#: assets/free/js/admin.js:1001
+#: assets/free/js/admin.js:1068
 msgid "Access key available"
 msgstr ""
 
-#: assets/free/js/admin.js:1002
+#: assets/free/js/admin.js:1069
 msgid "Browser sign-in requirements"
 msgstr ""
 
-#: assets/free/js/admin.js:1002
+#: assets/free/js/admin.js:1069
 msgid "New connections window"
 msgstr ""
 
-#: assets/free/js/admin.js:1004
+#: assets/free/js/admin.js:1071
 msgid "Plugins that block the REST API"
 msgstr ""
 
-#: assets/free/js/admin.js:1005
+#: assets/free/js/admin.js:1072
 msgid "Llamly tables in the database"
 msgstr ""
 
-#: assets/free/js/admin.js:1005
+#: assets/free/js/admin.js:1072
 msgid "Undo history storage"
 msgstr ""
 
-#: assets/free/js/admin.js:1006
+#: assets/free/js/admin.js:1073
 msgid "REST API reachable by the server"
 msgstr ""
 
-#: assets/free/js/admin.js:1007
+#: assets/free/js/admin.js:1074
 msgid "MCP endpoint requires authentication (server)"
 msgstr ""
 
-#: assets/free/js/admin.js:1008
+#: assets/free/js/admin.js:1075
 msgid "Authenticated MCP connection (server)"
 msgstr ""
 
-#: assets/free/js/admin.js:1009
+#: assets/free/js/admin.js:1076
 msgid "Removal of the diagnostics temporary key"
 msgstr ""
 
-#: assets/free/js/admin.js:1010
+#: assets/free/js/admin.js:1077
 msgid "OAuth discovery: protected resource (server)"
 msgstr ""
 
-#: assets/free/js/admin.js:1011
+#: assets/free/js/admin.js:1078
 msgid "OAuth discovery: authorization server (server)"
 msgstr ""
 
-#: assets/free/js/admin.js:1012
+#: assets/free/js/admin.js:1079
 msgid "Diagnostics record"
 msgstr ""
 
-#: assets/free/js/admin.js:1016
+#: assets/free/js/admin.js:1083
 msgid "REST API reachable in this browser"
 msgstr ""
 
-#: assets/free/js/admin.js:1019
+#: assets/free/js/admin.js:1086
 msgid "MCP endpoint requires authentication (browser)"
 msgstr ""
 
-#: assets/free/js/admin.js:1023
+#: assets/free/js/admin.js:1090
 msgid "OAuth discovery: protected resource (browser)"
 msgstr ""
 
-#: assets/free/js/admin.js:1025
+#: assets/free/js/admin.js:1092
 msgid "OAuth discovery: authorization server (browser)"
 msgstr ""
 
-#: assets/free/js/admin.js:1040
+#: assets/free/js/admin.js:1107
 msgid "Response observed in this browser."
 msgstr ""
 
-#: assets/free/js/admin.js:1040
+#: assets/free/js/admin.js:1107
 msgid "The response in the browser didn't match what was expected."
 msgstr ""
 
-#: assets/free/js/admin.js:1043
+#: assets/free/js/admin.js:1110
 msgid "Check the server's WAF, cache, rewrite rules and CORS. The server result doesn't replace this check."
 msgstr ""
 
-#: assets/free/js/admin.js:1045
+#: assets/free/js/admin.js:1112
 msgid "The browser couldn't read this address."
 msgstr ""
 
-#: assets/free/js/admin.js:1046
+#: assets/free/js/admin.js:1113
 msgid "fetch rejected"
 msgstr ""
 
-#: assets/free/js/admin.js:1047
+#: assets/free/js/admin.js:1114
 msgid "Check that the browser reaches the same origin and that the proxy allows these addresses."
 msgstr ""
 
-#: assets/free/js/admin.js:1060
+#: assets/free/js/admin.js:1127
 msgid "The server could not request its own address, but this browser reached the site. AI apps connect from outside, so this usually does not block them."
 msgstr ""
 
-#: assets/free/js/admin.js:1063
+#: assets/free/js/admin.js:1130
 msgid "Could not verify that the server passes the Authorization header; if the app connects but every call returns 401, that is the cause."
 msgstr ""
 
-#: assets/free/js/admin.js:1065
+#: assets/free/js/admin.js:1132
 msgid "If connections fail, ask your host to allow the site to request its own URL."
 msgstr ""
 
 #. translators: %s: date and time the report was generated.
-#: assets/free/js/admin.js:1074
+#: assets/free/js/admin.js:1141
 #, js-format
 msgid "Generated: %s"
 msgstr ""
 
-#: assets/free/js/admin.js:1075
+#: assets/free/js/admin.js:1142
 #, js-format
 msgid "Environment: %s"
 msgstr ""
 
-#: assets/free/js/admin.js:1081
+#: assets/free/js/admin.js:1148
 #, js-format
 msgid "Fix: %s"
 msgstr ""
 
-#: assets/free/js/admin.js:1090
+#: assets/free/js/admin.js:1157
 msgid "Checking endpoint, HTTPS, headers and OAuth discovery…"
 msgstr ""
 
-#: assets/free/js/admin.js:1093
+#: assets/free/js/admin.js:1160
 msgid "The diagnostics didn't finish"
 msgstr ""
 
 #. translators: %s: diagnostic code.
-#: assets/free/js/admin.js:1103
+#: assets/free/js/admin.js:1170
 #, js-format
 msgid "Code: %s"
 msgstr ""
 
 #. translators: %d: number of problems found.
-#: assets/free/js/admin.js:1110
+#: assets/free/js/admin.js:1177
 #, js-format
 msgid "%d problem"
 msgid_plural "%d problems"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:1111
+#: assets/free/js/admin.js:1178
 msgid "All good"
 msgstr ""
 
 #. translators: %d: number of warnings.
-#: assets/free/js/admin.js:1114
+#: assets/free/js/admin.js:1181
 #, js-format
 msgid "%d warning"
 msgid_plural "%d warnings"
@@ -4886,1008 +5055,1038 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: when the check ran ("today, 14:05" or "just now").
-#: assets/free/js/admin.js:1116
+#: assets/free/js/admin.js:1183
 #, js-format
 msgid "Checked %s"
 msgstr ""
 
-#: assets/free/js/admin.js:1120
+#: assets/free/js/admin.js:1187
 msgid "Tests whether AI apps can reach this site and builds a report to copy, in case you need help."
 msgstr ""
 
-#: assets/free/js/admin.js:1125
+#: assets/free/js/admin.js:1192
 msgid "Connection diagnostics"
 msgstr ""
 
-#: assets/free/js/admin.js:1126
+#: assets/free/js/admin.js:1193
 msgid "Tests whether AI apps can reach this site."
 msgstr ""
 
-#: assets/free/js/admin.js:1127
+#: assets/free/js/admin.js:1194
 msgid "Copy report"
 msgstr ""
 
-#: assets/free/js/admin.js:1129
-msgid "Check again"
-msgstr ""
-
-#: assets/free/js/admin.js:1130
+#: assets/free/js/admin.js:1197
 msgid "Run checks"
 msgstr ""
 
-#: assets/free/js/admin.js:1132
+#: assets/free/js/admin.js:1199
 msgid "Still having trouble?"
 msgstr ""
 
-#: assets/free/js/admin.js:1133
+#: assets/free/js/admin.js:1200
 msgid "Ask for help on the WordPress.org forum"
 msgstr ""
 
 #. translators: %s: app name.
-#: assets/free/js/admin.js:1207
+#: assets/free/js/admin.js:1290
 #, js-format
 msgid "%s connected"
 msgstr ""
 
-#: assets/free/js/admin.js:1227
+#: assets/free/js/admin.js:1323
 msgid "The settings changed in another session. Try again."
 msgstr ""
 
 #. translators: %s: name of the user who created the key.
-#: assets/free/js/admin.js:1240
+#: assets/free/js/admin.js:1337
 #, js-format
 msgid "Read and edit the site with the permissions of %s."
 msgstr ""
 
-#: assets/free/js/admin.js:1241
+#: assets/free/js/admin.js:1338
 msgid "whoever created the key"
 msgstr ""
 
-#: assets/free/js/admin.js:1246
+#: assets/free/js/admin.js:1343
 msgid "Look up content and settings, without changing anything."
 msgstr ""
 
-#: assets/free/js/admin.js:1247
+#: assets/free/js/admin.js:1344
 msgid "Only the categories checked below."
 msgstr ""
 
-#: assets/free/js/admin.js:1249
+#: assets/free/js/admin.js:1346
 msgid "Applies from the agent's next request."
 msgstr ""
 
-#: assets/free/js/admin.js:1250
+#: assets/free/js/admin.js:1347
 msgid "Save access"
 msgstr ""
 
-#: assets/free/js/admin.js:1258
-#: assets/free/js/admin.js:1397
+#: assets/free/js/admin.js:1355
+#: assets/free/js/admin.js:1502
 msgid "Check at least one category."
 msgstr ""
 
-#: assets/free/js/admin.js:1261
+#: assets/free/js/admin.js:1358
 msgid "Access updated"
 msgstr ""
 
 #. translators: %s: connection name.
-#: assets/free/js/admin.js:1271
+#: assets/free/js/admin.js:1368
 #, js-format
 msgid "%s loses access to the site on its next request."
 msgstr ""
 
-#: assets/free/js/admin.js:1271
+#: assets/free/js/admin.js:1368
 msgid "This connection"
 msgstr ""
 
-#: assets/free/js/admin.js:1273
+#: assets/free/js/admin.js:1370
 msgid "Revoke access?"
 msgstr ""
 
-#: assets/free/js/admin.js:1276
+#: assets/free/js/admin.js:1373
 msgid "This connection's change history and logs stay saved. To connect again, you create a new key."
 msgstr ""
 
-#: assets/free/js/admin.js:1277
+#: assets/free/js/admin.js:1374
 msgid "This connection's change history and logs stay saved. To connect again, you create a new approval."
 msgstr ""
 
 #. translators: %s: connection name.
-#: assets/free/js/admin.js:1289
+#: assets/free/js/admin.js:1386
 #, js-format
 msgid "%s: access revoked"
 msgstr ""
 
-#: assets/free/js/admin.js:1296
+#: assets/free/js/admin.js:1393
 msgid "Connections"
 msgstr ""
 
-#: assets/free/js/admin.js:1309
+#: assets/free/js/admin.js:1406
 msgid "Connect AI agents like <strong>Claude</strong>, <strong>ChatGPT</strong> or <strong>Codex</strong> to this site through the Model Context Protocol (MCP)."
 msgstr ""
 
-#: assets/free/js/admin.js:1312
-#: assets/free/js/admin.js:1786
+#: assets/free/js/admin.js:1409
+#: assets/free/js/admin.js:1905
 msgid "The MCP server is off"
 msgstr ""
 
-#: assets/free/js/admin.js:1313
+#: assets/free/js/admin.js:1410
 msgid "No agent can reach the site right now. Connections stay saved."
 msgstr ""
 
-#: assets/free/js/admin.js:1315
+#: assets/free/js/admin.js:1412
 msgid "Turn on server"
 msgstr ""
 
-#: assets/free/js/admin.js:1344
+#: assets/free/js/admin.js:1444
 msgid "New connections open for 30 minutes"
 msgstr ""
 
-#: assets/free/js/admin.js:1354
+#: assets/free/js/admin.js:1458
 msgid "Address copied. Paste it into ChatGPT as the MCP server URL."
 msgstr ""
 
-#: assets/free/js/admin.js:1355
+#: assets/free/js/admin.js:1459
 msgid "We opened claude.ai in another tab"
 msgstr ""
 
-#: assets/free/js/admin.js:1366
-#: assets/free/js/admin.js:1598
-#: assets/free/js/admin.js:2188
-#: assets/free/js/admin.js:2680
+#: assets/free/js/admin.js:1471
+#: assets/free/js/admin.js:1717
+#: assets/free/js/admin.js:2306
+#: assets/free/js/admin.js:2798
 msgid "Try again."
 msgstr ""
 
-#: assets/free/js/admin.js:1396
+#: assets/free/js/admin.js:1501
 msgid "Give the key a name."
 msgstr ""
 
-#: assets/free/js/admin.js:1402
+#: assets/free/js/admin.js:1507
 msgid "The key didn't come back from the server. Revoke the new connection and try again."
 msgstr ""
 
 #. translators: pagination. 1: first item shown, 2: last item shown, 3: total items.
-#: assets/free/js/admin.js:1419
+#: assets/free/js/admin.js:1524
 #, js-format
 msgid "%1$s–%2$s of %3$s"
 msgstr ""
 
-#: assets/free/js/admin.js:1421
+#: assets/free/js/admin.js:1526
 msgid "Items per page"
 msgstr ""
 
-#: assets/free/js/admin.js:1424
+#: assets/free/js/admin.js:1529
 #, js-format
 msgid "%d per page"
 msgstr ""
 
-#: assets/free/js/admin.js:1426
+#: assets/free/js/admin.js:1531
 msgid "Previous"
 msgstr ""
 
-#: assets/free/js/admin.js:1427
+#: assets/free/js/admin.js:1532
 msgid "Next"
 msgstr ""
 
-#: assets/free/js/admin.js:1433
-#: assets/free/js/admin.js:1435
+#: assets/free/js/admin.js:1538
+#: assets/free/js/admin.js:1540
 msgid "Success"
 msgstr ""
 
-#: assets/free/js/admin.js:1433
+#: assets/free/js/admin.js:1538
 msgid "Denied"
 msgstr ""
 
-#: assets/free/js/admin.js:1434
-#: assets/free/js/admin.js:1452
+#: assets/free/js/admin.js:1539
+#: assets/free/js/admin.js:1559
 msgid "Limit reached"
 msgstr ""
 
-#: assets/free/js/admin.js:1434
+#: assets/free/js/admin.js:1539
 msgid "Error"
 msgstr ""
 
-#: assets/free/js/admin.js:1435
+#: assets/free/js/admin.js:1540
 msgid "All"
 msgstr ""
 
-#: assets/free/js/admin.js:1435
+#: assets/free/js/admin.js:1540
 msgctxt "logs filter"
 msgid "Denied"
 msgstr ""
 
-#: assets/free/js/admin.js:1436
+#: assets/free/js/admin.js:1541
 msgid "Errors"
 msgstr ""
 
-#: assets/free/js/admin.js:1438
+#: assets/free/js/admin.js:1543
 msgid "Tool call"
 msgstr ""
 
-#: assets/free/js/admin.js:1438
+#: assets/free/js/admin.js:1543
 msgid "Logs cleared"
 msgstr ""
 
-#: assets/free/js/admin.js:1439
+#: assets/free/js/admin.js:1544
 msgid "Authentication denied"
 msgstr ""
 
-#: assets/free/js/admin.js:1440
+#: assets/free/js/admin.js:1545
 msgid "Key revoked"
 msgstr ""
 
-#: assets/free/js/admin.js:1441
+#: assets/free/js/admin.js:1546
 msgid "Key access changed"
 msgstr ""
 
-#: assets/free/js/admin.js:1441
+#: assets/free/js/admin.js:1546
 msgid "Diagnostics run"
 msgstr ""
 
-#: assets/free/js/admin.js:1442
+#: assets/free/js/admin.js:1547
 msgid "Diagnostics key not removed"
 msgstr ""
 
-#: assets/free/js/admin.js:1443
+#: assets/free/js/admin.js:1548
 msgid "App registered"
 msgstr ""
 
-#: assets/free/js/admin.js:1443
+#: assets/free/js/admin.js:1548
 msgid "App registration revoked"
 msgstr ""
 
-#: assets/free/js/admin.js:1444
+#: assets/free/js/admin.js:1549
 msgid "Access approved"
 msgstr ""
 
-#: assets/free/js/admin.js:1444
+#: assets/free/js/admin.js:1549
 msgid "Access revoked"
 msgstr ""
 
-#: assets/free/js/admin.js:1445
+#: assets/free/js/admin.js:1550
 msgid "Sign-in completed"
 msgstr ""
 
-#: assets/free/js/admin.js:1445
+#: assets/free/js/admin.js:1550
 msgid "Session renewed"
 msgstr ""
 
-#: assets/free/js/admin.js:1446
+#: assets/free/js/admin.js:1551
 msgid "New connections opened"
 msgstr ""
 
-#: assets/free/js/admin.js:1446
+#: assets/free/js/admin.js:1552
+msgid "Add-on guide shortened"
+msgstr ""
+
+#: assets/free/js/admin.js:1553
+msgid "Connection started"
+msgstr ""
+
+#: assets/free/js/admin.js:1553
+msgid "Connection not completed"
+msgstr ""
+
+#: assets/free/js/admin.js:1553
 msgid "New connections closed"
 msgstr ""
 
-#: assets/free/js/admin.js:1447
+#: assets/free/js/admin.js:1554
 msgid "Sign-in code reused"
 msgstr ""
 
-#: assets/free/js/admin.js:1448
+#: assets/free/js/admin.js:1555
 msgid "Session renewal reused"
 msgstr ""
 
-#: assets/free/js/admin.js:1448
+#: assets/free/js/admin.js:1555
 msgid "Undo or redo approved"
 msgstr ""
 
-#: assets/free/js/admin.js:1450
+#: assets/free/js/admin.js:1557
 msgid "Post created"
 msgstr ""
 
-#: assets/free/js/admin.js:1450
+#: assets/free/js/admin.js:1557
 msgid "Post updated"
 msgstr ""
 
-#: assets/free/js/admin.js:1451
-#: assets/free/js/admin.js:2532
+#: assets/free/js/admin.js:1558
+#: assets/free/js/admin.js:2650
 msgid "Change undone"
 msgstr ""
 
-#: assets/free/js/admin.js:1451
-#: assets/free/js/admin.js:2533
-#: assets/free/js/admin.js:2536
+#: assets/free/js/admin.js:1558
+#: assets/free/js/admin.js:2651
+#: assets/free/js/admin.js:2654
 msgid "Change redone"
 msgstr ""
 
-#: assets/free/js/admin.js:1453
+#: assets/free/js/admin.js:1560
 msgid "Recovery released"
 msgstr ""
 
-#: assets/free/js/admin.js:1453
+#: assets/free/js/admin.js:1560
 msgid "Settings saved"
 msgstr ""
 
-#: assets/free/js/admin.js:1454
+#: assets/free/js/admin.js:1561
 msgid "Change recovered"
 msgstr ""
 
-#: assets/free/js/admin.js:1454
+#: assets/free/js/admin.js:1561
 msgid "Post moved to trash"
 msgstr ""
 
-#: assets/free/js/admin.js:1455
+#: assets/free/js/admin.js:1562
 msgid "Post deleted"
 msgstr ""
 
-#: assets/free/js/admin.js:1456
+#: assets/free/js/admin.js:1563
 msgid "Approval requested"
 msgstr ""
 
-#: assets/free/js/admin.js:1456
+#: assets/free/js/admin.js:1563
 msgid "Approval granted"
 msgstr ""
 
-#: assets/free/js/admin.js:1457
+#: assets/free/js/admin.js:1564
 msgid "Approval rejected"
 msgstr ""
 
 #. translators: %s: internal event name with spaces (for events without a label).
-#: assets/free/js/admin.js:1460
+#: assets/free/js/admin.js:1567
 #, js-format
 msgid "Event %s"
 msgstr ""
 
-#: assets/free/js/admin.js:1465
+#: assets/free/js/admin.js:1572
 msgid "Administrator"
 msgstr ""
 
-#: assets/free/js/admin.js:1466
+#: assets/free/js/admin.js:1573
 msgid "Automated test"
 msgstr ""
 
-#: assets/free/js/admin.js:1467
+#: assets/free/js/admin.js:1574
 msgid "WordPress Abilities"
 msgstr ""
 
-#: assets/free/js/admin.js:1470
+#: assets/free/js/admin.js:1577
 msgid "Diagnostics"
 msgstr ""
 
+#: assets/free/js/admin.js:1584
+msgid "The app"
+msgstr ""
+
+#. translators: %s: app name.
+#: assets/free/js/admin.js:1587
+#, js-format
+msgid "%s never reached the site. Check the connection diagnostics and, on Claude Team or Enterprise, that the owner added the connector."
+msgstr ""
+
+#. translators: %s: app name.
+#: assets/free/js/admin.js:1589
+#, js-format
+msgid "A client with the %s address registered on the site, but access was not approved on the sign-in page."
+msgstr ""
+
+#. translators: %s: app name.
+#: assets/free/js/admin.js:1591
+#, js-format
+msgid "Access was approved, but %s did not finish signing in."
+msgstr ""
+
+#: assets/free/js/admin.js:1592
+msgid "The connection was not completed."
+msgstr ""
+
 #. translators: %s: event label.
-#: assets/free/js/admin.js:1481
+#: assets/free/js/admin.js:1600
 msgid "Request completed without problems."
 msgstr ""
 
-#: assets/free/js/admin.js:1481
+#: assets/free/js/admin.js:1600
 #, js-format
 msgid "%s."
 msgstr ""
 
-#: assets/free/js/admin.js:1482
+#: assets/free/js/admin.js:1601
 msgid "Per-minute request limit reached."
 msgstr ""
 
-#: assets/free/js/admin.js:1483
+#: assets/free/js/admin.js:1602
 msgid "Request denied."
 msgstr ""
 
-#: assets/free/js/admin.js:1483
+#: assets/free/js/admin.js:1602
 msgid "The request ended with an error."
 msgstr ""
 
 #. translators: %s: tool or event name.
-#: assets/free/js/admin.js:1489
+#: assets/free/js/admin.js:1608
 #, js-format
 msgid "See details for %s"
 msgstr ""
 
-#: assets/free/js/admin.js:1500
+#: assets/free/js/admin.js:1619
 msgid "Detail"
 msgstr ""
 
-#: assets/free/js/admin.js:1501
+#: assets/free/js/admin.js:1620
 msgid "Event"
 msgstr ""
 
-#: assets/free/js/admin.js:1502
+#: assets/free/js/admin.js:1621
 msgid "Code"
 msgstr ""
 
-#: assets/free/js/admin.js:1504
+#: assets/free/js/admin.js:1623
 msgid "Request"
 msgstr ""
 
-#: assets/free/js/admin.js:1505
+#: assets/free/js/admin.js:1624
 msgid "Context (redacted)"
 msgstr ""
 
-#: assets/free/js/admin.js:1527
+#: assets/free/js/admin.js:1646
 msgid "The logs couldn't be loaded"
 msgstr ""
 
-#: assets/free/js/admin.js:1531
+#: assets/free/js/admin.js:1650
 msgid "Loading logs…"
 msgstr ""
 
-#: assets/free/js/admin.js:1534
-#: assets/free/js/admin.js:2317
+#: assets/free/js/admin.js:1653
+#: assets/free/js/admin.js:2435
 msgid "Nothing found"
 msgstr ""
 
-#: assets/free/js/admin.js:1534
+#: assets/free/js/admin.js:1653
 msgid "No request matches these filters."
 msgstr ""
 
-#: assets/free/js/admin.js:1535
-#: assets/free/js/admin.js:2318
+#: assets/free/js/admin.js:1654
+#: assets/free/js/admin.js:2436
 msgid "Clear filters"
 msgstr ""
 
-#: assets/free/js/admin.js:1539
+#: assets/free/js/admin.js:1658
 msgid "Date and time"
 msgstr ""
 
-#: assets/free/js/admin.js:1540
+#: assets/free/js/admin.js:1659
 msgid "Tool"
 msgstr ""
 
-#: assets/free/js/admin.js:1541
+#: assets/free/js/admin.js:1660
 msgid "Result"
 msgstr ""
 
-#: assets/free/js/admin.js:1541
+#: assets/free/js/admin.js:1660
 msgid "Duration"
 msgstr ""
 
-#: assets/free/js/admin.js:1542
+#: assets/free/js/admin.js:1661
 msgid "Details"
 msgstr ""
 
 #. translators: %s: connection name.
-#: assets/free/js/admin.js:1560
-#: assets/free/js/admin.js:2352
+#: assets/free/js/admin.js:1679
+#: assets/free/js/admin.js:2470
 msgid "All connections"
 msgstr ""
 
 #. translators: %s: connection name.
-#: assets/free/js/admin.js:1561
-#: assets/free/js/admin.js:2347
+#: assets/free/js/admin.js:1680
+#: assets/free/js/admin.js:2465
 #, js-format
 msgid "%s (revoked)"
 msgstr ""
 
-#: assets/free/js/admin.js:1569
-#: assets/free/js/admin.js:1570
+#: assets/free/js/admin.js:1688
+#: assets/free/js/admin.js:1689
 msgid "Search by tool"
 msgstr ""
 
-#: assets/free/js/admin.js:1571
-#: assets/free/js/admin.js:2375
+#: assets/free/js/admin.js:1690
+#: assets/free/js/admin.js:2493
 msgid "Filter by connection"
 msgstr ""
 
-#: assets/free/js/admin.js:1572
+#: assets/free/js/admin.js:1691
 msgctxt "date range"
 msgid "From"
 msgstr ""
 
-#: assets/free/js/admin.js:1573
+#: assets/free/js/admin.js:1692
 msgid "Start date"
 msgstr ""
 
-#: assets/free/js/admin.js:1574
+#: assets/free/js/admin.js:1693
 msgctxt "date range"
 msgid "To"
 msgstr ""
 
-#: assets/free/js/admin.js:1575
+#: assets/free/js/admin.js:1694
 msgid "End date"
 msgstr ""
 
-#: assets/free/js/admin.js:1578
+#: assets/free/js/admin.js:1697
 msgid "No requests logged"
 msgstr ""
 
-#: assets/free/js/admin.js:1578
+#: assets/free/js/admin.js:1697
 msgid "Every time an agent talks to your site, the request shows up here."
 msgstr ""
 
 #. translators: %d: number of days logs are kept.
-#: assets/free/js/admin.js:1580
+#: assets/free/js/admin.js:1699
 #, js-format
 msgid "Kept for %d day"
 msgid_plural "Kept for %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:1583
+#: assets/free/js/admin.js:1702
 msgid "Export CSV"
 msgstr ""
 
-#: assets/free/js/admin.js:1585
-#: assets/free/js/admin.js:1689
+#: assets/free/js/admin.js:1704
+#: assets/free/js/admin.js:1808
 msgid "Clear logs"
 msgstr ""
 
-#: assets/free/js/admin.js:1633
+#: assets/free/js/admin.js:1752
 msgid "Audit log of every request made by agents, including denied ones. It's always on."
 msgstr ""
 
 #. translators: %d: number of logged requests.
-#: assets/free/js/admin.js:1680
+#: assets/free/js/admin.js:1799
 msgid "Clear all logs?"
 msgstr ""
 
-#: assets/free/js/admin.js:1680
+#: assets/free/js/admin.js:1799
 #, js-format
 msgid "%d request will be deleted."
 msgid_plural "%d requests will be deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:1682
+#: assets/free/js/admin.js:1801
 msgid "This deletes this site's audit log and can't be undone. Changes in the history aren't affected."
 msgstr ""
 
-#: assets/free/js/admin.js:1684
+#: assets/free/js/admin.js:1803
 msgid "Continue"
 msgstr ""
 
-#: assets/free/js/admin.js:1687
+#: assets/free/js/admin.js:1806
 msgid "Confirm clearing"
 msgstr ""
 
-#: assets/free/js/admin.js:1687
+#: assets/free/js/admin.js:1806
 msgid "Last confirmation."
 msgstr ""
 
-#: assets/free/js/admin.js:1688
+#: assets/free/js/admin.js:1807
 msgid "The current logs will be deleted now. Only a record that the clearing happened is kept."
 msgstr ""
 
-#: assets/free/js/admin.js:1698
+#: assets/free/js/admin.js:1817
 msgid "Logs deleted"
 msgstr ""
 
-#: assets/free/js/admin.js:1713
+#: assets/free/js/admin.js:1832
 msgid "Enabled"
 msgstr ""
 
-#: assets/free/js/admin.js:1713
+#: assets/free/js/admin.js:1832
 msgid "Disabled"
 msgstr ""
 
-#: assets/free/js/admin.js:1714
+#: assets/free/js/admin.js:1833
 msgid "On"
 msgstr ""
 
-#: assets/free/js/admin.js:1714
+#: assets/free/js/admin.js:1833
 msgid "Off"
 msgstr ""
 
 #. translators: 1: minimum allowed value, 2: maximum allowed value.
-#: assets/free/js/admin.js:1731
+#: assets/free/js/admin.js:1850
 #, js-format
 msgid "Use a whole number from %1$s to %2$s."
 msgstr ""
 
-#: assets/free/js/admin.js:1760
+#: assets/free/js/admin.js:1879
 msgid "Settings"
 msgstr ""
 
-#: assets/free/js/admin.js:1766
+#: assets/free/js/admin.js:1885
 msgid "Recommended"
 msgstr ""
 
-#: assets/free/js/admin.js:1770
+#: assets/free/js/admin.js:1889
 msgid "The saved settings are invalid"
 msgstr ""
 
-#: assets/free/js/admin.js:1771
+#: assets/free/js/admin.js:1890
 msgid "Meanwhile, the server denies every request. Review and save again."
 msgstr ""
 
-#: assets/free/js/admin.js:1772
+#: assets/free/js/admin.js:1891
 msgid "How the server responds to agents."
 msgstr ""
 
-#: assets/free/js/admin.js:1773
+#: assets/free/js/admin.js:1892
 msgid "MCP server"
 msgstr ""
 
-#: assets/free/js/admin.js:1773
+#: assets/free/js/admin.js:1892
 msgid "When off, every agent request is denied. Connections stay saved."
 msgstr ""
 
-#: assets/free/js/admin.js:1774
+#: assets/free/js/admin.js:1893
 msgid "Safe mode"
 msgstr ""
 
-#: assets/free/js/admin.js:1775
+#: assets/free/js/admin.js:1894
 msgid "The agent must ask you and confirm before destructive actions (like moving to trash or deleting), before undoing changes and before changes that can't be undone (like granting administrator access)."
 msgstr ""
 
-#: assets/free/js/admin.js:1777
+#: assets/free/js/admin.js:1896
 msgid "Require my approval to publish"
 msgstr ""
 
-#: assets/free/js/admin.js:1778
+#: assets/free/js/admin.js:1897
 msgid "When on, publishing or changing anything visitors see (content, comments, menus, templates, styles, media in use) waits for you in Activity. When off, the agent works directly and every change is still recorded."
 msgstr ""
 
-#: assets/free/js/admin.js:1780
+#: assets/free/js/admin.js:1899
 msgid "Request limit"
 msgstr ""
 
-#: assets/free/js/admin.js:1780
+#: assets/free/js/admin.js:1899
 msgid "Protects the site from too many calls from the same agent."
 msgstr ""
 
-#: assets/free/js/admin.js:1781
+#: assets/free/js/admin.js:1900
 msgid "per minute, per connection"
 msgstr ""
 
-#: assets/free/js/admin.js:1782
+#: assets/free/js/admin.js:1901
 msgid "Detailed logging"
 msgstr ""
 
-#: assets/free/js/admin.js:1783
+#: assets/free/js/admin.js:1902
 msgid "Also stores the argument names of each call in the Logs tab. Values are never stored."
 msgstr ""
 
-#: assets/free/js/admin.js:1787
+#: assets/free/js/admin.js:1906
 msgid "No agent can use this site until you turn it back on."
 msgstr ""
 
-#: assets/free/js/admin.js:1789
+#: assets/free/js/admin.js:1908
 msgid "Connections without a terminal (OAuth)"
 msgstr ""
 
-#: assets/free/js/admin.js:1789
+#: assets/free/js/admin.js:1908
 msgid "For AI apps that connect through the browser."
 msgstr ""
 
-#: assets/free/js/admin.js:1790
+#: assets/free/js/admin.js:1909
 msgid "Only accept known AI apps"
 msgstr ""
 
-#: assets/free/js/admin.js:1791
+#: assets/free/js/admin.js:1910
 msgid "Limits the return addresses to claude.ai, chatgpt.com, cursor.com and localhost. Turn it off only if you trust the app that will connect."
 msgstr ""
 
-#: assets/free/js/admin.js:1793
+#: assets/free/js/admin.js:1912
 msgid "Additional allowed addresses"
 msgstr ""
 
-#: assets/free/js/admin.js:1794
+#: assets/free/js/admin.js:1913
 msgid "n8n.example.com"
 msgstr ""
 
-#: assets/free/js/admin.js:1794
+#: assets/free/js/admin.js:1913
 msgid "One per line. Subdomains included."
 msgstr ""
 
-#: assets/free/js/admin.js:1796
+#: assets/free/js/admin.js:1915
 msgid "Only accept allowed origins"
 msgstr ""
 
-#: assets/free/js/admin.js:1797
+#: assets/free/js/admin.js:1916
 msgid "Requests sent by web pages are only accepted when they come from this site or the addresses below. Terminal apps don't send an origin and aren't affected."
 msgstr ""
 
-#: assets/free/js/admin.js:1799
+#: assets/free/js/admin.js:1918
 msgid "Allowed HTTPS origins"
 msgstr ""
 
-#: assets/free/js/admin.js:1799
+#: assets/free/js/admin.js:1918
 msgid "https://app.example.com"
 msgstr ""
 
-#: assets/free/js/admin.js:1800
+#: assets/free/js/admin.js:1919
 msgid "One per line, with https:// and no path."
 msgstr ""
 
-#: assets/free/js/admin.js:1801
-#: assets/free/js/admin.js:2215
-#: assets/free/js/admin.js:2524
+#: assets/free/js/admin.js:1920
+#: assets/free/js/admin.js:2333
+#: assets/free/js/admin.js:2642
 msgid "Undo"
 msgstr ""
 
-#: assets/free/js/admin.js:1801
+#: assets/free/js/admin.js:1920
 msgid "How long Llamly keeps what the agent changed."
 msgstr ""
 
-#: assets/free/js/admin.js:1802
+#: assets/free/js/admin.js:1921
 msgid "Undo history"
 msgstr ""
 
-#: assets/free/js/admin.js:1803
+#: assets/free/js/admin.js:1922
 msgid "Keeps the before and after of each change so you can undo it. When off, the agent can't change the site: writes are paused and only reading continues."
 msgstr ""
 
-#: assets/free/js/admin.js:1805
+#: assets/free/js/admin.js:1924
 msgid "Keep history for"
 msgstr ""
 
-#: assets/free/js/admin.js:1805
+#: assets/free/js/admin.js:1924
 msgid "Older changes can no longer be undone."
 msgstr ""
 
-#: assets/free/js/admin.js:1806
-#: assets/free/js/admin.js:1814
+#: assets/free/js/admin.js:1925
+#: assets/free/js/admin.js:1933
 msgid "days"
 msgstr ""
 
-#: assets/free/js/admin.js:1808
+#: assets/free/js/admin.js:1927
 msgid "Integration with other plugins and WordPress features."
 msgstr ""
 
-#: assets/free/js/admin.js:1809
+#: assets/free/js/admin.js:1928
 msgid "Expose Llamly tools as WordPress Abilities"
 msgstr ""
 
-#: assets/free/js/admin.js:1810
+#: assets/free/js/admin.js:1929
 msgid "Makes Llamly tools visible to anyone using the WordPress Abilities API, with each user's permissions. The same rules apply as for agents: safe mode asks for confirmation, the optional approval setting holds publishing, users and settings for you, and everything stays in the history."
 msgstr ""
 
-#: assets/free/js/admin.js:1812
+#: assets/free/js/admin.js:1931
 msgctxt "settings section"
 msgid "Logs"
 msgstr ""
 
-#: assets/free/js/admin.js:1812
+#: assets/free/js/admin.js:1931
 msgid "The audit log shows who did what."
 msgstr ""
 
-#: assets/free/js/admin.js:1813
+#: assets/free/js/admin.js:1932
 msgid "Keep audit logs for"
 msgstr ""
 
-#: assets/free/js/admin.js:1813
+#: assets/free/js/admin.js:1932
 msgid "Older logs are deleted automatically."
 msgstr ""
 
-#: assets/free/js/admin.js:1815
+#: assets/free/js/admin.js:1934
 msgid "Plugin data"
 msgstr ""
 
-#: assets/free/js/admin.js:1815
+#: assets/free/js/admin.js:1934
 msgid "What happens when Llamly is deleted from WordPress."
 msgstr ""
 
-#: assets/free/js/admin.js:1816
+#: assets/free/js/admin.js:1935
 msgid "Delete data when deleting the plugin"
 msgstr ""
 
-#: assets/free/js/admin.js:1817
+#: assets/free/js/admin.js:1936
 msgid "Removes Llamly connections, undo history, logs and settings. Posts and media aren't deleted. When off, the data is kept."
 msgstr ""
 
-#: assets/free/js/admin.js:1819
+#: assets/free/js/admin.js:1938
 msgid "How the server behaves, what it keeps and how far an agent can go."
 msgstr ""
 
-#: assets/free/js/admin.js:1821
-#: assets/free/js/admin.js:1853
+#: assets/free/js/admin.js:1940
+#: assets/free/js/admin.js:1972
 msgid "No unsaved changes"
 msgstr ""
 
-#: assets/free/js/admin.js:1823
+#: assets/free/js/admin.js:1942
 msgid "Discard"
 msgstr ""
 
-#: assets/free/js/admin.js:1824
+#: assets/free/js/admin.js:1943
 msgid "Save changes"
 msgstr ""
 
-#: assets/free/js/admin.js:1828
+#: assets/free/js/admin.js:1947
 msgid "Discard changes?"
 msgstr ""
 
-#: assets/free/js/admin.js:1829
+#: assets/free/js/admin.js:1948
 msgid "You have unsaved changes in Settings."
 msgstr ""
 
-#: assets/free/js/admin.js:1830
+#: assets/free/js/admin.js:1949
 msgid "If you leave now, they're lost."
 msgstr ""
 
-#: assets/free/js/admin.js:1830
+#: assets/free/js/admin.js:1949
 msgid "Keep editing"
 msgstr ""
 
-#: assets/free/js/admin.js:1831
+#: assets/free/js/admin.js:1950
 msgid "Discard and leave"
 msgstr ""
 
-#: assets/free/js/admin.js:1852
+#: assets/free/js/admin.js:1971
 msgid "Fix the highlighted values before saving."
 msgstr ""
 
-#: assets/free/js/admin.js:1853
+#: assets/free/js/admin.js:1972
 msgid "You have unsaved changes"
 msgstr ""
 
-#: assets/free/js/admin.js:1898
+#: assets/free/js/admin.js:2017
 msgid "Delete data when deleting the plugin?"
 msgstr ""
 
-#: assets/free/js/admin.js:1899
+#: assets/free/js/admin.js:2018
 msgid "Applies when someone deletes Llamly in Plugins."
 msgstr ""
 
-#: assets/free/js/admin.js:1900
+#: assets/free/js/admin.js:2019
 msgid "All Llamly connections, undo history, logs and settings will be deleted. Posts and media aren't deleted."
 msgstr ""
 
-#: assets/free/js/admin.js:1901
+#: assets/free/js/admin.js:2020
 msgid "Confirm"
 msgstr ""
 
-#: assets/free/js/admin.js:1905
+#: assets/free/js/admin.js:2024
 msgid "Turn off a protection?"
 msgstr ""
 
-#: assets/free/js/admin.js:1906
+#: assets/free/js/admin.js:2025
 msgid "This widens who can reach your site."
 msgstr ""
 
-#: assets/free/js/admin.js:1907
+#: assets/free/js/admin.js:2026
 msgid "HTTPS, the exact return address and an administrator's approval still apply. Turn it off only if you trust the app that will connect."
 msgstr ""
 
-#: assets/free/js/admin.js:1908
+#: assets/free/js/admin.js:2027
 msgid "Turn off anyway"
 msgstr ""
 
-#: assets/free/js/admin.js:1918
+#: assets/free/js/admin.js:2037
 msgid "Requests waiting for approval, if any, will be cancelled when you save, and the agent will have to ask again."
 msgstr ""
 
-#: assets/free/js/admin.js:1920
+#: assets/free/js/admin.js:2039
 msgid "50+ requests are still waiting for your approval. They will be cancelled when you save, and the agent will have to ask again."
 msgstr ""
 
-#: assets/free/js/admin.js:1921
+#: assets/free/js/admin.js:2040
 #, js-format
 msgid "%d request is still waiting for your approval. It will be cancelled when you save, and the agent will have to ask again."
 msgid_plural "%d requests are still waiting for your approval. They will be cancelled when you save, and the agent will have to ask again."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:1924
+#: assets/free/js/admin.js:2043
 msgid "Turn off your approval?"
 msgstr ""
 
-#: assets/free/js/admin.js:1925
+#: assets/free/js/admin.js:2044
 msgid "Requests may be waiting for you."
 msgstr ""
 
-#: assets/free/js/admin.js:1926
+#: assets/free/js/admin.js:2045
 msgid "Cancel them and save"
 msgstr ""
 
-#: assets/free/js/admin.js:1940
+#: assets/free/js/admin.js:2059
 msgid "Settings saved."
 msgstr ""
 
-#: assets/free/js/admin.js:1943
+#: assets/free/js/admin.js:2062
 msgid "Couldn't save."
 msgstr ""
 
-#: assets/free/js/admin.js:1953
+#: assets/free/js/admin.js:2072
 msgid "List the drafts that haven't been published yet"
 msgstr ""
 
-#: assets/free/js/admin.js:1954
+#: assets/free/js/admin.js:2073
 msgid "Write the alt text for images without a description"
 msgstr ""
 
-#: assets/free/js/admin.js:1955
+#: assets/free/js/admin.js:2074
 msgid "Create an About us page based on the site's content"
 msgstr ""
 
-#: assets/free/js/admin.js:1955
+#: assets/free/js/admin.js:2074
 msgid "Reorder the main menu by importance"
 msgstr ""
 
-#: assets/free/js/admin.js:1956
+#: assets/free/js/admin.js:2075
 msgid "Show what changed on the site today"
 msgstr ""
 
-#: assets/free/js/admin.js:1956
+#: assets/free/js/admin.js:2075
 msgid "Change the theme's accent color to dark green"
 msgstr ""
 
-#: assets/free/js/admin.js:1958
+#: assets/free/js/admin.js:2077
 msgctxt "getting started step"
 msgid "Connect an agent"
 msgstr ""
 
-#: assets/free/js/admin.js:1959
+#: assets/free/js/admin.js:2078
 msgid "Choose Claude, ChatGPT, Cursor or another and follow the step-by-step."
 msgstr ""
 
-#: assets/free/js/admin.js:1960
+#: assets/free/js/admin.js:2079
 msgid "Tell the agent what to do on the site, in plain language."
 msgstr ""
 
-#: assets/free/js/admin.js:1961
+#: assets/free/js/admin.js:2080
 msgid "Review and undo"
 msgstr ""
 
-#: assets/free/js/admin.js:1961
+#: assets/free/js/admin.js:2080
 msgid "See each change in Activity and roll it back whenever you want."
 msgstr ""
 
-#: assets/free/js/admin.js:1969
+#: assets/free/js/admin.js:2088
 msgctxt "add-on state"
 msgid "Active"
 msgstr ""
 
-#: assets/free/js/admin.js:1970
+#: assets/free/js/admin.js:2089
 msgctxt "add-on state"
 msgid "Refused"
 msgstr ""
 
-#: assets/free/js/admin.js:1972
+#: assets/free/js/admin.js:2091
 msgctxt "add-on state"
 msgid "Inactive"
 msgstr ""
 
-#: assets/free/js/admin.js:1973
+#: assets/free/js/admin.js:2092
 msgid "Its past changes stay in Activity; activate it again to undo them."
 msgstr ""
 
 #. translators: %d: module API version.
-#: assets/free/js/admin.js:1976
+#: assets/free/js/admin.js:2095
 #, js-format
 msgid "Add-ons extend Llamly through the module API %d. Their changes use the same history, safe mode and undo."
 msgstr ""
 
-#: assets/free/js/admin.js:1978
+#: assets/free/js/admin.js:2097
 msgid "Add-ons"
 msgstr ""
 
 #. translators: %d: module API version required by the add-on.
-#: assets/free/js/admin.js:1983
+#: assets/free/js/admin.js:2102
 #, js-format
 msgid "API %d"
 msgstr ""
 
-#: assets/free/js/admin.js:1994
+#: assets/free/js/admin.js:2113
 msgid "Everything on these screens is free and stays free."
 msgstr ""
 
-#: assets/free/js/admin.js:1996
+#: assets/free/js/admin.js:2115
 msgid "Llamly Pro is a separate add-on with extra modules for your agent. The first one, Llamly Builder, builds pages in Elementor and in the block editor."
 msgstr ""
 
-#: assets/free/js/admin.js:1998
-msgid "Learn about Llamly Pro"
+#: assets/free/js/admin.js:2117
+msgid "See Llamly Pro plans"
 msgstr ""
 
-#: assets/free/js/admin.js:1999
-msgid "Coming soon."
-msgstr ""
-
-#: assets/free/js/admin.js:2003
+#: assets/free/js/admin.js:2121
 msgid "About"
 msgstr ""
 
-#: assets/free/js/admin.js:2016
+#: assets/free/js/admin.js:2134
 msgid "MCP endpoint"
 msgstr ""
 
-#: assets/free/js/admin.js:2016
+#: assets/free/js/admin.js:2134
 msgid "Theme"
 msgstr ""
 
-#: assets/free/js/admin.js:2017
-#: assets/free/js/admin.js:2035
+#: assets/free/js/admin.js:2135
+#: assets/free/js/admin.js:2153
 msgid "Documentation"
 msgstr ""
 
-#: assets/free/js/admin.js:2018
+#: assets/free/js/admin.js:2136
 msgid "Support forum on WordPress.org"
 msgstr ""
 
-#: assets/free/js/admin.js:2018
+#: assets/free/js/admin.js:2136
 msgid "Report a problem"
 msgstr ""
 
 #. translators: %d: number of site areas.
-#: assets/free/js/admin.js:2023
+#: assets/free/js/admin.js:2141
 #, js-format
 msgid "%d area"
 msgid_plural "%d areas"
@@ -5895,500 +6094,500 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: "N tools", 2: "N areas".
-#: assets/free/js/admin.js:2025
+#: assets/free/js/admin.js:2143
 #, js-format
 msgid "%1$s in %2$s of the site."
 msgstr ""
 
-#: assets/free/js/admin.js:2028
+#: assets/free/js/admin.js:2146
 msgid "Llamly turns your WordPress into an MCP server"
 msgstr ""
 
-#: assets/free/js/admin.js:2030
+#: assets/free/js/admin.js:2148
 msgid "AI agents read and edit the site with the permissions you give them. Almost every change stays in the history and can be undone."
 msgstr ""
 
-#: assets/free/js/admin.js:2033
-#: assets/free/js/admin.js:2369
+#: assets/free/js/admin.js:2151
+#: assets/free/js/admin.js:2487
 msgid "Connect an agent"
 msgstr ""
 
-#: assets/free/js/admin.js:2036
+#: assets/free/js/admin.js:2154
 msgid "Getting started"
 msgstr ""
 
-#: assets/free/js/admin.js:2040
+#: assets/free/js/admin.js:2158
 msgid "Try asking"
 msgstr ""
 
-#: assets/free/js/admin.js:2041
+#: assets/free/js/admin.js:2159
 msgid "Click to copy and paste it into the conversation with your agent."
 msgstr ""
 
-#: assets/free/js/admin.js:2045
+#: assets/free/js/admin.js:2163
 msgid "What Llamly can do"
 msgstr ""
 
-#: assets/free/js/admin.js:2047
+#: assets/free/js/admin.js:2165
 msgid "Writing is paused on this site; that's why only read tools are shown."
 msgstr ""
 
-#: assets/free/js/admin.js:2051
+#: assets/free/js/admin.js:2169
 msgid "The tool catalog is unavailable right now."
 msgstr ""
 
-#: assets/free/js/admin.js:2053
+#: assets/free/js/admin.js:2171
 msgid "Elementor detected. In Free, Elementor pages are outside the agent's write reach."
 msgstr ""
 
-#: assets/free/js/admin.js:2057
+#: assets/free/js/admin.js:2175
 msgid "Help"
 msgstr ""
 
-#: assets/free/js/admin.js:2061
+#: assets/free/js/admin.js:2179
 msgid "System information"
 msgstr ""
 
-#: assets/free/js/admin.js:2062
+#: assets/free/js/admin.js:2180
 msgid "Copy information"
 msgstr ""
 
-#: assets/free/js/admin.js:2067
+#: assets/free/js/admin.js:2185
 msgid "Prompt copied."
 msgstr ""
 
-#: assets/free/js/admin.js:2069
+#: assets/free/js/admin.js:2187
 msgid "Information copied."
 msgstr ""
 
-#: assets/free/js/admin.js:2078
+#: assets/free/js/admin.js:2196
 msgid "Created a post"
 msgstr ""
 
-#: assets/free/js/admin.js:2078
+#: assets/free/js/admin.js:2196
 msgid "Edited a post"
 msgstr ""
 
-#: assets/free/js/admin.js:2079
+#: assets/free/js/admin.js:2197
 msgid "Removed a post"
 msgstr ""
 
-#: assets/free/js/admin.js:2079
+#: assets/free/js/admin.js:2197
 msgid "Created a draft"
 msgstr ""
 
-#: assets/free/js/admin.js:2080
+#: assets/free/js/admin.js:2198
 msgid "Edited a draft"
 msgstr ""
 
-#: assets/free/js/admin.js:2081
+#: assets/free/js/admin.js:2199
 msgid "Restored a revision"
 msgstr ""
 
-#: assets/free/js/admin.js:2081
+#: assets/free/js/admin.js:2199
 msgid "Created a term"
 msgstr ""
 
-#: assets/free/js/admin.js:2082
+#: assets/free/js/admin.js:2200
 msgid "Edited a term"
 msgstr ""
 
-#: assets/free/js/admin.js:2082
+#: assets/free/js/admin.js:2200
 msgid "Deleted a term"
 msgstr ""
 
-#: assets/free/js/admin.js:2083
+#: assets/free/js/admin.js:2201
 msgid "Uploaded media"
 msgstr ""
 
-#: assets/free/js/admin.js:2084
+#: assets/free/js/admin.js:2202
 msgid "Edited media"
 msgstr ""
 
-#: assets/free/js/admin.js:2084
+#: assets/free/js/admin.js:2202
 msgid "Deleted media"
 msgstr ""
 
-#: assets/free/js/admin.js:2085
+#: assets/free/js/admin.js:2203
 msgid "Created a menu"
 msgstr ""
 
-#: assets/free/js/admin.js:2085
+#: assets/free/js/admin.js:2203
 msgid "Edited a menu"
 msgstr ""
 
-#: assets/free/js/admin.js:2086
+#: assets/free/js/admin.js:2204
 msgid "Deleted a menu"
 msgstr ""
 
-#: assets/free/js/admin.js:2086
+#: assets/free/js/admin.js:2204
 msgid "Reorganized the menu items"
 msgstr ""
 
-#: assets/free/js/admin.js:2087
+#: assets/free/js/admin.js:2205
 msgid "Created a comment"
 msgstr ""
 
-#: assets/free/js/admin.js:2087
+#: assets/free/js/admin.js:2205
 msgid "Edited a comment"
 msgstr ""
 
-#: assets/free/js/admin.js:2088
+#: assets/free/js/admin.js:2206
 msgid "Deleted a comment"
 msgstr ""
 
-#: assets/free/js/admin.js:2089
+#: assets/free/js/admin.js:2207
 msgid "Changed a site setting"
 msgstr ""
 
-#: assets/free/js/admin.js:2090
+#: assets/free/js/admin.js:2208
 msgid "Edited blocks"
 msgstr ""
 
-#: assets/free/js/admin.js:2090
+#: assets/free/js/admin.js:2208
 msgid "Created a pattern"
 msgstr ""
 
-#: assets/free/js/admin.js:2091
+#: assets/free/js/admin.js:2209
 msgid "Edited a pattern"
 msgstr ""
 
-#: assets/free/js/admin.js:2091
+#: assets/free/js/admin.js:2209
 msgid "Deleted a pattern"
 msgstr ""
 
-#: assets/free/js/admin.js:2092
+#: assets/free/js/admin.js:2210
 msgid "Saved a template"
 msgstr ""
 
-#: assets/free/js/admin.js:2092
+#: assets/free/js/admin.js:2210
 msgid "Reset the template to the original"
 msgstr ""
 
-#: assets/free/js/admin.js:2093
+#: assets/free/js/admin.js:2211
 msgid "Changed the global styles"
 msgstr ""
 
-#: assets/free/js/admin.js:2095
+#: assets/free/js/admin.js:2213
 msgid "Post"
 msgstr ""
 
-#: assets/free/js/admin.js:2095
+#: assets/free/js/admin.js:2213
 msgid "Page"
 msgstr ""
 
-#: assets/free/js/admin.js:2095
+#: assets/free/js/admin.js:2213
 msgid "Term"
 msgstr ""
 
-#: assets/free/js/admin.js:2096
+#: assets/free/js/admin.js:2214
 msgid "Menu"
 msgstr ""
 
-#: assets/free/js/admin.js:2096
+#: assets/free/js/admin.js:2214
 msgid "Comment"
 msgstr ""
 
-#: assets/free/js/admin.js:2097
+#: assets/free/js/admin.js:2215
 msgid "User"
 msgstr ""
 
-#: assets/free/js/admin.js:2097
+#: assets/free/js/admin.js:2215
 msgid "Site setting"
 msgstr ""
 
-#: assets/free/js/admin.js:2097
+#: assets/free/js/admin.js:2215
 msgid "Block pattern"
 msgstr ""
 
-#: assets/free/js/admin.js:2098
+#: assets/free/js/admin.js:2216
 msgid "Template"
 msgstr ""
 
-#: assets/free/js/admin.js:2100
+#: assets/free/js/admin.js:2218
 msgctxt "changed field"
 msgid "title"
 msgstr ""
 
-#: assets/free/js/admin.js:2100
+#: assets/free/js/admin.js:2218
 msgctxt "changed field"
 msgid "content"
 msgstr ""
 
-#: assets/free/js/admin.js:2101
+#: assets/free/js/admin.js:2219
 msgctxt "changed field"
 msgid "excerpt"
 msgstr ""
 
-#: assets/free/js/admin.js:2101
+#: assets/free/js/admin.js:2219
 msgctxt "changed field"
 msgid "status"
 msgstr ""
 
-#: assets/free/js/admin.js:2102
-#: assets/free/js/admin.js:2105
+#: assets/free/js/admin.js:2220
+#: assets/free/js/admin.js:2223
 msgctxt "changed field"
 msgid "slug"
 msgstr ""
 
-#: assets/free/js/admin.js:2102
+#: assets/free/js/admin.js:2220
 msgctxt "changed field"
 msgid "date"
 msgstr ""
 
-#: assets/free/js/admin.js:2103
+#: assets/free/js/admin.js:2221
 msgctxt "changed field"
 msgid "parent page"
 msgstr ""
 
-#: assets/free/js/admin.js:2103
+#: assets/free/js/admin.js:2221
 msgctxt "changed field"
 msgid "order"
 msgstr ""
 
-#: assets/free/js/admin.js:2104
+#: assets/free/js/admin.js:2222
 msgctxt "changed field"
 msgid "author"
 msgstr ""
 
-#: assets/free/js/admin.js:2104
+#: assets/free/js/admin.js:2222
 msgctxt "changed field"
 msgid "type"
 msgstr ""
 
-#: assets/free/js/admin.js:2104
+#: assets/free/js/admin.js:2222
 msgctxt "changed field"
 msgid "name"
 msgstr ""
 
-#: assets/free/js/admin.js:2105
+#: assets/free/js/admin.js:2223
 msgctxt "changed field"
 msgid "description"
 msgstr ""
 
-#: assets/free/js/admin.js:2106
+#: assets/free/js/admin.js:2224
 msgctxt "changed field"
 msgid "value"
 msgstr ""
 
-#: assets/free/js/admin.js:2106
+#: assets/free/js/admin.js:2224
 msgctxt "changed field"
 msgid "alt text"
 msgstr ""
 
-#: assets/free/js/admin.js:2107
+#: assets/free/js/admin.js:2225
 msgctxt "changed field"
 msgid "caption"
 msgstr ""
 
-#: assets/free/js/admin.js:2110
+#: assets/free/js/admin.js:2228
 msgid "Force undid"
 msgstr ""
 
-#: assets/free/js/admin.js:2111
-#: assets/free/js/admin.js:2254
+#: assets/free/js/admin.js:2229
+#: assets/free/js/admin.js:2372
 msgid "Undid a change"
 msgstr ""
 
-#: assets/free/js/admin.js:2112
-#: assets/free/js/admin.js:2254
+#: assets/free/js/admin.js:2230
+#: assets/free/js/admin.js:2372
 msgid "Redid a change"
 msgstr ""
 
-#: assets/free/js/admin.js:2113
+#: assets/free/js/admin.js:2231
 msgid "Created an item"
 msgstr ""
 
-#: assets/free/js/admin.js:2114
+#: assets/free/js/admin.js:2232
 msgid "Removed an item"
 msgstr ""
 
-#: assets/free/js/admin.js:2115
+#: assets/free/js/admin.js:2233
 msgid "Changed the content"
 msgstr ""
 
 #. translators: %d: number of custom fields.
-#: assets/free/js/admin.js:2124
+#: assets/free/js/admin.js:2242
 #, js-format
 msgid "%d custom field"
 msgid_plural "%d custom fields"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:2125
+#: assets/free/js/admin.js:2243
 msgid "categories and tags"
 msgstr ""
 
 #. translators: %s: comma-separated list of changed fields.
-#: assets/free/js/admin.js:2127
+#: assets/free/js/admin.js:2245
 #, js-format
 msgid "Changed: %s"
 msgstr ""
 
-#: assets/free/js/admin.js:2139
+#: assets/free/js/admin.js:2257
 msgid "Becomes visible to the public"
 msgstr ""
 
-#: assets/free/js/admin.js:2139
+#: assets/free/js/admin.js:2257
 msgid "Sensitive data"
 msgstr ""
 
-#: assets/free/js/admin.js:2140
+#: assets/free/js/admin.js:2258
 msgid "Removes or replaces content"
 msgstr ""
 
-#: assets/free/js/admin.js:2143
+#: assets/free/js/admin.js:2261
 msgid "Pings, feeds, sitemaps, caches and webhooks of third parties are not undone."
 msgstr ""
 
-#: assets/free/js/admin.js:2145
+#: assets/free/js/admin.js:2263
 msgid "Pages that embed this synced pattern change for visitors."
 msgstr ""
 
-#: assets/free/js/admin.js:2146
+#: assets/free/js/admin.js:2264
 msgid "The whole site changes for visitors; page caches and CDNs are not purged."
 msgstr ""
 
-#: assets/free/js/admin.js:2148
+#: assets/free/js/admin.js:2266
 msgid "Every page rendered with this template changes for visitors; page caches and CDNs are not purged."
 msgstr ""
 
-#: assets/free/js/admin.js:2150
+#: assets/free/js/admin.js:2268
 msgid "CDN, page and image caches and third-party copies of the file are not undone."
 msgstr ""
 
-#: assets/free/js/admin.js:2152
+#: assets/free/js/admin.js:2270
 msgid "Page caches, search engines and feeds may keep the previous value."
 msgstr ""
 
-#: assets/free/js/admin.js:2154
+#: assets/free/js/admin.js:2272
 msgctxt "changes filter"
 msgid "All"
 msgstr ""
 
-#: assets/free/js/admin.js:2154
+#: assets/free/js/admin.js:2272
 msgctxt "changes filter"
 msgid "Active"
 msgstr ""
 
-#: assets/free/js/admin.js:2155
+#: assets/free/js/admin.js:2273
 msgctxt "changes filter"
 msgid "Undone"
 msgstr ""
 
-#: assets/free/js/admin.js:2155
+#: assets/free/js/admin.js:2273
 msgctxt "changes filter"
 msgid "Not reversible"
 msgstr ""
 
-#: assets/free/js/admin.js:2202
+#: assets/free/js/admin.js:2320
 msgctxt "change state"
 msgid "Undone"
 msgstr ""
 
-#: assets/free/js/admin.js:2203
+#: assets/free/js/admin.js:2321
 msgid "Conflict"
 msgstr ""
 
-#: assets/free/js/admin.js:2204
+#: assets/free/js/admin.js:2322
 msgctxt "change state"
 msgid "Not reversible"
 msgstr ""
 
-#: assets/free/js/admin.js:2205
+#: assets/free/js/admin.js:2323
 msgid "Recovery needed"
 msgstr ""
 
-#: assets/free/js/admin.js:2206
+#: assets/free/js/admin.js:2324
 msgid "In progress"
 msgstr ""
 
-#: assets/free/js/admin.js:2207
+#: assets/free/js/admin.js:2325
 msgid "Add-on inactive"
 msgstr ""
 
-#: assets/free/js/admin.js:2214
+#: assets/free/js/admin.js:2332
 msgid "Review and release"
 msgstr ""
 
-#: assets/free/js/admin.js:2216
-#: assets/free/js/admin.js:2524
-#: assets/free/js/admin.js:2532
+#: assets/free/js/admin.js:2334
+#: assets/free/js/admin.js:2642
+#: assets/free/js/admin.js:2650
 msgid "Redo"
 msgstr ""
 
-#: assets/free/js/admin.js:2217
+#: assets/free/js/admin.js:2335
 msgid "Review"
 msgstr ""
 
 #. translators: 1: summary of the original change, 2: when it happened ("today, 14:00").
-#: assets/free/js/admin.js:2239
+#: assets/free/js/admin.js:2357
 #, js-format
 msgid "Redoes “%1$s” from %2$s"
 msgstr ""
 
-#: assets/free/js/admin.js:2239
+#: assets/free/js/admin.js:2357
 #, js-format
 msgid "Redoes “%s”"
 msgstr ""
 
 #. translators: 1: summary of the original change, 2: when it happened ("today, 14:00").
-#: assets/free/js/admin.js:2243
+#: assets/free/js/admin.js:2361
 #, js-format
 msgid "Undoes “%1$s” from %2$s"
 msgstr ""
 
-#: assets/free/js/admin.js:2243
+#: assets/free/js/admin.js:2361
 #, js-format
 msgid "Undoes “%s”"
 msgstr ""
 
 #. translators: 1: summary of the original change, 2: when it happened ("today, 14:00").
-#: assets/free/js/admin.js:2246
+#: assets/free/js/admin.js:2364
 #, js-format
 msgid "Reverted “%1$s” from %2$s over newer edits."
 msgstr ""
 
-#: assets/free/js/admin.js:2247
+#: assets/free/js/admin.js:2365
 #, js-format
 msgid "Reverted “%s” over newer edits."
 msgstr ""
 
-#: assets/free/js/admin.js:2248
+#: assets/free/js/admin.js:2366
 msgid "Undoing this change brings back what was replaced."
 msgstr ""
 
 #. translators: 1: relative time ("5 minutes ago"), 2: who undid it.
-#: assets/free/js/admin.js:2260
+#: assets/free/js/admin.js:2378
 #, js-format
 msgid "Undone %1$s by %2$s"
 msgstr ""
 
-#: assets/free/js/admin.js:2261
-#: assets/free/js/admin.js:2264
+#: assets/free/js/admin.js:2379
+#: assets/free/js/admin.js:2382
 msgid "someone"
 msgstr ""
 
 #. translators: 1: relative time ("5 minutes ago"), 2: who redid it.
-#: assets/free/js/admin.js:2263
+#: assets/free/js/admin.js:2381
 #, js-format
 msgid "Redone %1$s by %2$s"
 msgstr ""
 
-#: assets/free/js/admin.js:2287
-#: assets/free/js/admin.js:2564
+#: assets/free/js/admin.js:2405
+#: assets/free/js/admin.js:2682
 msgid "Undo batch"
 msgstr ""
 
 #. translators: %d: number of changes in the batch.
-#: assets/free/js/admin.js:2291
+#: assets/free/js/admin.js:2409
 #, js-format
 msgid "Batch of %d change"
 msgid_plural "Batch of %d changes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:2295
+#: assets/free/js/admin.js:2413
 #, js-format
 msgid "%1$d of %2$d change shown. The others are outside the current filters."
 msgid_plural "%1$d of %2$d changes shown. The others are outside the current filters."
@@ -6396,169 +6595,169 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of changes already undone, 2: total changes in the batch.
-#: assets/free/js/admin.js:2299
+#: assets/free/js/admin.js:2417
 #, js-format
 msgid "%1$d of %2$d already undone"
 msgid_plural "%1$d of %2$d already undone"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:2303
+#: assets/free/js/admin.js:2421
 #, js-format
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:2310
+#: assets/free/js/admin.js:2428
 msgid "The history couldn't be loaded"
 msgstr ""
 
-#: assets/free/js/admin.js:2313
+#: assets/free/js/admin.js:2431
 msgid "Loading the history…"
 msgstr ""
 
-#: assets/free/js/admin.js:2317
+#: assets/free/js/admin.js:2435
 msgid "No change matches these filters."
 msgstr ""
 
-#: assets/free/js/admin.js:2321
+#: assets/free/js/admin.js:2439
 msgid "Writing through MCP is paused on this site. Undo and redo are unavailable until it comes back."
 msgstr ""
 
-#: assets/free/js/admin.js:2356
+#: assets/free/js/admin.js:2474
 msgid "All types"
 msgstr ""
 
-#: assets/free/js/admin.js:2361
+#: assets/free/js/admin.js:2479
 msgid "Change history"
 msgstr ""
 
-#: assets/free/js/admin.js:2365
+#: assets/free/js/admin.js:2483
 msgid "No changes yet"
 msgstr ""
 
-#: assets/free/js/admin.js:2367
+#: assets/free/js/admin.js:2485
 msgid "When an agent creates or edits something on the site, it shows up here with the option to undo."
 msgstr ""
 
-#: assets/free/js/admin.js:2368
+#: assets/free/js/admin.js:2486
 msgid "Writing through MCP is paused on this site. Reading is still available."
 msgstr ""
 
-#: assets/free/js/admin.js:2373
+#: assets/free/js/admin.js:2491
 msgid "Search by change or item"
 msgstr ""
 
-#: assets/free/js/admin.js:2374
+#: assets/free/js/admin.js:2492
 msgid "Search the history"
 msgstr ""
 
-#: assets/free/js/admin.js:2376
+#: assets/free/js/admin.js:2494
 msgid "Filter by item type"
 msgstr ""
 
-#: assets/free/js/admin.js:2383
+#: assets/free/js/admin.js:2501
 msgid "(removed)"
 msgstr ""
 
-#: assets/free/js/admin.js:2383
+#: assets/free/js/admin.js:2501
 msgid "(moved to the trash)"
 msgstr ""
 
-#: assets/free/js/admin.js:2383
+#: assets/free/js/admin.js:2501
 msgid "(deleted)"
 msgstr ""
 
-#: assets/free/js/admin.js:2387
+#: assets/free/js/admin.js:2505
 msgctxt "changed field"
 msgid "item"
 msgstr ""
 
-#: assets/free/js/admin.js:2412
+#: assets/free/js/admin.js:2530
 msgid "(empty)"
 msgstr ""
 
 #. translators: %d: number of changed lines that are not shown.
-#: assets/free/js/admin.js:2432
+#: assets/free/js/admin.js:2550
 #, js-format
 msgid "…and %d more changed line"
 msgid_plural "…and %d more changed lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:2435
+#: assets/free/js/admin.js:2553
 msgid "Changed beyond the shown excerpt."
 msgstr ""
 
-#: assets/free/js/admin.js:2436
+#: assets/free/js/admin.js:2554
 msgid "Incomplete diff: the value is longer than what is shown."
 msgstr ""
 
-#: assets/free/js/admin.js:2440
+#: assets/free/js/admin.js:2558
 msgid "Only the first changes are shown."
 msgstr ""
 
-#: assets/free/js/admin.js:2449
+#: assets/free/js/admin.js:2567
 msgid "Risk not given"
 msgstr ""
 
-#: assets/free/js/admin.js:2454
+#: assets/free/js/admin.js:2572
 msgid "Approved"
 msgstr ""
 
-#: assets/free/js/admin.js:2456
-#: assets/free/js/admin.js:2666
+#: assets/free/js/admin.js:2574
+#: assets/free/js/admin.js:2784
 msgid "Reject"
 msgstr ""
 
-#: assets/free/js/admin.js:2458
-#: assets/free/js/admin.js:2663
+#: assets/free/js/admin.js:2576
+#: assets/free/js/admin.js:2781
 msgid "Approve"
 msgstr ""
 
-#: assets/free/js/admin.js:2464
+#: assets/free/js/admin.js:2582
 #, js-format
 msgid "The agent sent this request %d times. Your answer applies to all of them."
 msgstr ""
 
 #. translators: %s: when the request leaves the list ("tomorrow, 14:00").
-#: assets/free/js/admin.js:2467
+#: assets/free/js/admin.js:2585
 #, js-format
 msgid "Expires %s"
 msgstr ""
 
-#: assets/free/js/admin.js:2477
+#: assets/free/js/admin.js:2595
 #, js-format
 msgid "Approved until %s. Waiting for the agent to repeat the request."
 msgstr ""
 
-#: assets/free/js/admin.js:2482
+#: assets/free/js/admin.js:2600
 msgid "Requests waiting for approval"
 msgstr ""
 
-#: assets/free/js/admin.js:2484
+#: assets/free/js/admin.js:2602
 msgid "The agent has to repeat the request after approval."
 msgstr ""
 
-#: assets/free/js/admin.js:2517
+#: assets/free/js/admin.js:2635
 msgid "It's recorded as a new change."
 msgstr ""
 
-#: assets/free/js/admin.js:2519
+#: assets/free/js/admin.js:2637
 msgid "Undo this change?"
 msgstr ""
 
-#: assets/free/js/admin.js:2519
+#: assets/free/js/admin.js:2637
 msgid "Redo this change?"
 msgstr ""
 
-#: assets/free/js/admin.js:2521
+#: assets/free/js/admin.js:2639
 msgid "Llamly checks that the item is still as the agent left it before changing it. If someone edited it since, nothing is changed."
 msgstr ""
 
 #. translators: %d: number of other changes not listed.
-#: assets/free/js/admin.js:2548
+#: assets/free/js/admin.js:2666
 #, js-format
 msgid "and %d more"
 msgid_plural "and %d more"
@@ -6566,11 +6765,11 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of changes in the batch.
-#: assets/free/js/admin.js:2552
+#: assets/free/js/admin.js:2670
 msgid "Undo this batch?"
 msgstr ""
 
-#: assets/free/js/admin.js:2552
+#: assets/free/js/admin.js:2670
 #, js-format
 msgid "%d change made together by the agent."
 msgid_plural "%d changes made together by the agent."
@@ -6578,180 +6777,180 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of changes of the batch outside the current filters that are still to undo.
-#: assets/free/js/admin.js:2557
+#: assets/free/js/admin.js:2675
 #, js-format
 msgid "%d change of this batch is outside the current filters"
 msgid_plural "%d changes of this batch are outside the current filters"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:2559
+#: assets/free/js/admin.js:2677
 msgid "Undo batch undoes it too:"
 msgid_plural "Undo batch undoes them too:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:2562
+#: assets/free/js/admin.js:2680
 msgid "Llamly undoes from the newest change to the oldest. If one of them changed since, it stops there and shows what's left. Each undo is recorded as a new change."
 msgstr ""
 
-#: assets/free/js/admin.js:2572
+#: assets/free/js/admin.js:2690
 msgid "The change couldn't be undone."
 msgstr ""
 
 #. translators: 1: changes undone, 2: total changes in the batch.
-#: assets/free/js/admin.js:2576
+#: assets/free/js/admin.js:2694
 msgid "Batch partly undone"
 msgstr ""
 
-#: assets/free/js/admin.js:2576
+#: assets/free/js/admin.js:2694
 #, js-format
 msgid "%1$d of %2$d change undone."
 msgid_plural "%1$d of %2$d changes undone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:2580
+#: assets/free/js/admin.js:2698
 #, js-format
 msgid "Stopped at %s"
 msgstr ""
 
-#: assets/free/js/admin.js:2581
+#: assets/free/js/admin.js:2699
 msgid "a change"
 msgstr ""
 
 #. translators: %d: number of changes left in the batch.
-#: assets/free/js/admin.js:2583
+#: assets/free/js/admin.js:2701
 #, js-format
 msgid "%d change of this batch is left."
 msgid_plural "%d changes of this batch are left."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:2585
+#: assets/free/js/admin.js:2703
 msgid "Review the item and try again. The ones already undone aren't repeated."
 msgstr ""
 
-#: assets/free/js/admin.js:2586
+#: assets/free/js/admin.js:2704
 msgid "Got it"
 msgstr ""
 
 #. translators: %d: number of items undone.
-#: assets/free/js/admin.js:2590
+#: assets/free/js/admin.js:2708
 #, js-format
 msgid "Batch undone (%d item)"
 msgid_plural "Batch undone (%d items)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/free/js/admin.js:2598
+#: assets/free/js/admin.js:2716
 msgid "Undo anyway?"
 msgstr ""
 
-#: assets/free/js/admin.js:2599
+#: assets/free/js/admin.js:2717
 msgid "The item goes back to how it was before this agent change. Edits made after it are replaced."
 msgstr ""
 
-#: assets/free/js/admin.js:2601
+#: assets/free/js/admin.js:2719
 msgid "Nothing is lost: the force undo stays in the history as a new change, and undoing it brings back the replaced state."
 msgstr ""
 
-#: assets/free/js/admin.js:2603
-#: assets/free/js/admin.js:2634
+#: assets/free/js/admin.js:2721
+#: assets/free/js/admin.js:2752
 msgid "Undo anyway"
 msgstr ""
 
-#: assets/free/js/admin.js:2611
+#: assets/free/js/admin.js:2729
 msgid "Change force undone. You can undo it from the history."
 msgstr ""
 
-#: assets/free/js/admin.js:2622
+#: assets/free/js/admin.js:2740
 msgid "Review conflict"
 msgstr ""
 
-#: assets/free/js/admin.js:2624
+#: assets/free/js/admin.js:2742
 msgid "The item changed after this change."
 msgstr ""
 
-#: assets/free/js/admin.js:2628
+#: assets/free/js/admin.js:2746
 msgid "Undo anyway takes the item back to how it was before the agent change and overwrites the edit made after it. The undo stays in the history and can be undone."
 msgstr ""
 
-#: assets/free/js/admin.js:2630
+#: assets/free/js/admin.js:2748
 msgid "To undo, the item has to be as the agent left it. Check the item in WordPress."
 msgstr ""
 
-#: assets/free/js/admin.js:2632
+#: assets/free/js/admin.js:2750
 msgid "Open in WordPress"
 msgstr ""
 
-#: assets/free/js/admin.js:2633
+#: assets/free/js/admin.js:2751
 msgid "Keep as is"
 msgstr ""
 
-#: assets/free/js/admin.js:2640
+#: assets/free/js/admin.js:2758
 msgid "Accept the item's current state?"
 msgstr ""
 
-#: assets/free/js/admin.js:2640
+#: assets/free/js/admin.js:2758
 msgid "A change was interrupted."
 msgstr ""
 
-#: assets/free/js/admin.js:2642
+#: assets/free/js/admin.js:2760
 msgid "The item matches neither the previous state nor the request. Open the item in WordPress and check the saved content."
 msgstr ""
 
-#: assets/free/js/admin.js:2644
+#: assets/free/js/admin.js:2762
 msgid "When you accept, Llamly doesn't change the content: it closes this operation, allows new changes and invalidates editors open with the old version."
 msgstr ""
 
-#: assets/free/js/admin.js:2646
+#: assets/free/js/admin.js:2764
 msgid "Accept current state"
 msgstr ""
 
-#: assets/free/js/admin.js:2651
+#: assets/free/js/admin.js:2769
 msgid "The recovery was recorded and the item was released."
 msgstr ""
 
-#: assets/free/js/admin.js:2658
+#: assets/free/js/admin.js:2776
 msgid "The agent"
 msgstr ""
 
-#: assets/free/js/admin.js:2661
+#: assets/free/js/admin.js:2779
 msgid "Approve this request?"
 msgstr ""
 
-#: assets/free/js/admin.js:2662
+#: assets/free/js/admin.js:2780
 msgid "The approval is only for this request and for a limited time. The agent has to repeat the request after approval. The change goes into the history and can be undone."
 msgstr ""
 
-#: assets/free/js/admin.js:2664
+#: assets/free/js/admin.js:2782
 msgid "Reject this request?"
 msgstr ""
 
-#: assets/free/js/admin.js:2665
+#: assets/free/js/admin.js:2783
 msgid "Nothing is changed. If the agent repeats the same request, it gets the rejection."
 msgstr ""
 
-#: assets/free/js/admin.js:2675
+#: assets/free/js/admin.js:2793
 msgid "Request approved. The agent has to repeat the request."
 msgstr ""
 
-#: assets/free/js/admin.js:2676
+#: assets/free/js/admin.js:2794
 msgid "Request rejected."
 msgstr ""
 
 #. translators: 1: requests answered, 2: requests that failed, 3: reason.
-#: assets/free/js/admin.js:2679
+#: assets/free/js/admin.js:2797
 #, js-format
 msgid "%1$d requests were answered and %2$d failed: %3$s"
 msgstr ""
 
-#: assets/free/js/admin.js:2688
+#: assets/free/js/admin.js:2806
 msgid "Activity"
 msgstr ""
 
-#: assets/free/js/admin.js:2697
+#: assets/free/js/admin.js:2815
 msgid "Every change made by an agent is recorded with the previous state. You can undo each change separately."
 msgstr ""
 

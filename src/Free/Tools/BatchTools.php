@@ -79,7 +79,7 @@ final class BatchTools
 			}
 			$definition = ToolRegistry::get($name);
 			if (!$definition) {
-				return self::admissionError($index, $name, 'tool_not_found', 'The tool is not registered.');
+				return self::admissionError($index, $name, 'tool_not_found', 'The tool is not registered.', ['tool' => $name]);
 			}
 			if (!Authorization::canUseTool($auth, $definition)) {
 				return self::admissionError($index, $name, 'forbidden', 'This connection cannot use the tool.');

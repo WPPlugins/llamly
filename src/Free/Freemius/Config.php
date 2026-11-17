@@ -59,7 +59,9 @@ final class Config
 			return self::DEVELOPMENT;
 		}
 		$url = $v['upgrade_url'] ?? '';
+		$addon = $v['pro_addon_id'] ?? '';
 		$valid = preg_match('/^[1-9]\d{0,11}$/', $id)
+			&& is_string($addon) && ($addon === '' || preg_match('/^[1-9]\d{0,11}$/', $addon))
 			&& preg_match('/^pk_[A-Za-z0-9]{8,64}$/', $key)
 			&& ($v['slug'] ?? '') === 'llamly'
 			&& is_string($url) && ($url === '' || self::isHttpsUrl($url));
@@ -90,10 +92,17 @@ final class Config
 		return $this->state === self::READY ? (string) ($this->values['upgrade_url'] ?? '') : '';
 	}
 
+	/** Freemius id of the Llamly Pro add-on (Llamly > Llamly Pro reads its plans), or '' (none, or settings not ready). */
+	public function proAddonId(): string
+	{
+		return $this->state === self::READY ? (string) ($this->values['pro_addon_id'] ?? '') : '';
+	}
+
 	/**
 	 * Arguments of fs_dynamic_init(): the free WordPress.org plugin (is_org_compliant), no paid plan of its own; Llamly
-	 * Pro is a paid add-on (has_addons). No pricing, add-ons, support or contact pages until Llamly Pro is on sale; the
-	 * Account page only appears after an opt-in, so the administrator can see and change what is shared.
+	 * Pro is a paid add-on (has_addons). No pricing, add-ons, support or contact pages of the SDK: Llamly Pro has its
+	 * own page in Llamly (Admin\ProPage, LLP-462), because the SDK add-ons page asks Freemius for data as soon as it
+	 * opens. The Account page only appears after an opt-in, so the administrator can see and change what is shared.
 	 *
 	 * @return array<string,mixed>
 	 */

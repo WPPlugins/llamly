@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Llamly MCP - AI Agent with ChatGPT & Claude
  * Description: Connect AI clients to WordPress through the Llamly MCP server.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.2
  * Requires PHP: 8.0
  * Author: Llamly
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('LLAMLY_FREE_PLUGIN_FILE', __FILE__);
-define('LLAMLY_FREE_VERSION', '1.1.0');
+define('LLAMLY_FREE_VERSION', '1.1.1');
 // Writes are on by default: concurrent writes and the change journal were verified on WP 7.1 + MariaDB 10.11 and
 // WP 6.2 + PHP 8.0 + MySQL 8.0. A site can still pause all writes by defining this constant as false in wp-config.php.
 if (!defined('LLAMLY_FREE_MUTATIONS_VERIFIED')) {

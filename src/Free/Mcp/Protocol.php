@@ -176,39 +176,80 @@ final class Protocol
 		}
 	}
 
+	/** Budget of the instructions text in bytes (PLANO_LLP-406, "≤ 3 KB"); LLP-476 D4 keeps the settings links inside it. */
+	public const INSTRUCTIONS_BUDGET = 3072;
+	/** Bytes of the site name in the first line (LLP-476 D3): longer names end in "…" on a character boundary. */
+	public const SITE_NAME_BYTES = 48;
+
 	/** Usage guide for the connected agent, built from the live state (site, scope, writes, safe mode, queue). Kept under 3 KB. */
 	public static function instructions(array $auth): string
+	{
+		$text = self::buildInstructions($auth, false);
+		// LLP-476 D4: only if the text is still over the budget (home_url over ~106 characters in the worst case), the two
+		// settings links share the admin URL.
+		return strlen($text) > self::INSTRUCTIONS_BUDGET ? self::buildInstructions($auth, true) : $text;
+	}
+
+	/** Site name cut at SITE_NAME_BYTES bytes, never inside a character, with "…" when cut (LLP-476 D3). */
+	public static function siteNameForInstructions(string $name, bool $useMbstring = true): string
+	{
+		if (strlen($name) <= self::SITE_NAME_BYTES) {
+			return $name;
+		}
+		$keep = self::SITE_NAME_BYTES - strlen('…');
+		if ($useMbstring && function_exists('mb_strcut')) {
+			$cut = mb_strcut($name, 0, $keep, 'UTF-8');
+		} else {
+			$cut = substr($name, 0, $keep);
+			while ($cut !== '' && !preg_match('//u', $cut)) {
+				$cut = substr($cut, 0, -1);
+			}
+		}
+		return rtrim($cut) . '…';
+	}
+
+	/** @param array<string, mixed> $auth */
+	private static function buildInstructions(array $auth, bool $shortLinks): string
 	{
 		$settings = Settings::get();
 		$safe = !empty($settings['safe_mode']);
 		$queue = !empty($settings['require_approval']);
 		$scopeMode = (string) ($auth['scope_mode'] ?? 'full');
 		$writes = \Llamly\Free\History\MutationRunner::writeEnabled() && $scopeMode !== 'read_only';
-		$scope = $scopeMode === 'read_only' ? 'read-only' : ($scopeMode === 'custom' ? 'custom (only the tools it lists)' : 'full');
-		$name = trim(wp_strip_all_tags((string) get_bloginfo('name')));
-		$name = function_exists('mb_substr') ? mb_substr($name, 0, 80) : substr($name, 0, 80);
+		$scope = $scopeMode === 'read_only' ? 'read-only' : ($scopeMode === 'custom' ? 'custom' : 'full');
+		$name = self::siteNameForInstructions(trim(wp_strip_all_tags((string) get_bloginfo('name'))));
 		$categories = implode(', ', Dispatcher::categories());
 
 		$text = 'You are connected to the WordPress site "' . $name . '" (' . home_url() . ') as user #' . (int) ($auth['user_id'] ?? 0) . ".\n"
 			. 'Connection scope: ' . $scope . '. Writes: ' . ($writes ? ($scopeMode === 'custom' ? 'enabled (only for the tools in scope)' : 'enabled') : 'disabled') . '. Safe mode: ' . ($safe ? 'ON' : 'OFF') . '. Human approval queue: ' . ($queue ? 'ON' : 'OFF') . ".\n\n"
-			. "Flow: call llamly_discover (query or category) to find a tool and read its inputSchema, then call llamly_run with {tool, arguments}. Discover is paged (page, pages). Categories: " . $categories . ".\n\n"
-			. "Reading: list/get tools return revision_hash for each item you can change (users are read-only). Writing an existing item needs that value as expected_hash; if it changed, you get stale_revision: read the item again and redo the edit on the fresh data.\n"
-			. "Every write needs idempotency_key (16-128 chars [A-Za-z0-9._:-]). Make each key unique (for example a UUID); a date or a counter can collide with an earlier session. Reuse the SAME key only to retry or continue that exact change. If a result has replayed:true and you did not intend to repeat that change, send a new idempotency_key. dry_run: true returns the plan, risk and current hash without changing anything.\n\n";
+			. "Flow: llamly_discover (query or category, paged) finds a tool and its inputSchema; llamly_run runs it with {tool, arguments}. Categories: " . $categories . ".\n\n"
+			. "Reading: list/get tools return revision_hash for items you can change (users are read-only). To change an existing item, send it as expected_hash; on stale_revision, read the item again and redo the edit.\n"
+			. "Every write needs a unique idempotency_key (16-128 chars [A-Za-z0-9._:-], e.g. a UUID, never a date or counter). Reuse a key only to retry that exact change; if a result has replayed:true and you meant a new change, use a new key. dry_run: true returns the plan, risk and current hash without changing anything.\n\n";
 		if (!$writes) {
 			$text .= "This connection cannot change the site, so only read tools are available.\n\n";
 		} else {
 			$text .= 'Approval: ' . ($safe
-				? "with safe mode ON, destructive and irreversible actions, every undo, and a redo that is destructive or irreversible return confirmation_required with requires: \"confirm\" and a preview. Nothing changed. Ask the user; only if they agree, repeat the same call with confirm: true and the SAME idempotency_key. "
+				? "with safe mode ON, destructive and irreversible actions, every undo, and a redo that is destructive or irreversible return confirmation_required with requires: \"confirm\" and a preview; nothing changed. Ask the user; only if they agree, repeat the call with confirm: true and the SAME idempotency_key. "
 				: "safe mode is OFF, so changes run without a confirmation step. ")
 				. ($queue
-					? "The human queue is ON: some changes return requires: \"human\" and an approval_id. Tell the user an administrator must approve it in Llamly > Activity, wait, then repeat the same call with the same idempotency_key. "
+					? "The human queue is ON: some changes return requires: \"human\" and an approval_id; tell the user an administrator must approve it in Llamly > Activity, then repeat the call with the same key. "
 					: "The human queue is OFF. ")
-				. "approval_expired (a request waited 7 days): send it again with a new idempotency_key. policy_changed: settings changed meanwhile, retry the same call.\n\n"
-				. "Undo/redo: every change is journaled. wp_list_changes shows them; wp_undo_change and wp_redo_change act on a change id. A repeated undo returns already_undone: that is not a failure, it was already done. Permanent deletion of posts is not offered; delete moves to the trash.\n\n";
+				. "approval_expired (after 7 days): send it again with a new key. policy_changed: retry the same call.\n\n"
+				. "Undo/redo: every change is journaled; wp_list_changes lists them, wp_undo_change and wp_redo_change take a change id. already_undone means it was already undone, not a failure. Delete moves posts to the trash, never deletes them permanently.\n\n";
+		}
+		// Site settings left the Free (LLP-449): say so and give the wp-admin links, unless a module tool can change them.
+		$siteSettings = \Llamly\Free\Tools\SiteSettings::instructions($auth, $shortLinks);
+		if ($siteSettings !== '') {
+			$text .= $siteSettings . "\n\n";
+		}
+		// LLP-476: what Llamly Pro adds, only while it is not active (no line for modules turned off: decision 9605, D5a).
+		$pro = \Llamly\Free\Pro\ProFeatures::instructions();
+		if ($pro !== '') {
+			$text .= $pro . "\n\n";
 		}
 		$guides = self::moduleGuides($auth, $writes);
 		if (!$guides) {
-			$text .= "Elementor tools are read-only: you can inspect templates and pages but not change Elementor data. Use block (gutenberg) tools or post content for edits.";
+			$text .= "Elementor tools are read-only. Use block (gutenberg) tools or post content for edits.";
 			return $text;
 		}
 		// Active add-ons this connection can use: their own guide, so an agent that was never told about them still finds them.
@@ -223,7 +264,7 @@ final class Protocol
 		$text .= "\n";
 		$text .= $writers
 			? 'Elementor: the core elementor tools are read-only; to create or change Elementor pages use the tools of ' . implode(', ', $writers) . '.'
-			: "Elementor tools are read-only: you can inspect templates and pages but not change Elementor data. Use block (gutenberg) tools or post content for edits.";
+			: "Elementor tools are read-only. Use block (gutenberg) tools or post content for edits.";
 		return $text;
 	}
 
@@ -281,7 +322,10 @@ final class Protocol
 			: Dispatcher::run($args, $auth);
 		self::logCall($name === 'llamly_discover' ? $name : (string) ($args['tool'] ?? ''), $args, $auth, $result, $started);
 		if (is_wp_error($result)) {
-			return self::toolError($id, $result);
+			// LLP-476: a refusal Llamly Pro covers names it (only while Llamly Pro is not active); a batch names its own call.
+			$data = $result->get_error_data();
+			$tool = is_array($data) && isset($data['tool']) ? (string) $data['tool'] : (string) ($args['tool'] ?? '');
+			return self::toolError($id, \Llamly\Free\Pro\ProFeatures::decorate($result, $tool));
 		}
 		$encoded = wp_json_encode($result, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 		return self::rpcResult($id, [
@@ -329,7 +373,7 @@ final class Protocol
 		// The agent needs these to follow up: approval_id to quote to the administrator, and the risk that triggered it.
 		$data = $error->get_error_data($code);
 		if (is_array($data)) {
-			foreach (['approval_id', 'risk', 'index', 'suggested_slug', 'requires_confirmation', 'requires', 'preview'] as $key) {
+			foreach (['approval_id', 'risk', 'index', 'suggested_slug', 'requires_confirmation', 'requires', 'preview', 'pro'] as $key) {
 				if (array_key_exists($key, $data)) {
 					$structured[$key] = $data[$key];
 				}
